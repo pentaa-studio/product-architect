@@ -376,16 +376,241 @@ h2 em { font-style: normal; color: var(--amber); }
 .slide[data-at="5"] .grid .mm.rh { color: var(--amber); }
 .grid .mm.rh { padding-left: 12px; }
 
-/* ---------- Trunks ---------- */
-.trunks { display: grid; grid-template-columns: 1fr 60px 1.4fr 60px 1fr; align-items: start; gap: 0; margin-top: 10px; }
-.tz { border-radius: 20px; padding: 22px; display: flex; flex-direction: column; gap: 10px; background: var(--ink); border: 1.5px solid var(--line); }
-.tz h3 { font-family: var(--f-display); font-weight: 800; font-size: 32px; margin: 0; }
-.tz p { font-size: 21px; color: var(--muted); margin: 0; line-height: 1.35; }
-.tz.wf { border-color: var(--sky); } .tz.wf h3 { color: var(--sky); }
-.tz.ag { border-color: var(--rose); } .tz.ag h3 { color: var(--rose); }
-.tz .slots { display: grid; gap: 10px; }
-.tz .slots span { padding: 10px 14px; border-radius: 10px; border: 1.5px dashed var(--line); font-size: 19px; color: var(--muted); }
-.arrow-x { align-self: center; justify-self: center; font-family: var(--f-mono); font-size: 34px; color: var(--muted); }
+/* ---------- Trunks · motion design (8 slides) ---------- */
+.tm { display: grid; grid-template-columns: 470px 1fr; gap: 48px; flex: 1; min-height: 0; margin-top: 6px; }
+.tm-txt { display: flex; flex-direction: column; gap: 18px; padding-top: 6px; }
+.tm-txt h2 { font-size: 54px; line-height: 1.05; margin: 0; }
+.tm-txt .lead { font-size: 25px; line-height: 1.4; margin: 0; }
+.tm-ask { margin-top: auto; display: flex; flex-direction: column; gap: 12px; align-items: flex-start; }
+.tm-ask .small { font-size: 15px; }
+.tm-brick { font-size: 22px !important; }
+.tm-why { font-size: 19px; line-height: 1.35; color: var(--muted); margin: 0; }
+.tm-why b { color: var(--paper); font-weight: 600; }
+.c-agent { color: var(--rose); } .c-human { color: #ff5a5f; }
+.tm-stage { position: relative; height: 610px; border-radius: 22px; overflow: hidden; border: 1px solid var(--line);
+  background: radial-gradient(120% 90% at 70% 10%, color-mix(in srgb, var(--sky) 14%, transparent), transparent 60%), var(--ink); }
+.tm-stage::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(color-mix(in srgb, var(--paper) 9%, transparent) 1px, transparent 1px); background-size: 26px 26px; opacity: .5; }
+.tm-stage > * { z-index: 1; }
+.tm-rail { display: flex; gap: 8px; margin-top: 18px; }
+.tm-rail span { flex: 1; font-family: var(--f-mono); font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
+  padding-top: 10px; border-top: 3px solid var(--line); opacity: .6; }
+.tm-rail span.past { border-top-color: color-mix(in srgb, var(--paper) 45%, transparent); opacity: .8; }
+.tm-rail span.cur { border-top-color: var(--paper); color: var(--paper); opacity: 1; }
+.tm-lbl { position: absolute; font-family: var(--f-mono); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+
+/* 1 · Le like */
+.tm-player { position: absolute; left: 90px; top: 60px; width: 720px; height: 380px; border-radius: 18px; overflow: hidden;
+  background: linear-gradient(135deg, #2a1f4a, #0f0d18 55%, #3b1d2a); border: 1px solid var(--line); }
+.tm-player .bars { position: absolute; left: 0; right: 0; bottom: 70px; height: 120px; display: flex; align-items: flex-end; gap: 6px; padding: 0 30px; opacity: .55; }
+.tm-player .bars i { flex: 1; background: color-mix(in srgb, var(--sky) 60%, transparent); border-radius: 3px 3px 0 0; height: 30%; }
+.slide.active .tm-player .bars i { animation: tmEq 1s ease-in-out infinite alternate; }
+.tm-player .bars i:nth-child(3n) { animation-delay: -.3s !important; } .tm-player .bars i:nth-child(3n+1) { animation-delay: -.6s !important; } .tm-player .bars i:nth-child(4n) { animation-duration: .7s !important; }
+@keyframes tmEq { to { height: 95%; } }
+.tm-play { position: absolute; left: 50%; top: 42%; width: 92px; height: 64px; margin: -32px 0 0 -46px; border-radius: 18px; background: #ff3b30; display: grid; place-items: center; box-shadow: 0 10px 40px #ff3b3055; }
+.tm-play::after { content: ""; border-left: 24px solid #fff; border-top: 15px solid transparent; border-bottom: 15px solid transparent; margin-left: 6px; }
+.tm-player .prog { position: absolute; left: 0; bottom: 0; height: 5px; width: 38%; background: #ff3b30; }
+.tm-player .meta { position: absolute; left: 26px; bottom: 18px; font-size: 20px; color: #fff; font-weight: 600; }
+.tm-player .meta small { display: block; font-weight: 400; font-size: 15px; color: #fff9; margin-top: 2px; }
+.tm-likebar { position: absolute; left: 90px; top: 466px; display: flex; gap: 14px; align-items: center; }
+.tm-like { position: relative; display: inline-flex; align-items: center; gap: 12px; padding: 12px 22px; border-radius: 999px; background: var(--ink-3); font-size: 22px; font-weight: 600; }
+.tm-like svg { width: 28px; height: 28px; fill: none; stroke: var(--paper); stroke-width: 2; }
+.slide.active .tm-like { animation: tmLikeBg 6s infinite; } .slide.active .tm-like svg { animation: tmLikeIc 6s infinite; }
+@keyframes tmLikeBg { 0%, 39% { background: var(--ink-3); color: var(--paper); } 41%, 92% { background: var(--paper); color: var(--ink); } 100% { background: var(--ink-3); } }
+@keyframes tmLikeIc { 0%, 39% { fill: none; stroke: var(--paper); transform: none; } 41% { transform: scale(1.5) rotate(-14deg); fill: var(--ink); stroke: var(--ink); } 48%, 92% { transform: none; fill: var(--ink); stroke: var(--ink); } 100% { fill: none; stroke: var(--paper); } }
+.tm-like .cnt { position: relative; display: inline-block; min-width: 70px; height: 1.2em; overflow: hidden; vertical-align: bottom; }
+.tm-like .cnt b { position: absolute; left: 0; font-weight: 600; }
+.tm-like .cnt b + b { opacity: 0; }
+.slide.active .tm-like .cnt b:first-child { animation: tmOut 6s infinite; } .slide.active .tm-like .cnt b + b { animation: tmIn 6s infinite; }
+@keyframes tmOut { 0%, 40% { opacity: 1; transform: none; } 44%, 92% { opacity: 0; transform: translateY(-100%); } 100% { opacity: 1; } }
+@keyframes tmIn { 0%, 40% { opacity: 0; transform: translateY(100%); } 44%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.tm-burst { position: absolute; left: 36px; top: 24px; width: 0; height: 0; }
+.tm-burst i { position: absolute; width: 9px; height: 9px; border-radius: 50%; background: var(--teal); opacity: 0; }
+.slide.active .tm-burst i { animation: tmBurst 6s infinite; }
+@keyframes tmBurst { 0%, 40% { opacity: 0; transform: rotate(var(--a)) translateX(0); } 42% { opacity: 1; } 52%, 100% { opacity: 0; transform: rotate(var(--a)) translateX(58px); } }
+.tm-cursor { position: absolute; left: 0; top: 0; width: 34px; height: 34px; z-index: 3; filter: drop-shadow(0 4px 8px #0008); }
+.slide.active .tm-cursor { animation: tmCur 6s infinite cubic-bezier(.6,.05,.3,1); }
+@keyframes tmCur { 0% { transform: translate(760px, 590px); opacity: 0; } 8% { opacity: 1; } 34% { transform: translate(128px, 494px); } 39% { transform: translate(128px, 494px) scale(.78); } 43% { transform: translate(128px, 494px) scale(1); } 70% { transform: translate(128px, 494px); opacity: 1; } 85%, 100% { transform: translate(300px, 640px); opacity: 0; } }
+.tm-who { position: absolute; left: 350px; top: 478px; font-size: 20px; color: var(--muted); }
+.tm-who b { color: #ff5a5f; font-weight: 600; }
+.tm-sig { position: absolute; left: 150px; top: 492px; width: 16px; height: 16px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 24px var(--teal); opacity: 0; }
+.slide.active .tm-sig { animation: tmSig 6s infinite cubic-bezier(.5,0,.3,1); }
+@keyframes tmSig { 0%, 50% { opacity: 0; transform: none; } 53% { opacity: 1; } 78% { opacity: 1; transform: translate(700px, 60px); } 82%, 100% { opacity: 0; transform: translate(700px, 60px); } }
+.tm-exit { position: absolute; right: 26px; bottom: 30px; font-family: var(--f-mono); font-size: 16px; letter-spacing: .1em; color: var(--teal); text-transform: uppercase; }
+
+/* 2 · File d'attente */
+.tm-q { position: absolute; left: 70px; top: 70px; width: 380px; height: 470px; }
+.tm-card { position: absolute; left: 0; width: 380px; height: 82px; border-radius: 14px; background: var(--ink-3); border: 1px solid var(--line);
+  display: flex; align-items: center; gap: 14px; padding: 0 16px; font-size: 18px; }
+.tm-card i { width: 74px; height: 50px; border-radius: 8px; background: linear-gradient(135deg, var(--sky), #2a1f4a); flex: none; }
+.tm-card small { display: block; color: var(--muted); font-size: 14px; font-family: var(--f-mono); }
+.tm-card.dup i { background: linear-gradient(135deg, #ff5a5f, #2a1f4a); }
+.tm-card .tag { margin-left: auto; font-family: var(--f-mono); font-size: 13px; letter-spacing: .08em; padding: 4px 8px; border-radius: 6px; color: var(--teal); border: 1px solid currentColor; }
+.tm-card.dup .tag { color: #ff5a5f; }
+.slide.active .tm-card { animation: tmQ 8s infinite both; animation-delay: var(--d); }
+@keyframes tmQ { 0% { transform: translateY(-140px); opacity: 0; } 8% { opacity: 1; } 14% { transform: translateY(var(--y)); } 88% { transform: translateY(var(--y)); opacity: 1; } 96%, 100% { transform: translateY(var(--y)) translateX(520px); opacity: 0; } }
+.slide.active .tm-card.dup { animation: tmDup 8s infinite both; animation-delay: var(--d); }
+@keyframes tmDup { 0% { transform: translateY(-140px); opacity: 0; } 8% { opacity: 1; } 14% { transform: translateY(var(--y)); } 18%, 24% { transform: translateY(var(--y)) translateX(-8px); } 21%, 27% { transform: translateY(var(--y)) translateX(8px); } 30% { transform: translateY(var(--y)); opacity: 1; } 40%, 100% { transform: translateY(var(--y)) scale(.85); opacity: 0; } }
+.tm-clock { position: absolute; right: 60px; top: 70px; width: 330px; display: flex; flex-direction: column; gap: 14px; }
+.tm-slot { display: flex; align-items: center; gap: 16px; padding: 16px 20px; border-radius: 14px; border: 1.5px solid var(--line); font-family: var(--f-mono); font-size: 26px; color: var(--muted); }
+.tm-slot em { font-style: normal; font-family: var(--f-body); font-size: 17px; margin-left: auto; }
+.slide.active .tm-slot { animation: tmSlot 8s infinite; animation-delay: var(--d); }
+@keyframes tmSlot { 0%, 100% { border-color: var(--line); color: var(--muted); background: transparent; } 6%, 18% { border-color: var(--teal); color: var(--paper); background: color-mix(in srgb, var(--teal) 10%, transparent); } 26% { border-color: var(--line); color: var(--muted); background: transparent; } }
+.tm-rule { position: absolute; left: 70px; right: 60px; bottom: 34px; display: flex; gap: 12px; flex-wrap: wrap; }
+.tm-rule span { font-size: 17px; padding: 8px 14px; border-radius: 999px; background: var(--ink-3); color: var(--muted); }
+.tm-rule span b { color: var(--teal); font-weight: 600; }
+
+/* 3 · La fiche par l'IA */
+.tm-doc { position: absolute; left: 70px; top: 50px; width: 560px; height: 520px; border-radius: 18px; background: var(--ink-2); border: 1px solid var(--line); padding: 26px; display: flex; flex-direction: column; gap: 16px; overflow: hidden; }
+.tm-doc .hd { display: flex; gap: 16px; align-items: center; }
+.tm-doc .hd i { width: 120px; height: 68px; border-radius: 10px; background: linear-gradient(135deg, var(--sky), #2a1f4a); }
+.tm-doc .hd b { font-size: 24px; display: block; } .tm-doc .hd small { color: var(--muted); font-size: 15px; font-family: var(--f-mono); }
+.tm-field { display: grid; grid-template-columns: 120px 1fr; gap: 12px; align-items: center; font-size: 18px; }
+.tm-field > span:first-child { font-family: var(--f-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.tm-fill { color: var(--paper); clip-path: inset(0 100% 0 0); }
+.slide.active .tm-fill { animation: tmType 9s infinite steps(28); animation-delay: var(--d); }
+@keyframes tmType { 0% { clip-path: inset(0 100% 0 0); } 12%, 90% { clip-path: inset(0 0 0 0); } 100% { clip-path: inset(0 100% 0 0); } }
+.tm-prose { display: grid; gap: 10px; margin-top: 4px; }
+.tm-prose i { display: block; height: 12px; border-radius: 6px; background: color-mix(in srgb, var(--sky) 55%, transparent); transform-origin: left; transform: scaleX(0); }
+.slide.active .tm-prose i { animation: tmLine 9s infinite; animation-delay: var(--d); }
+@keyframes tmLine { 0% { transform: scaleX(0); } 6%, 90% { transform: scaleX(1); } 100% { transform: scaleX(0); } }
+.tm-links { display: flex; gap: 10px; margin-top: auto; }
+.tm-links span { font-size: 16px; padding: 8px 14px; border-radius: 999px; border: 1.5px solid var(--sky); color: var(--sky); opacity: 0; }
+.slide.active .tm-links span { animation: tmPop 9s infinite; animation-delay: var(--d); }
+@keyframes tmPop { 0% { opacity: 0; transform: scale(.6); } 4%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.tm-scan { position: absolute; left: 70px; width: 560px; top: 50px; height: 90px; background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--sky) 28%, transparent), transparent); }
+.slide.active .tm-scan { animation: tmScan 9s infinite linear; }
+@keyframes tmScan { 0% { transform: translateY(-90px); opacity: 0; } 5% { opacity: 1; } 75% { transform: translateY(520px); opacity: 1; } 80%, 100% { transform: translateY(520px); opacity: 0; } }
+.tm-ai { position: absolute; right: 70px; top: 190px; width: 200px; height: 200px; display: grid; place-items: center; }
+.tm-ai .core { width: 112px; height: 112px; border-radius: 30px; background: var(--sky); color: var(--ink); display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 36px; box-shadow: 0 0 60px color-mix(in srgb, var(--sky) 60%, transparent); }
+.tm-ai .ring { position: absolute; inset: 0; border-radius: 50%; border: 2px dashed color-mix(in srgb, var(--sky) 60%, transparent); }
+.slide.active .tm-ai .ring { animation: tmSpin 12s linear infinite; } .slide.active .tm-ai .core { animation: tmBreath 2.4s ease-in-out infinite; }
+@keyframes tmSpin { to { transform: rotate(360deg); } }
+@keyframes tmBreath { 50% { transform: scale(1.06); } }
+.tm-ai-lbl { position: absolute; right: 40px; top: 410px; width: 260px; text-align: center; font-size: 18px; color: var(--muted); }
+
+/* 4 · Base et publication */
+.tm-db { position: absolute; left: 330px; top: 170px; width: 170px; }
+.tm-db svg { width: 170px; height: 210px; }
+.tm-db .lbl { text-align: center; font-family: var(--f-mono); font-size: 15px; letter-spacing: .1em; color: var(--teal); margin-top: 6px; }
+.slide.active .tm-db .row { animation: tmRow 7s infinite; }
+@keyframes tmRow { 0%, 28% { fill: var(--ink-3); } 32%, 46% { fill: var(--teal); } 60%, 100% { fill: var(--ink-3); } }
+.tm-fly { position: absolute; left: 50px; top: 240px; width: 150px; height: 96px; border-radius: 12px; background: var(--ink-3); border: 1.5px solid var(--sky); padding: 12px; display: grid; gap: 8px; }
+.tm-fly i { display: block; height: 9px; border-radius: 5px; background: color-mix(in srgb, var(--sky) 55%, transparent); }
+.slide.active .tm-fly { animation: tmFly 7s infinite cubic-bezier(.6,0,.3,1); }
+@keyframes tmFly { 0% { transform: none; opacity: 0; } 6% { opacity: 1; } 24% { transform: translate(250px, 0) scale(.5); opacity: 1; } 30%, 100% { transform: translate(250px, 0) scale(.2); opacity: 0; } }
+.tm-wire { position: absolute; height: 2px; background: repeating-linear-gradient(90deg, var(--teal) 0 8px, transparent 8px 16px); opacity: .25; transform-origin: left; }
+.slide.active .tm-wire { animation: tmWire 7s infinite; }
+@keyframes tmWire { 0%, 40% { opacity: .2; } 46%, 80% { opacity: 1; } 100% { opacity: .2; } }
+.tm-pkt { position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--teal); box-shadow: 0 0 18px var(--teal); opacity: 0; }
+.slide.active .tm-pkt { animation: tmPkt 7s infinite cubic-bezier(.5,0,.3,1); }
+@keyframes tmPkt { 0%, 42% { opacity: 0; transform: none; } 45% { opacity: 1; } 60% { opacity: 1; transform: translate(var(--tx), var(--ty)); } 63%, 100% { opacity: 0; transform: translate(var(--tx), var(--ty)); } }
+.tm-web { position: absolute; right: 60px; top: 50px; width: 330px; height: 230px; border-radius: 14px; background: var(--ink-2); border: 1px solid var(--line); overflow: hidden; }
+.tm-web .bar { height: 30px; background: var(--ink-3); display: flex; align-items: center; gap: 6px; padding: 0 12px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.tm-web .bar::before { content: "● ● ●"; letter-spacing: 2px; color: var(--line); margin-right: 8px; }
+.tm-feed { padding: 12px; display: grid; gap: 10px; }
+.tm-feed .it { display: flex; gap: 10px; align-items: center; font-size: 14px; color: var(--muted); }
+.tm-feed .it i { width: 60px; height: 36px; border-radius: 6px; background: var(--ink-3); flex: none; }
+.tm-feed .it.new { color: var(--paper); font-weight: 600; }
+.tm-feed .it.new i { background: linear-gradient(135deg, var(--sky), #2a1f4a); }
+.slide.active .tm-feed .it.new { animation: tmNew 7s infinite; }
+@keyframes tmNew { 0%, 58% { opacity: 0; transform: translateY(-20px); max-height: 0; } 64%, 94% { opacity: 1; transform: none; max-height: 60px; } 100% { opacity: 0; max-height: 0; } }
+.tm-phone { position: absolute; right: 130px; top: 310px; width: 190px; height: 280px; border-radius: 28px; border: 2px solid var(--line); background: var(--ink-2); overflow: hidden; padding: 30px 10px 10px; }
+.tm-phone::before { content: ""; position: absolute; left: 50%; top: 10px; width: 60px; height: 8px; border-radius: 4px; background: var(--line); margin-left: -30px; }
+.tm-phone .tm-feed { padding: 0; }
+.tm-phone .tm-feed .it i { width: 48px; height: 48px; border-radius: 10px; }
+
+/* 5 · Constellation */
+.tm-const { position: absolute; inset: 0; }
+.tm-const svg.lines { position: absolute; inset: 0; width: 100%; height: 100%; }
+.tm-const svg line { stroke: color-mix(in srgb, var(--paper) 30%, transparent); stroke-width: 1.5; stroke-dasharray: 6 8; }
+.slide.active .tm-const svg line { animation: tmDash 1.4s linear infinite; }
+@keyframes tmDash { to { stroke-dashoffset: -28; } }
+.tm-hub { position: absolute; left: 50%; top: 50%; width: 170px; height: 170px; margin: -85px 0 0 -85px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  background: radial-gradient(circle, color-mix(in srgb, var(--teal) 30%, var(--ink)), var(--ink)); border: 2px solid var(--teal); font-size: 18px; line-height: 1.2; }
+.tm-hub b { display: block; font-family: var(--f-display); font-size: 26px; font-weight: 800; }
+.tm-hub small { font-family: var(--f-mono); font-size: 13px; color: var(--teal); letter-spacing: .1em; }
+.tm-hub::before { content: ""; position: absolute; inset: -22px; border-radius: 50%; border: 1.5px dashed color-mix(in srgb, var(--teal) 60%, transparent); }
+.slide.active .tm-hub::before { animation: tmSpin 16s linear infinite; }
+.tm-node { position: absolute; transform: translate(-50%, -50%); display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; width: 160px; }
+.tm-node .av { width: 70px; height: 70px; border-radius: 22px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 24px; color: var(--ink); background: var(--c); box-shadow: 0 0 0 0 var(--c); }
+.tm-node b { font-size: 18px; } .tm-node small { font-size: 14px; color: var(--muted); line-height: 1.25; }
+.slide.active .tm-node .av { animation: tmPing 6s infinite; animation-delay: var(--d); }
+@keyframes tmPing { 0%, 100% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--c) 60%, transparent); transform: none; } 6% { transform: scale(1.12); } 14% { box-shadow: 0 0 0 26px transparent; transform: none; } }
+.tm-node.master .av { width: 84px; height: 84px; background: var(--paper); border-radius: 50%; }
+.tm-msg { position: absolute; left: 0; top: 0; padding: 6px 12px; border-radius: 12px 12px 12px 2px; background: var(--paper); color: var(--ink); font-size: 14px; font-weight: 600; white-space: nowrap; opacity: 0; }
+.slide.active .tm-msg { animation: tmMsg 6s infinite; animation-delay: var(--d); }
+@keyframes tmMsg { 0%, 100% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.7); } 5%, 30% { opacity: 1; transform: translate(var(--x), var(--y)); } 36% { opacity: 0; } }
+
+/* 6 · Un agent au travail */
+.tm-loop { position: absolute; left: 40px; top: 40px; width: 520px; height: 520px; }
+.tm-loop .orbit { position: absolute; inset: 60px; border-radius: 50%; border: 1.5px dashed var(--line); }
+.tm-loop .dot { position: absolute; left: 50%; top: 50%; width: 18px; height: 18px; margin: -9px; border-radius: 50%; background: var(--paper); box-shadow: 0 0 20px var(--paper); }
+.slide.active .tm-loop .dot { animation: tmOrbit 10s linear infinite; }
+@keyframes tmOrbit { from { transform: rotate(-90deg) translateX(200px) rotate(90deg); } to { transform: rotate(270deg) translateX(200px) rotate(-90deg); } }
+.tm-st { position: absolute; transform: translate(-50%, -50%); width: 190px; padding: 14px 16px; border-radius: 16px; background: var(--ink-2); border: 1.5px solid var(--line); text-align: center; }
+.tm-st b { display: block; font-size: 20px; } .tm-st small { font-size: 14px; color: var(--muted); line-height: 1.3; display: block; margin-top: 4px; }
+.slide.active .tm-st { animation: tmStep 10s infinite; animation-delay: var(--d); }
+@keyframes tmStep { 0%, 100% { border-color: var(--line); } 3%, 22% { border-color: var(--paper); background: color-mix(in srgb, var(--paper) 10%, var(--ink-2)); } 28% { border-color: var(--line); background: var(--ink-2); } }
+.tm-center { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; }
+.tm-center b { font-family: var(--f-display); font-weight: 800; font-size: 30px; display: block; } .tm-center small { font-family: var(--f-mono); font-size: 13px; color: var(--muted); letter-spacing: .1em; }
+.tm-story { position: absolute; right: 70px; top: 46px; width: 260px; height: 462px; border-radius: 30px; border: 2px solid var(--line); background: #000; overflow: hidden; }
+.tm-story .seg { position: absolute; left: 12px; right: 12px; top: 14px; display: flex; gap: 4px; z-index: 2; }
+.tm-story .seg i { flex: 1; height: 3px; border-radius: 2px; background: #fff4; overflow: hidden; }
+.tm-story .seg i::after { content: ""; display: block; height: 100%; width: 0; background: #fff; }
+.slide.active .tm-story .seg i::after { animation: tmSeg 9s infinite linear; animation-delay: var(--d); }
+@keyframes tmSeg { 0% { width: 0; } 33%, 100% { width: 100%; } }
+.tm-story .fr { position: absolute; inset: 0; opacity: 0; display: flex; align-items: flex-end; padding: 22px 18px 70px; font-size: 19px; font-weight: 700; color: #fff; line-height: 1.25; }
+.tm-story .fr.f1 { background: linear-gradient(160deg, #3b1d6a, #0b0a12 70%); }
+.tm-story .fr.f2 { background: linear-gradient(200deg, #6a1d3b, #0b0a12 70%); }
+.tm-story .fr.f3 { background: linear-gradient(180deg, #1d3b6a, #0b0a12 70%); }
+.slide.active .tm-story .fr { animation: tmFr 9s infinite; animation-delay: var(--d); }
+@keyframes tmFr { 0% { opacity: 0; transform: scale(1.08); } 3%, 31% { opacity: 1; transform: scale(1); } 34%, 100% { opacity: 0; } }
+.tm-story .tagb { position: absolute; left: 16px; bottom: 22px; z-index: 2; font-size: 14px; padding: 6px 10px; border-radius: 8px; background: #fff; color: #000; font-weight: 700; }
+.tm-tools { position: absolute; right: 30px; bottom: 26px; width: 340px; display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+.tm-tools span { font-family: var(--f-mono); font-size: 13px; padding: 6px 10px; border-radius: 8px; border: 1px solid var(--line); color: var(--muted); }
+.tm-quote { display: block; font-size: 19px; line-height: 1.4; padding: 14px 18px; border-left: 3px solid var(--paper); background: var(--ink); border-radius: 0 12px 12px 0; margin: 0; }
+.tm-quote small { display: block; font-family: var(--f-mono); font-size: 13px; color: var(--muted); margin-top: 6px; letter-spacing: .06em; }
+
+/* 7 · La notification */
+.tm-lock { position: absolute; right: 90px; top: 36px; width: 300px; height: 540px; border-radius: 40px; border: 2px solid var(--line); overflow: hidden;
+  background: linear-gradient(170deg, #2a1f4a, #0b0a12 60%, #1d2a4a); }
+.tm-lock .time { text-align: center; margin-top: 54px; font-family: var(--f-display); font-weight: 300; font-size: 72px; color: #fff; }
+.tm-lock .date { text-align: center; font-size: 16px; color: #fffa; }
+.tm-notif { position: absolute; left: 12px; right: 12px; top: 230px; padding: 14px; border-radius: 18px; background: #ffffffe6; color: #111; display: grid; grid-template-columns: 38px 1fr; gap: 4px 10px; font-size: 14px; line-height: 1.3; opacity: 0; }
+.tm-notif i { grid-row: span 2; width: 38px; height: 38px; border-radius: 10px; background: #111; color: #fff; display: grid; place-items: center; font-style: normal; font-weight: 800; font-size: 16px; }
+.tm-notif b { font-size: 14px; } .tm-notif span { color: #333; }
+.slide.active .tm-notif { animation: tmNotif 9s infinite cubic-bezier(.3,1.4,.4,1); }
+@keyframes tmNotif { 0%, 52% { opacity: 0; transform: translateY(-40px) scale(.96); } 57%, 92% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.tm-dec { position: absolute; left: 50px; top: 50px; width: 450px; display: flex; flex-direction: column; gap: 12px; }
+.tm-dec .q { display: grid; grid-template-columns: 30px 1fr auto; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 14px; background: var(--ink-2); border: 1px solid var(--line); font-size: 18px; }
+.tm-dec .q .ok { width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--line); display: grid; place-items: center; font-size: 14px; color: transparent; }
+.tm-dec .q em { font-style: normal; font-family: var(--f-mono); font-size: 15px; color: var(--teal); opacity: 0; }
+.slide.active .tm-dec .q .ok { animation: tmOk 9s infinite; animation-delay: var(--d); } .slide.active .tm-dec .q em { animation: tmAns 9s infinite; animation-delay: var(--d); }
+@keyframes tmOk { 0%, 4% { background: transparent; border-color: var(--line); color: transparent; } 8%, 92% { background: var(--teal); border-color: var(--teal); color: var(--ink); } 100% { background: transparent; } }
+@keyframes tmAns { 0%, 4% { opacity: 0; } 8%, 92% { opacity: 1; } 100% { opacity: 0; } }
+.tm-dec .q.ia .ok { animation-name: tmOkIa !important; } .tm-dec .q.ia em { color: var(--sky); }
+@keyframes tmOkIa { 0%, 4% { background: transparent; border-color: var(--line); color: transparent; } 8%, 92% { background: var(--sky); border-color: var(--sky); color: var(--ink); } 100% { background: transparent; } }
+.tm-dec .own { font-family: var(--f-mono); font-size: 13px; letter-spacing: .08em; color: var(--muted); text-transform: uppercase; margin-top: 6px; }
+
+/* 8 · Récap */
+.tm-chain { display: grid; grid-template-columns: repeat(7, 1fr); gap: 12px; margin-top: 30px; position: relative; }
+.tm-chain::before { content: ""; position: absolute; left: 6%; right: 6%; top: 36px; height: 2px; background: repeating-linear-gradient(90deg, var(--line) 0 10px, transparent 10px 18px); }
+.tm-chain .k { position: relative; display: flex; flex-direction: column; gap: 8px; align-items: flex-start; }
+.tm-chain .k .n { width: 72px; height: 72px; border-radius: 22px; display: grid; place-items: center; font-family: var(--f-display); font-weight: 800; font-size: 26px; background: var(--c); color: var(--ink); z-index: 1; }
+.tm-chain .k b { font-size: 21px; line-height: 1.2; } .tm-chain .k small { font-family: var(--f-mono); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
+.slide.active .tm-chain .k { animation: rise .8s var(--ease) both; animation-delay: calc(var(--i) * 120ms); }
+.tm-back { margin-top: 34px; display: flex; align-items: center; gap: 18px; padding: 18px 24px; border-radius: 16px; border: 1.5px dashed var(--paper); font-size: 23px; line-height: 1.35; }
+.tm-back .ar { font-size: 40px; color: #ff5a5f; }
+.tm-back b { font-weight: 600; }
+
+@media (prefers-reduced-motion: reduce) {
+  .tm-fill, .tm-links span, .tm-feed .it.new, .tm-notif, .tm-story .fr.f1, .tm-dec .q em { opacity: 1 !important; clip-path: none !important; }
+  .tm-prose i { transform: none !important; }
+  .tm-dec .q .ok { background: var(--teal); color: var(--ink); }
+  .tm-card { transform: translateY(var(--y)); }
+}
+
 .live { display: inline-flex; align-items: center; gap: 12px; font-family: var(--f-mono); font-size: 20px; letter-spacing: .1em; text-transform: uppercase; color: var(--rose); }
 .live::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--rose); animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
@@ -1292,24 +1517,123 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <span data-step="5" hidden></span>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Retour d'expérience" data-mode="equipes" data-note="Bingo : W ou A à chaque étape">
-  <div class="eyebrow"><span class="dot"></span>Retour d'expérience · 10 min</div>
-  <h2>Trunks&nbsp;: un vrai système, en production</h2>
-  <div class="trunks">
-    <div class="tz"><span class="label">Ce qui le lance</span><h3>Déclencheur</h3><div class="slots"><span>Événement à préciser</span></div></div>
-    <span class="arrow-x">→</span>
-    <div class="tz" style="gap:14px">
-      <span class="label">Ce qu'il fait</span>
-      <div class="tz wf" style="padding:16px"><h3>Workflow</h3><p>Les étapes au chemin fixe.</p><div class="slots"><span>Étapes à préciser</span></div></div>
-      <div class="tz ag" style="padding:16px" data-step="1"><h3>Agents</h3><p>Là où l'IA décide elle-même.</p><div class="slots"><span>Agents à préciser</span></div></div>
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Bingo : la brique, avant le clic. Piège : aucune, c'est un humain">
+  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 1/7</div>
+  <div class="tm">
+    <div class="tm-txt">
+      <h2>Tout part d'un geste humain</h2>
+      <p class="lead">Je tombe sur un clip qui me plaît sur YouTube. Je mets un like. C'est tout ce que je fais.</p>
+      <div class="tm-ask"><span class="small">DANS LE CHAT : 1 AUTOMATISATION · 2 WORKFLOW IA · 3 ASSISTANT · 4 AGENT</span><span class="chip tm-brick c-human" data-step="1">Aucune : un humain</span><p class="tm-why" data-step="1">Le piège&nbsp;: <b>pas d'IA ici.</b> Le goût, c'est l'humain. Le système part de son choix.</p></div>
     </div>
-    <span class="arrow-x">→</span>
-    <div class="tz"><span class="label">Où il agit</span><h3>Outils</h3><div class="slots"><span>Outil à préciser</span><span>Outil à préciser</span></div></div>
+    <div class="tm-stage"><div class="tm-player"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="tm-play"></span><div class="meta">Nouveau clip · rap FR<small>chaîne de 811 abonnés · il y a 2 jours</small></div><span class="prog"></span></div>
+  <div class="tm-likebar"><span class="tm-like"><svg viewBox="0 0 24 24"><path d="M7 10v11H3V10h4zm2 11h8.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 19 10h-5l.8-4.2A1.8 1.8 0 0 0 13 3.6L9 10v11z"/></svg><span class="cnt"><b>1 312</b><b>1 313</b></span><span class="tm-burst"><i style="--a:0deg"></i><i style="--a:45deg"></i><i style="--a:90deg"></i><i style="--a:135deg"></i><i style="--a:180deg"></i><i style="--a:225deg"></i><i style="--a:270deg"></i><i style="--a:315deg"></i></span></span></div>
+  <span class="tm-who">un <b>like</b> sur YouTube</span>
+  <span class="tm-sig"></span><span class="tm-exit">→ Trunks prend le relais</span><svg class="tm-cursor" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1.4-3.4-7.3L4 18z" fill="#fff" stroke="#000" stroke-width="1"/></svg></div>
   </div>
-  <div style="display:flex;justify-content:space-between;align-items:center;margin-top:auto">
-    <p class="lead" data-step="2" style="max-width:1050px">Pendant la démo, à chaque étape : <strong>W pour workflow, A pour agent</strong>, dans le chat.</p>
-    <div style="display:flex;flex-direction:column;align-items:flex-end;gap:8px"><span class="live">Démo en direct</span><span class="small">SON FLUX N8N, C'EST SON HARNAIS</span></div>
+  <div class="tm-rail"><span class="cur">1 · Le like</span><span class="">2 · File d'attente</span><span class="">3 · Fiche IA</span><span class="">4 · Publication</span><span class="">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
+</section>
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Bingo : la brique, avant le clic">
+  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 2/7</div>
+  <div class="tm">
+    <div class="tm-txt">
+      <h2>Une file d'attente qui a le sens du rythme</h2>
+      <p class="lead">Toutes les 30 minutes, n8n relève les likes. Les doublons sont écartés, chaque clip attend son créneau.</p>
+      <div class="tm-ask"><span class="small">DANS LE CHAT : 1 AUTOMATISATION · 2 WORKFLOW IA · 3 ASSISTANT · 4 AGENT</span><span class="chip tm-brick c-teal" data-step="1">1 · Automatisation</span><p class="tm-why" data-step="1">Des règles écrites une fois&nbsp;: <b>créneaux, 4 à 10 clips par jour, rien après 23&nbsp;h</b>. Pas besoin d'IA.</p></div>
+    </div>
+    <div class="tm-stage"><span class="tm-lbl" style="left:70px;top:34px">File d'attente · premier liké, premier publié</span><div class="tm-q"><div class="tm-card " style="--y:0px;--d:0.0s"><i></i><div>Clip A<small>aimé à 08:12</small></div><span class="tag">en file</span></div><div class="tm-card " style="--y:96px;--d:0.5s"><i></i><div>Clip B<small>aimé à 09:40</small></div><span class="tag">en file</span></div><div class="tm-card dup" style="--y:192px;--d:1.0s"><i></i><div>Clip A<small>déjà en file</small></div><span class="tag">doublon</span></div><div class="tm-card " style="--y:192px;--d:1.5s"><i></i><div>Clip C<small>aimé à 11:05</small></div><span class="tag">en file</span></div></div>
+  <span class="tm-lbl" style="right:60px;top:34px">Créneaux éditoriaux</span><div class="tm-clock"><div class="tm-slot" style="--d:0s">12:18<em>Déjeuner</em></div><div class="tm-slot" style="--d:2s">17:18<em>Sortie des cours</em></div><div class="tm-slot" style="--d:4s">20:48<em>Soirée</em></div><div class="tm-slot" style="--d:6s">22:12<em>Dernier créneau</em></div></div>
+  <div class="tm-rule"><span>Doublons <b>écartés</b></span><span>Retard de file : <b>+ de créneaux</b></span><span>Échec : <b>3 essais</b>, toutes les 4 h</span></div></div>
   </div>
+  <div class="tm-rail"><span class="past">1 · Le like</span><span class="cur">2 · File d'attente</span><span class="">3 · Fiche IA</span><span class="">4 · Publication</span><span class="">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
+</section>
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Bingo : la brique, avant le clic">
+  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 3/7</div>
+  <div class="tm">
+    <div class="tm-txt">
+      <h2>L'IA remplit la fiche</h2>
+      <p class="lead">Le clip sort de la file. Une IA écrit la chronique, retrouve l'artiste, les crédits et les liens d'écoute.</p>
+      <div class="tm-ask"><span class="small">DANS LE CHAT : 1 AUTOMATISATION · 2 WORKFLOW IA · 3 ASSISTANT · 4 AGENT</span><span class="chip tm-brick c-sky" data-step="1">2 · Workflow IA</span><p class="tm-why" data-step="1">Une étape fixe, avec de l'IA dedans&nbsp;: <b>elle écrit, elle ne décide pas</b> de la suite.</p></div>
+    </div>
+    <div class="tm-stage"><div class="tm-doc"><div class="hd"><i></i><div><b>Fiche clip</b><small>trunksmagazine.com/clip/…</small></div></div>
+    <div class="tm-field"><span>Artiste</span><span class="tm-fill" style="--d:.2s">relié à sa fiche artiste</span></div>
+    <div class="tm-field"><span>Réalisation</span><span class="tm-fill" style="--d:.6s">réalisateur, beatmaker</span></div>
+    <div class="tm-field"><span>Chronique</span><span class="tm-fill" style="--d:1s">texte éditorial, en français</span></div>
+    <div class="tm-prose"><i style="width:100%;--d:1.4s"></i><i style="width:94%;--d:1.75s"></i><i style="width:98%;--d:2.0999999999999996s"></i><i style="width:72%;--d:2.4499999999999997s"></i><i style="width:90%;--d:2.8s"></i><i style="width:60%;--d:3.15s"></i></div>
+    <div class="tm-links"><span style="--d:3.6s">Spotify</span><span style="--d:3.9s">Apple Music</span><span style="--d:4.2s">Deezer</span></div></div>
+  <div class="tm-scan"></div>
+  <div class="tm-ai"><span class="ring"></span><span class="core">IA</span></div><div class="tm-ai-lbl">Le LLM rédige.<br>Le chemin, lui, est fixé.</div></div>
+  </div>
+  <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="cur">3 · Fiche IA</span><span class="">4 · Publication</span><span class="">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
+</section>
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Bingo : la brique, avant le clic">
+  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 4/7</div>
+  <div class="tm">
+    <div class="tm-txt">
+      <h2>En base, puis en ligne</h2>
+      <p class="lead">La fiche entre dans la base de données. Le clip apparaît sur le site et dans l'app, avec ses visuels.</p>
+      <div class="tm-ask"><span class="small">DANS LE CHAT : 1 AUTOMATISATION · 2 WORKFLOW IA · 3 ASSISTANT · 4 AGENT</span><span class="chip tm-brick c-teal" data-step="1">1 · Automatisation</span><p class="tm-why" data-step="1">Si X, alors Y&nbsp;: <b>la fiche est prête, donc on publie.</b> Aucune décision à prendre.</p></div>
+    </div>
+    <div class="tm-stage"><div class="tm-fly"><i></i><i style="width:80%"></i><i style="width:60%"></i></div><span class="tm-lbl" style="left:50px;top:350px">Fiche clip</span>
+  <div class="tm-db"><svg viewBox="0 0 170 210"><g fill="none" stroke="var(--teal)" stroke-width="2"><ellipse cx="85" cy="28" rx="70" ry="20" fill="var(--ink-2)"/>
+<path d="M15 28v150c0 11 31 20 70 20s70-9 70-20V28"/><path d="M15 78c0 11 31 20 70 20s70-9 70-20M15 128c0 11 31 20 70 20s70-9 70-20"/></g>
+<rect class="row" x="40" y="100" width="90" height="10" rx="5" fill="var(--ink-3)"/></svg><div class="lbl">BASE TRUNKS</div></div>
+  <span class="tm-wire" style="left:500px;top:250px;width:60px;transform:rotate(-40deg)"></span>
+  <span class="tm-wire" style="left:500px;top:300px;width:90px;transform:rotate(25deg)"></span>
+  <span class="tm-pkt" style="left:495px;top:240px;--tx:70px;--ty:-90px"></span>
+  <span class="tm-pkt" style="left:495px;top:295px;--tx:120px;--ty:60px;animation-delay:.3s"></span>
+  <div class="tm-web"><div class="bar">trunksmagazine.com</div><div class="tm-feed"><div class="it new"><i></i>Nouveau clip · à l'instant</div><div class="it"><i></i>Clip d'hier</div><div class="it"><i></i>Clip d'hier</div><div class="it"><i></i>Il y a 2 jours</div></div></div>
+  <div class="tm-phone"><div class="tm-feed"><div class="it new"><i></i>Nouveau clip · à l'instant</div><div class="it"><i></i>Clip d'hier</div><div class="it"><i></i>Clip d'hier</div><div class="it"><i></i>Il y a 2 jours</div></div></div></div>
+  </div>
+  <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="past">3 · Fiche IA</span><span class="cur">4 · Publication</span><span class="">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
+</section>
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Bingo : la brique, avant le clic">
+  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 5/7</div>
+  <div class="tm">
+    <div class="tm-txt">
+      <h2>Une constellation d'agents</h2>
+      <p class="lead">Dans Rockbot, chaque réseau a son agent. Tous lisent la même base via un MCP, et un manager les coordonne.</p>
+      <div class="tm-ask"><span class="small">DANS LE CHAT : 1 AUTOMATISATION · 2 WORKFLOW IA · 3 ASSISTANT · 4 AGENT</span><span class="chip tm-brick c-agent" data-step="1">4 · Agents</span><p class="tm-why" data-step="1">Chacun a <b>un objectif, pas un script</b>&nbsp;: faire grandir son compte. Ils choisissent quoi publier, quand, et comment.</p></div>
+    </div>
+    <div class="tm-stage"><div class="tm-const"><svg class="lines" viewBox="0 0 890 610" preserveAspectRatio="none"><line x1="445" y1="70" x2="445" y2="305"/><line x1="120" y1="140" x2="445" y2="305"/><line x1="105" y1="360" x2="445" y2="305"/><line x1="255" y1="530" x2="445" y2="305"/><line x1="635" y1="530" x2="445" y2="305"/><line x1="785" y1="360" x2="445" y2="305"/><line x1="770" y1="140" x2="445" y2="305"/><line x1="445" y1="70" x2="120" y2="140" style="opacity:.35"/><line x1="445" y1="70" x2="105" y2="360" style="opacity:.35"/><line x1="445" y1="70" x2="255" y2="530" style="opacity:.35"/><line x1="445" y1="70" x2="635" y2="530" style="opacity:.35"/><line x1="445" y1="70" x2="785" y2="360" style="opacity:.35"/><line x1="445" y1="70" x2="770" y2="140" style="opacity:.35"/></svg>
+  <div class="tm-hub"><div><b>Base</b>Trunks<br><small>MCP</small></div></div><div class="tm-node master" style="left:50.00%;top:11.48%;--c:var(--paper);--d:0s"><span class="av">TM</span><b>Trunks Master</b><small>le manager</small></div><div class="tm-node " style="left:13.48%;top:22.95%;--c:#ff5a5f;--d:0.8s"><span class="av">R</span><b>Radar</b><small>repère les clips à suivre</small></div><div class="tm-node " style="left:11.80%;top:59.02%;--c:#e1306c;--d:1.6s"><span class="av">IG</span><b>Insta</b><small>stories, reels, DM</small></div><div class="tm-node " style="left:28.65%;top:86.89%;--c:#25f4ee;--d:2.4s"><span class="av">TT</span><b>TikTok</b><small>vidéos, punchlines</small></div><div class="tm-node " style="left:71.35%;top:86.89%;--c:#ff3b30;--d:3.2s"><span class="av">YT</span><b>YouTube</b><small>shorts</small></div><div class="tm-node " style="left:88.20%;top:59.02%;--c:var(--paper);--d:4s"><span class="av">X</span><b>X</b><small>posts, réponses</small></div><div class="tm-node " style="left:86.52%;top:22.95%;--c:var(--amber);--d:4.8s"><span class="av">P</span><b>Punchlines</b><small>les meilleures phrases</small></div><span class="tm-msg" style="--x:150px;--y:250px;--d:1.6s">Story 12h en ligne</span><span class="tm-msg" style="--x:560px;--y:225px;--d:4s">Doublon bloqué</span><span class="tm-msg" style="--x:175px;--y:75px;--d:0.8s">3 clips repérés</span><span class="tm-msg" style="--x:470px;--y:440px;--d:2.4s">+31 % d'abonnés en 7 j</span></div></div>
+  </div>
+  <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="past">3 · Fiche IA</span><span class="past">4 · Publication</span><span class="cur">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
+</section>
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Lis la citation : c'est l'agent qui a ajouté la règle, seul">
+  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 6/7</div>
+  <div class="tm">
+    <div class="tm-txt">
+      <h2>Zoom sur un agent : Insta</h2>
+      <p class="lead">Un objectif (+10&nbsp;% d'abonnés par mois), des outils, et une boucle. Il recommence tous les jours.</p>
+      <div class="tm-ask"><span class="small">DANS LE CHAT : 1 AUTOMATISATION · 2 WORKFLOW IA · 3 ASSISTANT · 4 AGENT</span><span class="chip tm-brick c-agent" data-step="1">4 · Agent</span><p class="tm-why" data-step="1"><span class="tm-quote">« J'ai ajouté à la routine un contrôle anti-doublon qui bloque la publication. »<small>L'AGENT INSTA, APRÈS UNE STORY EN DOUBLE</small></span></p></div>
+    </div>
+    <div class="tm-stage"><div class="tm-loop"><span class="orbit"></span><span class="dot"></span><div class="tm-st" style="left:260px;top:60px;--d:0s"><b>Lit la base</b><small>via le MCP : le clip du jour</small></div><div class="tm-st" style="left:460px;top:260px;--d:2.5s"><b>Monte</b><small>story, reel, short</small></div><div class="tm-st" style="left:260px;top:460px;--d:5s"><b>Publie</b><small>12h, 20h, tague l'artiste</small></div><div class="tm-st" style="left:60px;top:260px;--d:7.5s"><b>Mesure</b><small>vues, abonnés, puis ajuste</small></div><div class="tm-center"><b>Insta</b><small>OBJECTIF : +10 % / MOIS</small></div></div>
+  <div class="tm-story"><div class="seg"><i style="--d:0s"></i><i style="--d:3s"></i><i style="--d:6s"></i></div>
+    <div class="fr f1" style="--d:0s">Le nouveau clip de la semaine</div><div class="fr f2" style="--d:3s">« La punchline du jour »</div><div class="fr f3" style="--d:6s">Abonne-toi à Trunks Mag</div><span class="tagb">@artiste</span></div>
+  <div class="tm-tools"><span>Montage vidéo</span><span>Base via MCP</span><span>Publication</span><span>DM aux artistes</span><span>Stats</span></div></div>
+  </div>
+  <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="past">3 · Fiche IA</span><span class="past">4 · Publication</span><span class="past">5 · Les agents</span><span class="cur">6 · Un agent</span><span class="">7 · La notif</span></div>
+</section>
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Bingo : la brique, avant le clic. Deux réponses">
+  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 7/7</div>
+  <div class="tm">
+    <div class="tm-txt">
+      <h2>La notif, au bon moment</h2>
+      <p class="lead">Pour chaque abonné, le système décide s'il notifie, quand et de quoi. Puis Claude écrit le message.</p>
+      <div class="tm-ask"><span class="small">DANS LE CHAT : 1 AUTOMATISATION · 2 WORKFLOW IA · 3 ASSISTANT · 4 AGENT</span><span class="chip tm-brick c-teal" data-step="1">1 · Automatisation</span><span class="chip tm-brick c-sky" data-step="1">+ 2 · Workflow IA</span><p class="tm-why" data-step="1">Le «&nbsp;push agent&nbsp;» porte mal son nom&nbsp;: <b>ce sont des règles</b>. L'IA n'écrit que le texte, et apprend des notifs ouvertes.</p></div>
+    </div>
+    <div class="tm-stage"><div class="tm-dec"><div class="q " style="--d:0s"><span class="ok">✓</span>Notifier cette personne ?<em>oui, elle suit l'artiste</em></div><div class="q " style="--d:0.6s"><span class="ok">✓</span>À quelle heure ?<em>19 h, son heure</em></div><div class="q " style="--d:1.2s"><span class="ok">✓</span>Combien cette semaine ?<em>rythme « régulier »</em></div><div class="q ia" style="--d:2s"><span class="ok">✓</span>Et le texte ?<em>Claude l'écrit</em></div><span class="own">Règles écrites à l'avance · l'IA seulement pour le texte</span></div>
+  <div class="tm-lock"><div class="time">19:00</div><div class="date">un soir de semaine</div>
+    <div class="tm-notif"><i>T</i><b>Trunks · maintenant</b><span>Ton artiste vient de sortir un clip. Tu l'écoutes en premier ?</span></div></div></div>
+  </div>
+  <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="past">3 · Fiche IA</span><span class="past">4 · Publication</span><span class="past">5 · Les agents</span><span class="past">6 · Un agent</span><span class="cur">7 · La notif</span></div>
+</section>
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Récap : chaque brique à sa place">
+  <div class="eyebrow"><span class="dot"></span>Trunks · le récap</div>
+  <h2>Un like, six étapes, trois briques</h2>
+  <div class="tm-chain" style="grid-template-columns:repeat(6,1fr)"><div class="k" style="--c:#ff5a5f;--i:0"><span class="n">1</span><b>Le like</b><small>Humain</small></div><div class="k" style="--c:var(--teal);--i:1"><span class="n">2</span><b>File d'attente</b><small>Automatisation</small></div><div class="k" style="--c:var(--sky);--i:2"><span class="n">3</span><b>Fiche</b><small>Workflow IA</small></div><div class="k" style="--c:var(--teal);--i:3"><span class="n">4</span><b>Publication</b><small>Automatisation</small></div><div class="k" style="--c:var(--rose);--i:4"><span class="n">5</span><b>Agents réseaux</b><small>Agents</small></div><div class="k" style="--c:var(--sky);--i:5"><span class="n">6</span><b>Notif</b><small>Auto + IA</small></div></div>
+  <div class="tm-back" data-step="1"><span class="ar">↺</span><span>Et la boucle se referme&nbsp;: <b>l'agent Radar repère les clips prometteurs</b>, un humain valide d'un like.</span></div>
+  <p class="punch" data-step="2" style="margin-top:auto">Des règles là où c'est sûr, de l'IA là où il y a du flou, <em>des agents là où il faut décider.</em></p>
 </section>
 
 <section class="slide b2" data-tag="Bloc 2 · Quiz" data-mode="equipes" data-note="+1 au premier juste">
