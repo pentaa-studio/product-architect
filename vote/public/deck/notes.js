@@ -15,6 +15,7 @@ window.NOTES = {
     [0.5, "Bloc 1 : 70 minutes."],
     [3, "Chat, 10 secondes : le mot qui suit.", "Clic 1 : les probabilités. Clic 2 : la phrase clé."],
     [3, "Chat avant le premier clic : qu'est-ce qui transforme un prédicteur en assistant ?"],
+    [2, "Les poids : une table de mixage. Laisse tourner le bruit quelques secondes.", "Clic 1 : l'entraînement, deviner le mot suivant, des milliers de milliards de fois.", "Clic 2 : les curseurs se règlent, la réponse devient propre. Les poids, ce sont ces nombres.", "Clic 3 : personne ne sait les lire. C'est l'interprétabilité."],
     [4, "Pari : le nombre de tokens de la phrase, dans le chat.", "Clic 1 : la réponse est 12. +1 à l'équipe la plus proche."],
     [4, "Lance le minuteur de 3 minutes : il s'affiche aussi chez les apprenants.", "Ils collent une US dans le tokenizer et écrivent le chiffre dans le chat."],
     [4, "Chat avant le premier clic : que faut-il lui donner pour qu'il réponde juste ?"],

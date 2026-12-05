@@ -611,6 +611,86 @@ h2 em { font-style: normal; color: var(--amber); }
   .tm-card { transform: translateY(var(--y)); }
 }
 
+/* ---------- Les poids : la table de mixage ---------- */
+.mx { display: grid; grid-template-columns: 480px 1fr; gap: 46px; flex: 1; min-height: 0; margin-top: 4px; }
+.mx-txt { display: flex; flex-direction: column; gap: 16px; }
+.mx-txt h2 { font-size: 52px; line-height: 1.05; margin: 0; }
+.mx-txt .lead { font-size: 24px; line-height: 1.4; margin: 0; }
+.mx-txt .lead b { color: var(--paper); font-weight: 600; }
+.mx-pt { font-size: 21px; line-height: 1.4; margin: 0; padding-left: 16px; border-left: 3px solid var(--line); color: var(--muted); }
+.mx-pt b { color: var(--paper); font-weight: 600; }
+.mx-pt.on { border-left-color: var(--sky); }
+.mx-txt .punch { margin-top: auto; font-size: 30px; line-height: 1.25; }
+.mx-stage { position: relative; height: 640px; border-radius: 22px; border: 1px solid var(--line); overflow: hidden;
+  background: radial-gradient(90% 70% at 50% 0%, color-mix(in srgb, var(--sky) 12%, transparent), transparent 70%), var(--ink); }
+.mx-io { position: absolute; top: 28px; left: 28px; right: 28px; display: grid; grid-template-columns: auto 1fr auto; gap: 18px; align-items: center; }
+.mx-q { font-size: 18px; padding: 10px 16px; border-radius: 12px; background: var(--ink-3); white-space: nowrap; }
+.mx-q small { display: block; font-family: var(--f-mono); font-size: 12px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+.mx-flow { height: 2px; background: repeating-linear-gradient(90deg, var(--muted) 0 8px, transparent 8px 16px); background-size: 32px 2px; opacity: .6; }
+.slide.active .mx-flow { animation: mxFlow 1s linear infinite; }
+@keyframes mxFlow { to { background-position: 32px 0; } }
+.mx-out { width: 230px; height: 70px; border-radius: 12px; background: var(--ink-3); position: relative; overflow: hidden; }
+.mx-out svg { position: absolute; left: 0; top: 0; width: 460px; height: 70px; }
+.mx-out path { fill: none; stroke-width: 2.5; stroke-linecap: round; transition: opacity .8s; }
+.mx-out .noise { stroke: #ff5a5f; } .mx-out .clean { stroke: var(--teal); opacity: 0; }
+.slide.active .mx-out svg { animation: mxWave 2s linear infinite; }
+@keyframes mxWave { to { transform: translateX(-230px); } }
+.slide[data-at="2"] .mx-out .noise, .slide[data-at="3"] .mx-out .noise { opacity: 0; }
+.slide[data-at="2"] .mx-out .clean, .slide[data-at="3"] .mx-out .clean { opacity: 1; }
+.slide[data-at="1"] .mx-out .noise { opacity: .55; }
+.slide[data-at="1"] .mx-out .clean { opacity: .45; }
+.mx-out-l { position: absolute; right: 28px; top: 104px; font-family: var(--f-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; color: #ff5a5f; }
+.mx-out-l b { font-weight: 400; }
+.mx-out-l b + b { display: none; color: var(--teal); }
+.slide[data-at="2"] .mx-out-l b:first-child, .slide[data-at="3"] .mx-out-l b:first-child { display: none; }
+.slide[data-at="2"] .mx-out-l b + b, .slide[data-at="3"] .mx-out-l b + b { display: inline; }
+.mx-desk { position: absolute; left: 28px; right: 28px; top: 140px; height: 300px; border-radius: 18px; padding: 22px 22px 16px;
+  background: linear-gradient(180deg, var(--ink-3), var(--ink-2)); border: 1px solid var(--line); display: flex; gap: 10px; }
+.mx-ch { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.mx-led { width: 10px; height: 10px; border-radius: 50%; background: var(--line); }
+.slide.active .mx-led { animation: mxLed .9s ease-in-out infinite alternate; animation-delay: var(--ld); }
+@keyframes mxLed { to { background: var(--sky); box-shadow: 0 0 10px var(--sky); } }
+.mx-track { position: relative; flex: 1; width: 6px; border-radius: 3px; background: var(--ink); box-shadow: inset 0 0 0 1px var(--line); }
+.mx-knob { position: absolute; left: 50%; width: 34px; height: 18px; margin-left: -17px; border-radius: 5px; top: calc(var(--r) * 1%);
+  background: linear-gradient(180deg, #f4f0ff, #a69ec6); box-shadow: 0 3px 8px #0009; transition: top 5s cubic-bezier(.3,.1,.2,1); }
+.mx-knob::after { content: ""; position: absolute; left: 4px; right: 4px; top: 8px; height: 2px; background: #17122a; }
+.slide.active .mx-knob { animation: mxJit 1.6s ease-in-out infinite alternate; animation-delay: var(--ld); }
+@keyframes mxJit { from { transform: translateY(-3px); } to { transform: translateY(3px); } }
+.slide[data-at="1"] .mx-knob, .slide[data-at="2"] .mx-knob, .slide[data-at="3"] .mx-knob { top: calc(var(--t) * 1%); }
+.slide[data-at="1"] .mx-knob { animation: mxNudge .5s steps(2) infinite; }
+@keyframes mxNudge { 50% { transform: translateY(-2px); } }
+.slide[data-at="2"] .mx-knob, .slide[data-at="3"] .mx-knob { animation: none; transition-duration: 1.2s; }
+.mx-ch span { font-family: var(--f-mono); font-size: 11px; color: var(--muted); }
+.mx-cap { position: absolute; left: 28px; right: 28px; top: 450px; display: flex; justify-content: space-between; font-size: 16px; color: var(--muted); }
+.mx-cap b { color: var(--paper); font-weight: 600; }
+.mx-train { position: absolute; left: 28px; right: 28px; bottom: 26px; height: 128px; border-radius: 16px; border: 1.5px solid var(--sky); padding: 16px 20px;
+  display: grid; grid-template-columns: 1fr auto; gap: 8px 20px; align-items: center; opacity: 0; transform: translateY(20px); transition: opacity .6s, transform .6s; }
+.slide[data-at="1"] .mx-train { opacity: 1; transform: none; }
+.mx-guess { font-size: 26px; font-weight: 600; }
+.mx-guess .w { position: relative; display: inline-block; width: 150px; height: 1.25em; vertical-align: bottom; }
+.mx-guess .w i { position: absolute; left: 0; top: 0; font-style: normal; opacity: 0; white-space: nowrap; }
+.slide[data-at="1"] .mx-guess .w i { animation: mxG 4.5s infinite; animation-delay: var(--d); }
+@keyframes mxG { 0% { opacity: 0; transform: translateY(10px); } 5%, 28% { opacity: 1; transform: none; } 33%, 100% { opacity: 0; } }
+.mx-guess .w i.ko { color: #ff5a5f; } .mx-guess .w i.ok { color: var(--teal); }
+.mx-rule { grid-column: 1; font-size: 17px; color: var(--muted); }
+.mx-count { grid-row: span 2; text-align: right; font-family: var(--f-mono); }
+.mx-count small { display: block; font-size: 12px; letter-spacing: .1em; color: var(--muted); text-transform: uppercase; }
+.mx-count .c { position: relative; display: block; height: 34px; width: 330px; }
+.mx-count .c i { position: absolute; right: 0; font-style: normal; font-size: 26px; color: var(--sky); opacity: 0; white-space: nowrap; }
+.slide[data-at="1"] .mx-count .c i { animation: mxC 6s infinite; animation-delay: var(--d); }
+@keyframes mxC { 0% { opacity: 0; } 4%, 30% { opacity: 1; } 34%, 100% { opacity: 0; } }
+.mx-nums { position: absolute; left: 0; right: 0; bottom: 26px; height: 128px; overflow: hidden; opacity: 0; transition: opacity .8s;
+  mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent); }
+.slide[data-at="2"] .mx-nums, .slide[data-at="3"] .mx-nums { opacity: 1; }
+.mx-nums div { display: flex; gap: 26px; white-space: nowrap; font-family: var(--f-mono); font-size: 24px; color: var(--muted); width: max-content; }
+.mx-nums div + div { margin-top: 14px; font-size: 18px; opacity: .6; }
+.slide.active .mx-nums div { animation: mxTick 28s linear infinite; }
+.slide.active .mx-nums div + div { animation-duration: 40s; animation-direction: reverse; }
+@keyframes mxTick { to { transform: translateX(-50%); } }
+.mx-nums span + span::before { content: "·"; margin-right: 26px; color: var(--line); }
+.mx-nums .lbl::before { content: none !important; }
+.mx-nums .lbl { white-space: nowrap; position: absolute; left: 50%; bottom: 0; transform: translateX(-50%); font-family: var(--f-mono); font-size: 13px; letter-spacing: .12em; color: var(--paper); text-transform: uppercase; background: var(--ink); padding: 4px 10px; border-radius: 6px; }
+@media (prefers-reduced-motion: reduce) { .mx-knob { transition: none; } }
 .live { display: inline-flex; align-items: center; gap: 12px; font-family: var(--f-mono); font-size: 20px; letter-spacing: .1em; text-transform: uppercase; color: var(--rose); }
 .live::before { content: ""; width: 14px; height: 14px; border-radius: 50%; background: var(--rose); animation: pulse 1.4s ease-in-out infinite; }
 @keyframes pulse { 50% { opacity: .25; } }
@@ -1120,6 +1200,30 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
   <div class="result" data-step="3"><span class="op">=</span><p>Des capacités que personne n'a programmées une par une.</p></div>
   <div class="ask" data-until="2"><b>À VOUS</b><span>Selon vous, qu'est-ce qui transforme un prédicteur de texte en assistant&nbsp;?</span></div>
+</section>
+
+<section class="slide" data-tag="Bloc 1 · Comprendre" data-mode="chat" data-note="Les poids · 3 clics">
+  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Le LLM utile au PM</div>
+  <div class="mx">
+    <div class="mx-txt">
+      <h2>Les poids&nbsp;: une table de mixage géante</h2>
+      <p class="lead">Ta question entre d'un côté, la réponse sort de l'autre. Entre les deux, <b>des milliards de curseurs</b>. Chaque réglage est un nombre&nbsp;: un poids.</p>
+      <p class="mx-pt" data-step="1"><b>L'entraînement.</b> Un seul jeu&nbsp;: deviner le mot suivant. À chaque erreur, on tourne tous les curseurs d'un cheveu. Puis on recommence.</p>
+      <p class="mx-pt" data-step="2"><b>À la fin</b>, les réglages contiennent la grammaire, des faits, des styles. Personne ne les a écrits à la main.</p>
+      <p class="punch" data-step="3">Même ses créateurs <em>ne savent pas lire</em> ces nombres.</p>
+    </div>
+    <div class="mx-stage">
+      <div class="mx-io"><span class="mx-q"><small>Entrée</small>« Une playlist pour un dimanche pluvieux »</span><span class="mx-flow"></span>
+        <span class="mx-out"><svg viewBox="0 0 460 70"><path class="noise" d="M0,20.3 L4,37.5 L8,27.7 L12,40.8 L16,42.0 L20,10.7 L24,7.7 L28,53.9 L32,21.5 L36,20.1 L40,62.8 L44,33.3 L48,53.8 L52,33.7 L56,42.8 L60,15.4 L64,42.6 L68,55.6 L72,36.3 L76,48.5 L80,44.6 L84,10.6 L88,49.5 L92,40.1 L96,23.9 L100,8.7 L104,55.5 L108,33.5 L112,47.3 L116,56.2 L120,47.0 L124,58.6 L128,29.1 L132,51.9 L136,31.9 L140,59.4 L144,56.2 L148,12.5 L152,14.6 L156,19.2 L160,61.1 L164,31.4 L168,42.1 L172,23.9 L176,35.4 L180,28.6 L184,26.7 L188,39.8 L192,39.7 L196,57.6 L200,45.2 L204,59.0 L208,55.0 L212,62.5 L216,44.6 L220,16.1 L224,55.2 L228,61.0 L232,57.7 L236,38.9 L240,47.0 L244,18.8 L248,53.6 L252,39.1 L256,23.0 L260,10.6 L264,54.8 L268,62.4 L272,12.0 L276,51.8 L280,30.0 L284,15.4 L288,23.5 L292,50.1 L296,55.9 L300,9.5 L304,41.4 L308,9.5 L312,47.2 L316,25.5 L320,56.3 L324,61.9 L328,35.3 L332,62.9 L336,24.3 L340,11.3 L344,40.6 L348,8.8 L352,18.1 L356,29.8 L360,41.2 L364,15.7 L368,9.4 L372,55.6 L376,24.6 L380,60.7 L384,57.2 L388,28.2 L392,32.8 L396,36.1 L400,43.1 L404,40.4 L408,38.3 L412,41.7 L416,59.7 L420,35.4 L424,31.1 L428,47.3 L432,20.3 L436,23.9 L440,61.8 L444,36.2 L448,37.7 L452,7.6 L456,30.3 L460,39.5"/><path class="clean" d="M0,35.0 L4,42.1 L8,48.4 L12,53.3 L16,56.3 L20,56.9 L24,55.3 L28,51.5 L32,45.9 L36,39.2 L40,32.0 L44,25.1 L48,19.3 L52,15.2 L56,13.2 L60,13.5 L64,16.0 L68,20.7 L72,26.8 L76,33.8 L80,40.9 L84,47.4 L88,52.6 L92,55.9 L96,57.0 L100,55.7 L104,52.3 L108,46.9 L112,40.4 L116,33.2 L120,26.2 L124,20.2 L128,15.8 L132,13.3 L136,13.2 L140,15.5 L144,19.8 L148,25.7 L152,32.6 L156,39.8 L160,46.4 L164,51.9 L168,55.5 L172,57.0 L176,56.1 L180,53.0 L184,47.9 L188,41.5 L192,34.4 L196,27.4 L200,21.1 L204,16.4 L208,13.6 L212,13.1 L216,14.9 L220,18.9 L224,24.6 L228,31.4 L232,38.6 L236,45.4 L240,51.1 L244,55.1 L248,56.9 L252,56.4 L256,53.6 L260,48.9 L264,42.6 L268,35.6 L272,28.5 L276,22.1 L280,17.0 L284,13.9 L288,13.0 L292,14.5 L296,18.1 L300,23.6 L304,30.2 L308,37.4 L312,44.3 L316,50.2 L320,54.5 L324,56.8 L328,56.7 L332,54.2 L336,49.8 L340,43.8 L344,36.8 L348,29.6 L352,23.1 L356,17.7 L360,14.3 L364,13.0 L368,14.1 L372,17.4 L376,22.6 L380,29.1 L384,36.2 L388,43.2 L392,49.3 L396,54.0 L400,56.5 L404,56.8 L408,54.8 L412,50.7 L416,44.9 L420,38.0 L424,30.8 L428,24.1 L432,18.5 L436,14.7 L440,13.1 L444,13.7 L448,16.7 L452,21.6 L456,27.9 L460,35.0"/></svg></span></div>
+      <span class="mx-out-l"><b>Réglage au hasard : du bruit</b><b>Bien réglé : une vraie réponse</b></span>
+      <div class="mx-desk"><div class="mx-ch" style="--r:45;--t:44;--ld:-0.63s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>01</span></div><div class="mx-ch" style="--r:10;--t:63;--ld:-1.31s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>02</span></div><div class="mx-ch" style="--r:16;--t:77;--ld:-0.93s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>03</span></div><div class="mx-ch" style="--r:68;--t:68;--ld:-0.06s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>04</span></div><div class="mx-ch" style="--r:59;--t:52;--ld:-0.11s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>05</span></div><div class="mx-ch" style="--r:15;--t:33;--ld:-0.68s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>06</span></div><div class="mx-ch" style="--r:76;--t:14;--ld:-1.52s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>07</span></div><div class="mx-ch" style="--r:84;--t:26;--ld:-0.93s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>08</span></div><div class="mx-ch" style="--r:11;--t:43;--ld:-0.94s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>09</span></div><div class="mx-ch" style="--r:10;--t:59;--ld:-0.07s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>10</span></div><div class="mx-ch" style="--r:21;--t:74;--ld:-0.67s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>11</span></div><div class="mx-ch" style="--r:73;--t:71;--ld:-0.91s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>12</span></div><div class="mx-ch" style="--r:75;--t:64;--ld:-0.29s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>13</span></div><div class="mx-ch" style="--r:78;--t:41;--ld:-1.02s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>14</span></div><div class="mx-ch" style="--r:51;--t:17;--ld:-0.88s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>15</span></div><div class="mx-ch" style="--r:12;--t:22;--ld:-0.10s"><span class="mx-led"></span><span class="mx-track"><i class="mx-knob"></i></span><span>16</span></div></div>
+      <div class="mx-cap"><span>Ici, <b>16 curseurs</b>.</span><span>Un vrai modèle&nbsp;: <b>des dizaines de milliards</b>.</span></div>
+      <div class="mx-train"><div class="mx-guess">«&nbsp;Le chat est sur le…&nbsp;» <span class="w"><i class="ko" style="--d:0s">frigo ✗</i><i class="ko" style="--d:1.5s">toit ✗</i><i class="ok" style="--d:3s">tapis ✓</i></span></div>
+        <div class="mx-count"><small>On recommence</small><span class="c"><i style="--d:0s">1 essai</i><i style="--d:2s">1 milliard d'essais</i><i style="--d:4s">des milliers de milliards</i></span></div>
+        <div class="mx-rule">Faux&nbsp;? Tous les curseurs bougent un tout petit peu vers la bonne réponse.</div></div>
+      <div class="mx-nums"><div><span>−0,1905</span><span>0,2391</span><span>1,6968</span><span>−0,1374</span><span>0,0314</span><span>0,3495</span><span>−1,2614</span><span>0,0476</span><span>0,5195</span><span>1,1719</span><span>−1,6235</span><span>−0,7864</span><span>−1,6373</span><span>1,2386</span><span>−0,1905</span><span>0,2391</span><span>1,6968</span><span>−0,1374</span><span>0,0314</span><span>0,3495</span><span>−1,2614</span><span>0,0476</span><span>0,5195</span><span>1,1719</span><span>−1,6235</span><span>−0,7864</span><span>−1,6373</span><span>1,2386</span></div><div><span>−0,05086</span><span>0,31495</span><span>0,33282</span><span>−0,71480</span><span>−0,97828</span><span>−0,25049</span><span>−0,45190</span><span>0,62070</span><span>0,38119</span><span>0,20291</span><span>0,11638</span><span>0,32264</span><span>−0,70939</span><span>−0,11989</span><span>−0,67547</span><span>0,81195</span><span>−0,05086</span><span>0,31495</span><span>0,33282</span><span>−0,71480</span><span>−0,97828</span><span>−0,25049</span><span>−0,45190</span><span>0,62070</span><span>0,38119</span><span>0,20291</span><span>0,11638</span><span>0,32264</span><span>−0,70939</span><span>−0,11989</span><span>−0,67547</span><span>0,81195</span></div><span class="lbl">Les poids, en vrai : un énorme fichier de nombres</span></div>
+    </div>
+  </div>
 </section>
 
 <section class="slide" data-tag="Bloc 1 · Comprendre" data-mode="equipes" data-note="+1 au pari le plus proche">
