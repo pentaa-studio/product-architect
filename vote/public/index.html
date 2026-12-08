@@ -201,7 +201,7 @@ function word(act,closed){
 }
 
 function draw(force){
-  if(!me.name||!me.team) return join();
+  if(!me.name||!me.team){ if(!$("#nm")) join(); return; }  // keep the form while someone types
   if(!state) return waiting('Connexion…');
   const act=state.act, closed=state.phase==='closed';
   const key=`${act?.id}|${state.phase}|${state.run}`;
