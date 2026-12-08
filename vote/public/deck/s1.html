@@ -628,6 +628,43 @@ h2 em { font-style: normal; color: var(--amber); }
 .hz { font-size: 24px; line-height: 1.35; margin: 0; color: var(--muted); font-style: italic; }
 .hz span { font-family: var(--f-mono); font-style: normal; font-size: 15px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin-right: 10px; }
 
+/* ---------- Le cheval-réseau (slides 12 à 15) ---------- */
+.hz-scene .hz-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+.hz-scene .eyebrow, .hz-txt { position: relative; z-index: 1; }
+.hz-txt { width: 600px; display: flex; flex-direction: column; gap: 18px; margin-top: 46px; }
+.hz-txt .k { font-family: var(--f-mono); font-size: 18px; letter-spacing: .3em; text-transform: uppercase; color: var(--sky); font-weight: 700; }
+.hz-txt h2 { font-size: 64px; }
+.hz-txt .d { font-size: 27px; line-height: 1.4; color: var(--muted); margin: 0 0 8px; font-style: italic; }
+.hz-txt .pt { font-size: 24px; line-height: 1.4; margin: 0; color: var(--muted); padding-left: 18px; border-left: 3px solid var(--sky); }
+.hz-txt .pt b { color: var(--paper); font-weight: 600; }
+.hz-svg text { font-family: var(--f-display); fill: var(--paper); }
+.hz-svg .mono { font-family: var(--f-mono); letter-spacing: .08em; }
+.hz-svg .mut { fill: var(--muted); }
+.hz-svg .num { font-weight: 700; font-variant-numeric: tabular-nums; }
+.hz-svg .ok { fill: var(--teal); font-weight: 700; }
+.hz-svg .ko { fill: var(--amber); font-weight: 700; }
+.hz-svg .hz-p { stroke: var(--sky); }
+.hz-svg .hz-n { stroke: var(--amber); }
+.hz-svg .hz-hl { stroke: var(--teal); }
+.hz-svg .hz-f { stroke: var(--paper); }
+.hz-svg .hz-g { stroke: var(--muted); }
+.hz-svg .hz-ghost { opacity: .45; }
+.hz-svg .hz-ghost .hz-dot { opacity: .3; }
+.hz-svg .hz-dot { fill: var(--paper); opacity: .55; }
+.hz-svg .hz-card { fill: var(--ink); stroke: var(--line); stroke-width: 1.5; }
+.hz-svg .hz-ring { fill: none; stroke: var(--teal); stroke-width: 3; }
+.hz-svg .hz-lead { stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 5; }
+.hz-svg .hz-word { fill: var(--sky); }
+.hz-svg .hz-pill { fill: var(--ink); stroke: var(--line); stroke-width: 1.5; }
+.hz-svg .hz-pill.strong { fill: var(--paper); stroke: none; }
+.hz-svg .pilltxt { fill: var(--paper); font-weight: 600; }
+.hz-svg .pilltxt.strong { fill: var(--ink); }
+.hz-svg .hz-reward { fill: var(--teal); }
+.hz-svg .hz-ground { stroke: var(--line); stroke-width: 3; }
+.hz-svg .hz-speed { stroke: var(--sky); stroke-width: 3; stroke-linecap: round; }
+.hz-svg .hz-lens { fill: var(--ink); stroke: var(--paper); stroke-width: 5; }
+.hz-svg .hz-handle { stroke: var(--paper); stroke-width: 14; stroke-linecap: round; }
+
 /* ---------- Ancienne table de mixage (plus utilisée) ---------- */
 .mx { display: grid; grid-template-columns: 480px 1fr; gap: 46px; flex: 1; min-height: 0; margin-top: 4px; }
 .mx-txt { display: flex; flex-direction: column; gap: 16px; }
@@ -1217,36 +1254,54 @@ html.light .grain-layer { opacity: .04; }
   <div class="result" data-step="3"><span class="op">=</span><p>Des capacités que personne n'a programmées une par une.</p></div>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Comprendre">
-  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Le LLM utile au PM</div>
-  <h2>Du poulain au cheval de course</h2>
-  <div class="ride">
-    <div class="st">
-      <span class="n">01 · Il naît</span>
-      <h3>Le poulain</h3>
-      <p class="horse">Un cerveau plein de connexions. Il ne sait encore rien faire.</p>
-      <div class="ia"><span class="label">Côté IA</span><p><b>Le modèle</b> avant entraînement&nbsp;: des milliards de <b>paramètres</b>, réglés au hasard. Il ne sort que du bruit.</p></div>
-    </div>
-    <div class="st" data-step="1">
-      <span class="n">02 · Il observe</span>
-      <h3>Le troupeau</h3>
-      <p class="horse">Des années à regarder, imiter, se tromper, recommencer.</p>
-      <div class="ia"><span class="label">Côté IA</span><p>Un seul jeu&nbsp;: <b>deviner le mot suivant</b>, des milliers de milliards de fois. À chaque erreur, chaque connexion se renforce ou s'affaiblit d'un cheveu. Ces forces, ce sont <b>les poids</b>.</p></div>
-    </div>
-    <div class="st" data-step="2">
-      <span class="n">03 · On le dresse</span>
-      <h3>Le dressage</h3>
-      <p class="horse">Le dresseur récompense ce qu'il attend&nbsp;: partir au signal, tenir sa ligne.</p>
-      <div class="ia"><span class="label">Côté IA</span><p><b>Le second entraînement</b>&nbsp;: on récompense les réponses qui suivent la consigne. C'est ce qui en fait <b>un assistant</b>.</p></div>
-    </div>
-    <div class="st" data-step="3">
-      <span class="n">04 · Il court</span>
-      <h3>Le cheval de course</h3>
-      <p class="horse">Puissant, rapide, prêt à partir.</p>
-      <div class="ia"><span class="label">Côté IA</span><p><b>Le modèle livré</b>&nbsp;: Claude, GPT, Gemini. Ses poids sont <b>figés</b>&nbsp;: il n'apprend plus en courant.</p></div>
-    </div>
+<section class="slide hz-scene" data-scene="foal" data-tag="Bloc 1 · Comprendre">
+  <svg class="hz-svg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Du poulain au cheval de course · 1/4</div>
+  <div class="hz-txt">
+    <span class="k">01 · Le modèle</span>
+    <h2>Un poulain vient de naître</h2>
+    <p class="d">Un cerveau plein de connexions. Il ne sait encore rien faire.</p>
+    <p class="pt" data-step="1"><b>Chaque connexion est un paramètre.</b> Sa force est un nombre&nbsp;: son poids.</p>
+    <p class="pt" data-step="2"><b>Combien&nbsp;?</b> Llama 3 va de 8 à 405 milliards. Les plus gros modèles ne disent plus leur taille.</p>
+    <p class="pt" data-step="3"><b>Au départ, tout est réglé au hasard.</b> Il ne sort que du bruit.</p>
   </div>
-  <p class="punch" data-step="4">Même son dresseur <em>ne sait pas lire</em> ce qu'il y a dans sa tête.</p>
+</section>
+
+<section class="slide hz-scene" data-scene="herd" data-tag="Bloc 1 · Comprendre">
+  <svg class="hz-svg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Du poulain au cheval de course · 2/4</div>
+  <div class="hz-txt">
+    <span class="k">02 · Le pré-entraînement</span>
+    <h2>Il regarde le troupeau</h2>
+    <p class="d">Des années à regarder, imiter, se tromper, recommencer.</p>
+    <p class="pt" data-step="1"><b>Pour un LLM&nbsp;: des milliers de milliards de mots.</b> Un seul jeu&nbsp;: deviner le mot suivant.</p>
+    <p class="pt" data-step="2"><b>Faux&nbsp;?</b> Chaque connexion se renforce ou s'affaiblit d'un cheveu. Et on recommence.</p>
+    <p class="pt" data-step="3"><b>À la fin</b>, les poids contiennent la grammaire, des faits, des styles. Personne ne les a écrits.</p>
+  </div>
+</section>
+
+<section class="slide hz-scene" data-scene="train" data-tag="Bloc 1 · Comprendre">
+  <svg class="hz-svg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Du poulain au cheval de course · 3/4</div>
+  <div class="hz-txt">
+    <span class="k">03 · Le second entraînement</span>
+    <h2>Le dressage</h2>
+    <p class="d">Le dresseur récompense ce qu'il attend&nbsp;: partir au signal, tenir sa ligne.</p>
+    <p class="pt" data-step="1"><b>Pour un LLM&nbsp;: des humains comparent des réponses.</b> La meilleure est récompensée.</p>
+    <p class="pt" data-step="2"><b>Il apprend à suivre une consigne</b>, à garder un ton, à refuser. C'est ce qui en fait un assistant.</p>
+  </div>
+</section>
+
+<section class="slide hz-scene" data-scene="race" data-tag="Bloc 1 · Comprendre">
+  <svg class="hz-svg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Du poulain au cheval de course · 4/4</div>
+  <div class="hz-txt">
+    <span class="k">04 · Le modèle livré</span>
+    <h2>Le cheval de course</h2>
+    <p class="d">Puissant, rapide, prêt à courir.</p>
+    <p class="pt" data-step="1"><b>C'est Claude, GPT, Gemini.</b> Ses poids sont figés&nbsp;: il n'apprend plus en courant.</p>
+    <p class="pt" data-step="2"><b>Même son dresseur ne sait pas lire</b> ce qu'il y a dans sa tête.</p>
+  </div>
 </section>
 
 <section class="slide" data-tag="Bloc 1 · Comprendre">
@@ -2793,6 +2848,238 @@ function defs(acc){return `<defs>
   }
   new MutationObserver(sync).observe(slide, { attributes: true, attributeFilter: ['class', 'data-at'] });
   sync();
+})();
+</script>
+<script>
+/* Slides « Du poulain au cheval de course » : un cheval dessiné en réseau.
+   Chaque trait est une connexion, donc un paramètre ; son épaisseur et sa couleur montrent son poids. */
+(function () {
+  const scenes = Array.from(document.querySelectorAll('.slide.hz-scene'));
+  if (!scenes.length) return;
+  const SVGNS = 'http://www.w3.org/2000/svg';
+  const rnd = i => { const x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); };
+  const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+  const lerp = (a, b, t) => a + (b - a) * t;
+  const eOC = t => 1 - Math.pow(1 - t, 3);
+  const eIO = t => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+  const seg = (t, a, b) => clamp((t - a) / (b - a));
+  const f1 = v => (+v).toFixed(1);
+  const fr = v => v.toFixed(2).replace('.', ',').replace('-', '−');
+  let reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+
+  /* Silhouette d'un cheval adulte, de profil, tête à droite. Sol à y = 460. */
+  const HORSE = [[132,172],[200,160],[290,163],[370,150],[420,118],[468,84],[480,62],[492,84],[506,92],[540,128],[572,182],[566,206],[540,210],[512,190],[478,184],[442,228],[428,282],
+    [420,312],[416,372],[414,436],[424,460],[396,460],[394,438],[392,376],[386,318],
+    [340,304],[260,302],
+    [216,316],[214,372],[208,436],[218,460],[190,460],[186,438],[176,380],[156,330],
+    [132,290],[122,234],[118,196],[96,238],[88,306],[104,314],[114,252],[126,210]];
+  const NOSE = 10;
+  /* Le poulain : pattes plus longues, corps plus court, tête plus grosse. */
+  const FOAL = HORSE.map(([x, y]) => {
+    let X = 330 + (x - 330) * .8, Y = y > 300 ? 300 + (y - 300) * 1.3 : y;
+    if (x > 400 && y < 240) Y = 215 + (Y - 215) * .72;
+    if (x > 440 && y < 240) { X += (X - 455) * .22; Y += (Y - 170) * .22; }
+    return [X, Y];
+  });
+
+  function inside(p, poly) { let c = false; for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) { const a = poly[i], b = poly[j]; if ((a[1] > p[1]) !== (b[1] > p[1]) && p[0] < (b[0] - a[0]) * (p[1] - a[1]) / (b[1] - a[1]) + a[0]) c = !c; } return c; }
+  function dSeg(p, a, b) { const dx = b[0] - a[0], dy = b[1] - a[1], L = dx * dx + dy * dy || 1; const t = clamp(((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / L); return Math.hypot(p[0] - a[0] - t * dx, p[1] - a[1] - t * dy); }
+  const nearEdge = (p, poly) => poly.some((a, i) => dSeg(p, a, poly[(i + 1) % poly.length]) < 2.5);
+
+  /* Construit le réseau : contour densifié + points intérieurs, reliés à leurs voisins. */
+  function mesh(poly, seed, n) {
+    const pts = [];
+    poly.forEach((a, i) => { const b = poly[(i + 1) % poly.length]; pts.push(a); const L = Math.hypot(b[0] - a[0], b[1] - a[1]); const k = Math.floor(L / 44); for (let j = 1; j <= k; j++) { const t = j / (k + 1); pts.push([lerp(a[0], b[0], t), lerp(a[1], b[1], t)]); } });
+    const nOut = pts.length;
+    const xs = poly.map(p => p[0]), ys = poly.map(p => p[1]);
+    const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    for (let k = 0; k < 6000 && pts.length < nOut + n; k++) {
+      const p = [lerp(x0, x1, rnd(seed + k * 2.13)), lerp(y0, y1, rnd(seed + k * 3.71 + .5))];
+      if (!inside(p, poly)) continue;
+      if (pts.some(q => Math.hypot(q[0] - p[0], q[1] - p[1]) < 27)) continue;
+      if (poly.some((a, i) => dSeg(p, a, poly[(i + 1) % poly.length]) < 12)) continue;
+      pts.push(p);
+    }
+    const E = [], seen = new Set();
+    const add = (a, b, out) => { const key = a < b ? a + '-' + b : b + '-' + a; if (seen.has(key)) return; seen.add(key); const r = rnd(seed + E.length * 1.7); E.push({ a, b, out, r, w0: rnd(seed + E.length * 5.3) * 2 - 1, wT: (rnd(seed + E.length * 9.1) > .5 ? 1 : -1) * (.25 + .75 * rnd(seed + E.length * 2.9)) }); };
+    for (let i = 0; i < nOut; i++) add(i, (i + 1) % nOut, true);
+    pts.forEach((p, a) => {
+      pts.map((q, b) => [Math.hypot(q[0] - p[0], q[1] - p[1]), b]).filter(x => x[1] !== a).sort((u, v) => u[0] - v[0]).slice(0, 5).forEach(([L, b]) => {
+        if (L > 92) return; const q = pts[b];
+        const ok = [.2, .4, .6, .8].every(t => { const m = [lerp(p[0], q[0], t), lerp(p[1], q[1], t)]; return inside(m, poly) || nearEdge(m, poly); });
+        if (ok) add(a, b, false);
+      });
+    });
+    return { pts, E, nOut };
+  }
+
+  /* Place un réseau à l'écran : centre horizontal, ligne de sol, hauteur. */
+  function place(poly, m, cx, gy, h) {
+    const xs = poly.map(p => p[0]), ys = poly.map(p => p[1]);
+    const mx = (Math.min(...xs) + Math.max(...xs)) / 2, maxY = Math.max(...ys), s = h / (maxY - Math.min(...ys));
+    const T = ([x, y]) => [cx + (x - mx) * s, gy - (maxY - y) * s];
+    return { P: m.pts.map(T), T };
+  }
+
+  /* Dessine un cheval-réseau dans un groupe SVG et renvoie de quoi l'animer. */
+  function horse(parent, poly, seed, n, cx, gy, h, cls) {
+    const m = mesh(poly, seed, n), pl = place(poly, m, cx, gy, h);
+    const g = document.createElementNS(SVGNS, 'g'); if (cls) g.setAttribute('class', cls); parent.appendChild(g);
+    const lines = m.E.map(e => { const l = document.createElementNS(SVGNS, 'line'); const A = pl.P[e.a], B = pl.P[e.b];
+      l.setAttribute('x1', f1(A[0])); l.setAttribute('y1', f1(A[1])); l.setAttribute('x2', f1(B[0])); l.setAttribute('y2', f1(B[1])); l.setAttribute('stroke-linecap', 'round'); g.appendChild(l); e.el = l; e.mid = [(A[0] + B[0]) / 2, (A[1] + B[1]) / 2]; return l; });
+    pl.P.forEach((p, i) => { const c = document.createElementNS(SVGNS, 'circle'); c.setAttribute('cx', f1(p[0])); c.setAttribute('cy', f1(p[1])); c.setAttribute('r', i < m.nOut ? 2.6 : 3.2); c.setAttribute('class', 'hz-dot'); g.appendChild(c); });
+    return { g, E: m.E, P: pl.P, T: pl.T, nose: pl.T(poly[NOSE]), lines };
+  }
+  function paint(H, wf, cls) {
+    for (const e of H.E) { const w = clamp(wf(e), -1, 1), a = Math.abs(w);
+      e.el.setAttribute('stroke-width', f1(.7 + a * 3.4)); e.el.setAttribute('stroke-opacity', (.18 + a * .72).toFixed(2));
+      e.el.setAttribute('class', cls ? cls(e, w) : (w >= 0 ? 'hz-p' : 'hz-n')); }
+  }
+
+  const txt = (x, y, s, size, cls, anchor) => `<text x="${f1(x)}" y="${f1(y)}" font-size="${size}" class="${cls || ''}"${anchor ? ` text-anchor="${anchor}"` : ''}>${s}</text>`;
+  const card = (x, y, w, h) => `<rect x="${f1(x)}" y="${f1(y)}" width="${w}" height="${h}" rx="16" class="hz-card"/>`;
+  const GLYPHS = 'azertyuiopqsdfghjklmwxcvbn#%&?!€$@*0123456789éèàù';
+  const noise = (k, n) => Array.from({ length: n }, (_, i) => (rnd(k * 31 + i * 7) < .16 ? ' ' : GLYPHS[Math.floor(rnd(k * 13 + i * 3.3) * GLYPHS.length)])).join('');
+
+  /* ---------- Les quatre scènes ---------- */
+  const SCENES = {
+    /* 1. Le modèle : un poulain, connexions réglées au hasard. */
+    foal(root, ov) {
+      const H = horse(root, FOAL, 11, 34, 1260, 770, 400);
+      const pick = H.E.filter(e => !e.out).sort((a, b) => Math.hypot(a.mid[0] - 1130, a.mid[1] - 520) - Math.hypot(b.mid[0] - 1130, b.mid[1] - 520))[0];
+      return (t, at, ts) => {
+        paint(H, e => Math.sin(t * (.6 + e.r * 1.6) + e.r * 40) * (.35 + .65 * rnd(e.r * 99)), (e, w) => e === pick && at >= 1 ? 'hz-hl' : (w >= 0 ? 'hz-p' : 'hz-n'));
+        H.g.setAttribute('transform', `translate(0,${f1(Math.sin(t * 1.4) * 4)})`);
+        let o = '';
+        if (at >= 1) {
+          const p = eOC(seg(ts, 0, .6)), w = Math.sin(t * (.6 + pick.r * 1.6) + pick.r * 40) * (.35 + .65 * rnd(pick.r * 99));
+          const lx = 780, ly = 330;
+          o += `<g opacity="${f1(p)}"><circle cx="${f1(pick.mid[0])}" cy="${f1(pick.mid[1])}" r="16" class="hz-ring"/><line x1="${f1(pick.mid[0])}" y1="${f1(pick.mid[1] - 16)}" x2="${lx + 300}" y2="${ly + 14}" class="hz-lead"/>` +
+            card(lx - 10, ly - 46, 310, 120) + txt(lx + 10, ly - 10, '1 CONNEXION = 1 PARAMÈTRE', 15, 'mono mut') + txt(lx + 10, ly + 46, 'poids&#160;: ' + fr(w), 40, 'num') + '</g>';
+        }
+        if (at >= 2) {
+          const p = eOC(seg(ts, 0, 2.2)), v = Math.round(lerp(0, 405, p));
+          o += `<g opacity="${f1(seg(ts, 0, .4))}">` + txt(1550, 120, 'PARAMÈTRES · LLAMA 3, LE PLUS GROS', 15, 'mono mut', 'end') + txt(1550, 178, v + '&#160;milliards', 56, 'num', 'end') + '</g>';
+        }
+        if (at >= 3) {
+          const p = eOC(seg(ts, 0, .5)), k = Math.floor(t * 7), nx = H.nose[0], ny = H.nose[1];
+          const bx = Math.min(nx + 20, 1310), by = ny - 190;
+          o += `<g opacity="${f1(p)}"><line x1="${f1(nx + 6)}" y1="${f1(ny - 8)}" x2="${f1(bx + 60)}" y2="${f1(by + 96)}" class="hz-lead"/>` + card(bx, by, 240, 96) +
+            txt(bx + 18, by + 30, 'SORTIE', 14, 'mono mut') + txt(bx + 18, by + 72, noise(k, 11), 28, 'mono ko') + '</g>';
+        }
+        ov.innerHTML = o;
+      };
+    },
+
+    /* 2. Le troupeau : il devine le mot suivant, les poids se règlent. */
+    herd(root, ov) {
+      const ghosts = [[880, 540, 230], [1120, 515, 205], [1380, 540, 235]].map(([x, y, h], i) => horse(root, HORSE, 40 + i * 7, 22, x, y, h, 'hz-ghost'));
+      ghosts.forEach(G => paint(G, e => e.wT, () => 'hz-g'));
+      const H = horse(root, FOAL, 11, 34, 1150, 800, 340);
+      const WORDS = ['le', 'chat', 'est', 'sur', 'la', 'playlist', 'douce', 'pluie', 'une', 'de', 'musique', 'dimanche', 'calme', 'et'];
+      let t2 = null;
+      return (t, at, ts) => {
+        if (at >= 2 && t2 === null) t2 = t; if (at < 2) t2 = null;
+        const p = at < 2 ? .06 : eIO(seg(t - t2, 0, 4.5));
+        const cyc = (t % 4.2) / 4.2, miss = at >= 1 && at < 3 && (cyc < .62) ? Math.max(0, 1 - ((cyc * 3) % 1) * 4) : 0;
+        paint(H, e => lerp(e.w0, e.wT, p) + (1 - p) * .45 * Math.sin(t * (.8 + e.r * 2) + e.r * 50) + miss * .25 * (1 - p * .7) * Math.sin(e.r * 77));
+        let o = '';
+        const nx = H.nose[0], ny = H.nose[1];
+        for (let i = 0; i < 9; i++) { const q = ((t * .22 + rnd(i * 3.1)) % 1), sx = 820 + rnd(i * 5.7) * 640, sy = 330 + rnd(i * 2.3) * 140;
+          const x = lerp(sx, nx - 10, eIO(q)), y = lerp(sy, ny - 10, eIO(q)) - Math.sin(q * Math.PI) * 40;
+          o += `<text x="${f1(x)}" y="${f1(y)}" font-size="${f1(26 - q * 10)}" class="mono hz-word" opacity="${f1(Math.sin(q * Math.PI) * .9)}">${WORDS[(i + Math.floor(t * .22 + rnd(i * 3.1))) % WORDS.length]}</text>`; }
+        if (at >= 1) {
+          const a = eOC(seg(ts, 0, .5)), k = Math.floor(cyc * 3), opts = [['frigo', 'ko', '✗'], ['toit', 'ko', '✗'], ['tapis', 'ok', '✓']], c = opts[at >= 3 ? 2 : k];
+          const tries = at >= 3 ? 'des milliers de milliards d\'essais' : ['1 essai', '1 milliard d\'essais', 'des milliers de milliards'][Math.min(2, Math.floor((t - (t2 ?? t)) / 1.6) + (at >= 2 ? 1 : 0))] ;
+          o += `<g opacity="${f1(a)}">` + card(820, 96, 730, 128) + txt(846, 134, 'DEVINER LE MOT SUIVANT · ' + tries.toUpperCase(), 15, 'mono mut') +
+            txt(846, 196, '« Le chat est sur le&#160;', 40, '') + txt(1250, 196, c[0] + ' ' + c[2], 40, c[1]) + '</g>';
+        }
+        if (at >= 3) {
+          const a = eOC(seg(ts, 0, .8));
+          ['grammaire', 'des faits', 'des styles'].forEach((w, i) => { o += `<g opacity="${f1(clamp(a * 3 - i))}"><rect x="${f1(1370)}" y="${f1(560 + i * 62)}" width="180" height="46" rx="23" class="hz-pill"/>` + txt(1460, 591 + i * 62, w, 22, 'pilltxt', 'middle') + '</g>'; });
+        }
+        ov.innerHTML = o;
+      };
+    },
+
+    /* 3. Le dressage : la bonne réponse est récompensée. */
+    train(root, ov) {
+      const H = horse(root, HORSE, 23, 40, 1000, 780, 380);
+      return (t, at, ts) => {
+        const cyc = (t % 2.6) / 2.6, hit = at >= 1 ? Math.max(0, 1 - Math.abs(cyc - .62) * 7) : 0;
+        paint(H, e => e.wT * (.85 + .15 * Math.sin(t * 1.2 + e.r * 30)) * (e.r < .35 ? 1 + hit * .8 : 1), (e, w) => (e.r < .35 && hit > .2) ? 'hz-hl' : (w >= 0 ? 'hz-p' : 'hz-n'));
+        let o = `<g>${card(1250, 150, 300, 118)}${txt(1270, 184, 'CONSIGNE', 14, 'mono mut')}${txt(1270, 218, '« Une playlist pour', 24, '')}${txt(1270, 248, 'un dimanche pluvieux »', 24, '')}</g>`;
+        if (at >= 1) {
+          const a = eOC(seg(ts, 0, .5)), b = eOC(seg(ts, .3, .8));
+          o += `<g opacity="${f1(a)}">${card(1250, 300, 300, 130)}${txt(1270, 334, 'RÉPONSE A', 14, 'mono mut')}${txt(1270, 368, '10 titres calmes,', 23, '')}${txt(1270, 398, 'une phrase par choix', 23, '')}${txt(1520, 340, '✓', 34, 'ok', 'end')}</g>`;
+          o += `<g opacity="${f1(b)}">${card(1250, 452, 300, 130)}${txt(1270, 486, 'RÉPONSE B', 14, 'mono mut')}${txt(1270, 520, '« La pluie est un', 23, 'mut')}${txt(1270, 550, 'phénomène météo… »', 23, 'mut')}${txt(1520, 492, '✗', 34, 'ko', 'end')}</g>`;
+          const q = clamp(cyc / .62), x = lerp(1250, H.nose[0] + 8, eIO(q)), y = lerp(365, H.nose[1], eIO(q)) - Math.sin(q * Math.PI) * 60;
+          if (cyc < .62) o += `<g opacity="${f1(a)}"><circle cx="${f1(x)}" cy="${f1(y)}" r="13" class="hz-reward"/>${txt(x, y - 22, 'RÉCOMPENSE', 13, 'mono ok', 'middle')}</g>`;
+          if (hit > 0) o += `<circle cx="${f1(H.nose[0])}" cy="${f1(H.nose[1])}" r="${f1(14 + (1 - hit) * 40)}" class="hz-ring" opacity="${f1(hit)}"/>`;
+        }
+        if (at >= 2) {
+          const a = eOC(seg(ts, 0, .6));
+          o += `<g opacity="${f1(a)}" transform="translate(0,${f1((1 - a) * 20)})"><rect x="885" y="400" width="230" height="56" rx="28" class="hz-pill strong"/>${txt(1000, 437, 'Un assistant', 26, 'pilltxt strong', 'middle')}</g>`;
+        }
+        ov.innerHTML = o;
+      };
+    },
+
+    /* 4. Le cheval de course : il court, ses poids sont figés. */
+    race(root, ov) {
+      const H = horse(root, HORSE, 23, 40, 1170, 760, 420);
+      const NUMS = ['−0,1905', '0,2391', '1,6968', '−0,1374', '0,0314', '0,3495', '−1,2614', '0,0476', '0,5195', '1,1719', '−1,6235', '−0,7864'];
+      return (t, at, ts, tin) => {
+        const enter = reduce ? 1 : eOC(seg(tin, 0, 1.5)), frozen = at >= 1;
+        const dx = (1 - enter) * -900, dy = -Math.abs(Math.sin(t * 7.5)) * 12;
+        H.g.setAttribute('transform', `translate(${f1(dx)},${f1(dy)})`);
+        paint(H, e => frozen ? e.wT : e.wT * (.8 + .2 * Math.sin(t * 2 + e.r * 30)), (e, w) => frozen ? 'hz-f' : (w >= 0 ? 'hz-p' : 'hz-n'));
+        let o = `<line x1="720" y1="772" x2="1560" y2="772" class="hz-ground"/>`;
+        for (let i = 0; i < 12; i++) { const x = 1560 - ((t * 700 + rnd(i) * 900) % 860); o += `<line x1="${f1(x)}" y1="784" x2="${f1(x + 26)}" y2="784" class="hz-ground" opacity=".6"/>`; }
+        for (let i = 0; i < 9; i++) { const y = 420 + rnd(i * 4.3) * 300, L = 60 + rnd(i * 2.2) * 120, x = 1000 - ((t * 900 + rnd(i * 7.7) * 700) % 200) + dx * .3, L2 = Math.min(L, x - 790); o += `<line x1="${f1(x - Math.max(0, L2))}" y1="${f1(y)}" x2="${f1(x)}" y2="${f1(y)}" class="hz-speed" opacity="${f1(.15 + rnd(i) * .35)}"/>`; }
+        if (frozen) {
+          const a = eOC(seg(ts, 0, .5));
+          o += `<g opacity="${f1(a)}"><rect x="1255" y="190" width="295" height="60" rx="30" class="hz-pill strong"/>${txt(1402, 230, 'Poids figés', 28, 'pilltxt strong', 'middle')}`;
+          ['Claude', 'GPT', 'Gemini'].forEach((n, i) => { o += `<rect x="${830 + i * 140}" y="196" width="126" height="48" rx="24" class="hz-pill"/>` + txt(893 + i * 140, 228, n, 22, 'pilltxt', 'middle'); });
+          o += '</g>';
+        }
+        if (at >= 2) {
+          const a = eOC(seg(ts, 0, .6)), cx = 1120, cy = 560;
+          let rows = '';
+          for (let r = 0; r < 5; r++) rows += txt(cx - 118 + ((t * 30 * (r % 2 ? 1 : -1)) % 60), cy - 56 + r * 30, NUMS.slice(r * 2).concat(NUMS).slice(0, 4).join('  '), 19, 'mono num');
+          o += `<g opacity="${f1(a)}"><defs><clipPath id="hzLens"><circle cx="${cx}" cy="${cy}" r="112"/></clipPath></defs><circle cx="${cx}" cy="${cy}" r="112" class="hz-lens"/><g clip-path="url(#hzLens)">${rows}</g>` +
+            `<line x1="${cx + 80}" y1="${cy + 80}" x2="${cx + 150}" y2="${cy + 150}" class="hz-handle"/>${txt(cx + 170, cy + 150, '?', 64, 'ko')}</g>`;
+        }
+        ov.innerHTML = o;
+      };
+    }
+  };
+
+  scenes.forEach(slide => {
+    const svg = slide.querySelector('.hz-svg'), make = SCENES[slide.dataset.scene];
+    if (!svg || !make) return;
+    const root = document.createElementNS(SVGNS, 'g'), ov = document.createElementNS(SVGNS, 'g');
+    svg.appendChild(root); svg.appendChild(ov);
+    const draw = make(root, ov);
+    let raf = null, tIn = 0, tStep = 0, at = -1;
+    function frame(now) {
+      raf = null;
+      if (!slide.classList.contains('active')) return;
+      const t = now / 1000;
+      draw(reduce ? 30 : t, at, reduce ? 30 : t - tStep, reduce ? 30 : t - tIn);
+      if (!reduce) raf = requestAnimationFrame(frame);
+    }
+    function sync() {
+      const n = parseInt(slide.dataset.at || '0', 10) || 0, now = performance.now() / 1000;
+      if (slide.classList.contains('active')) {
+        if (at === -1) tIn = now;
+        if (n !== at) { at = n; tStep = now; }
+        if (!raf) raf = requestAnimationFrame(frame);
+      } else { at = -1; }
+    }
+    new MutationObserver(sync).observe(slide, { attributes: true, attributeFilter: ['class', 'data-at'] });
+    sync();
+  });
 })();
 </script>
 <script src="live.js"></script>
