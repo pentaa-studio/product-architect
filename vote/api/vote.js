@@ -1,6 +1,5 @@
 import { putMarker, enc, readBody, send, room } from './_store.js';
 import { readState, findAct } from './_logic.js';
-import { TEAMS } from './_q.js';
 
 const clean = (s, n) => String(s ?? '').replace(/[\u0000-\u001f]/g, '').trim().slice(0, n);
 
@@ -23,8 +22,7 @@ export default async function handler(req, res) {
       a = act.questions.map((q, i) => (Number.isInteger(a[i]) && a[i] >= 0 && a[i] < q.o.length) ? a[i] : null);
       while (a.length && a[a.length - 1] === null) a.pop();
     }
-    const team = TEAMS.includes(b.team) ? b.team : '';
-    await putMarker(`r/${r}/v/${act.id}/${pid}~${enc({ n: clean(b.name, 24), t: team, a })}`);
+    await putMarker(`r/${r}/v/${act.id}/${pid}~${enc({ n: clean(b.name, 24), a })}`);
     send(res, 200, { ok: true });
   } catch (e) { console.error(e); send(res, 500, { error: 'serveur' }); }
 }

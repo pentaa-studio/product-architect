@@ -1,5 +1,5 @@
 import { list, getJSON, cached, dec, room as R } from './_store.js';
-import { SESSIONS, findAct, TEAMS } from './_q.js';
+import { SESSIONS, findAct } from './_q.js';
 
 
 export async function readState(r) {
@@ -56,17 +56,12 @@ export function aggregate(act, votes) {
       const a = v.a || [];
       const score = act.questions.reduce((s, q, i) => s + (a[i] === q.ok ? 1 : 0), 0);
       const done = act.questions.every((_, i) => Number.isInteger(a[i]));
-      return { pid: v.pid, name: v.n, team: v.t, score, done, at: +v.at };
+      return { pid: v.pid, name: v.n, score, done, at: +v.at };
     });
     people.sort((x, y) => y.score - x.score || (y.done - x.done) || x.at - y.at);
     out.total = N;
     out.done = people.filter(p => p.done).length;
     out.people = people;
-    out.teams = TEAMS.map(t => {
-      const ps = people.filter(p => p.team === t);
-      const sum = ps.reduce((s, p) => s + p.score, 0);
-      return { team: t, players: ps.length, avg: ps.length ? +(sum / ps.length).toFixed(1) : 0 };
-    });
     out.perQ = act.questions.map((q, i) => {
       const ans = votes.filter(v => Number.isInteger(v.a?.[i]));
       return { ok: q.ok, n: ans.length, counts: q.o.map((_, oi) => ans.filter(v => v.a[i] === oi).length) };

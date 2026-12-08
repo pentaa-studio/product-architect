@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>
+(function(){var d=document.documentElement;if(!/[?&]theme=dark/.test(location.search))d.classList.add('light');
+addEventListener('keydown',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;if(e.key==='l'||e.key==='L')d.classList.toggle('light')});})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Copiloter un produit IA · Séance 3</title>
@@ -842,6 +846,23 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 .slide[data-at="7"] [data-p="7"] { opacity: 1; }
 .slide[data-at="7"] .phone [data-p="7"] { outline-color: var(--teal); }
 .slide[data-at="7"] .plist [data-p="7"] { border-color: var(--teal); background: color-mix(in oklab, var(--teal) 8%, var(--ink)); }
+
+/* ===== Thème clair (par défaut) — ?theme=dark ou touche L pour revenir au sombre =====
+   Fond os, encre nuit. Les quatre briques gardent chacune leur couleur, assombrie pour rester lisible. */
+:root { --tm-jazz: #7189ff; --tm-rock: #ece8f4; --tm-electro: #c8f542; --tm-hiphop: #a98bfa; }
+html.light { --tm-jazz: #3b5bff; --tm-rock: #14121c; --tm-electro: #5f9400; --tm-hiphop: #6d3ff0; }
+html.light body { background: #e4dfd3; }
+html.light .slide {
+  --ink: #f7f4ec; --ink-2: #fbf9f4; --ink-3: #ece7dc; --line: #d6d0c2;
+  --paper: #14121c; --muted: #66627a;
+  --teal: #4d7c0f; --sky: #3b5bff; --amber: #6d3ff0; --rose: #14121c; --hl: #3b5bff;
+  color: var(--paper);
+  border-color: #d6d0c2;
+  box-shadow: 0 30px 80px -40px rgba(20,18,28,.35);
+}
+html.light .slide.skin-bone { --ink-2: #eeeae0; }
+html.light .grain-layer { opacity: .04; }
+.foot .mini { display: none !important; }
 </style>
 </head>
 <body>
@@ -868,29 +889,21 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div class="verb"><h3>3 · Commencer petit</h3><p>Un MVD : le minimum de données, le modèle le plus simple, <b>trois métriques.</b></p></div>
   </div>
   <p class="lead" data-step="1">Aujourd'hui, on passe de la fiche <strong>à un prototype qui marche.</strong></p>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Le verdict de votre fiche : on lance le POC&nbsp;? OUI ou NON dans le chat.</span></div>
 </section>
 
-<section class="slide" data-tag="Ouverture" data-mode="equipes" data-note="+1 par résultat posté">
+<section class="slide" data-tag="Ouverture" data-note="+1 par résultat posté">
   <div class="eyebrow"><span class="dot"></span>Le défi de la semaine</div>
   <h2>Qui a testé son premier prompt&nbsp;?</h2>
   <div class="tiles g3" style="margin-top:10px">
     <div class="tile"><span class="label">1</span><h3>Fiche ajoutée</h3><p>Dans le projet Claude « Music Moods », comme document.</p></div>
     <div class="tile"><span class="label">2</span><h3>Prompt testé</h3><p>« J'ai eu une semaine épuisante, j'ai envie de musique douce. »</p></div>
-    <div class="tile hl"><span class="label">3</span><h3>Résultat posté</h3><p><b>+1 point</b> par membre de l'équipe qui l'a posté dans le canal.</p></div>
+    <div class="tile hl"><span class="label">3</span><h3>Résultat posté</h3><p>Dans le canal de la formation.</p></div>
   </div>
   <div style="display:flex;gap:28px;align-items:center;margin-top:auto">
-    <button class="slide-btn" type="button" data-open="score">Ouvrir les scores</button>
     <p class="lead">Ce qui vous a surpris dans la réponse&nbsp;? <strong>Un mot dans le chat.</strong></p>
   </div>
 </section>
 
-<section class="slide" data-tag="Ouverture" data-mode="equipes" data-podium>
-  <div class="eyebrow"><span class="dot"></span>Après la séance 2</div>
-  <h2>Où en sont les équipes&nbsp;?</h2>
-  <div class="podium"></div>
-  <p class="small">REPRENEZ LES SCORES DE LA SÉANCE 2 : TOUCHE S, PUIS DOUBLE-CLIC SUR UN SCORE POUR LE SAISIR</p>
-</section>
 
 <section class="slide" data-tag="Ouverture">
   <div class="eyebrow"><span class="dot"></span>Le parcours</div>
@@ -900,7 +913,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div class="node done"><span class="n">✓</span><h3>Cadrer la valeur</h3><p>Livrable : <b>un cadrage de POC</b> en une page (ROI, KPI, coûts, données).</p></div>
     <div class="node now"><span class="n">3</span><h3>Prototyper et pitcher</h3><p>Livrable : <b>un prototype dans Claude</b> et un pitch d'une minute.</p></div>
   </div>
-  <p class="lead" data-step="1" style="margin-top:auto">À la fin de la séance, <strong>chaque équipe pitche son POC. Le pitch rapporte des points.</strong></p>
+  <p class="lead" data-step="1" style="margin-top:auto">À la fin de la séance, <strong>chaque groupe pitche son POC.</strong></p>
 </section>
 
 <!-- ============ BLOC 1 ============ -->
@@ -921,7 +934,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div class="tile" data-step="3"><span class="label">3</span><h3 class="c-amber">Utilisée</h3><p>Mesure-t-on l'usage <b>en production</b>&nbsp;? Les utilisateurs font-ils confiance au modèle, ou le contournent-ils&nbsp;?</p></div>
   </div>
   <p class="lead" data-step="4" style="margin-top:auto">Le troisième U, c'est votre <strong>KPI d'activation</strong> de la séance 2.</p>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Une fonctionnalité IA que vous avez testée une fois, puis abandonnée&nbsp;? Dans le chat.</span></div>
 </section>
 
 <section class="slide" data-tag="Bloc 1 · Designer">
@@ -942,7 +954,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <div class="eyebrow"><span class="dot"></span>Question ouverte</div>
   <p class="bigq" style="max-width:1300px;margin-top:40px">L'IA se trompe parfois. <span class="iri">Qu'est-ce que ça change au design&nbsp;?</span></p>
   <p class="lead" data-step="1" style="margin-top:auto">Sept réponses qui reviennent dans tous les bons produits IA : <strong>les design patterns.</strong></p>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Une idée par message, dans le chat. On en garde trois.</span></div>
 </section>
 
 <section class="slide" data-tag="Bloc 1 · Design patterns">
@@ -974,7 +985,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <span data-step="7" hidden></span>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Quiz" data-mode="equipes" data-note="+1 au premier juste">
+<section class="slide" data-tag="Bloc 1 · Quiz" data-note="+1 au premier juste">
   <div class="eyebrow"><span class="dot"></span>Quiz · Quel pattern&nbsp;?</div>
   <h2>Reconnaissez le pattern</h2>
   <div class="match">
@@ -995,7 +1006,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div class="tile" data-step="3"><span class="label">Autonomie totale</span><h3 class="c-amber">Human out of the loop</h3><p>L'IA décide et agit <b>sans intervention humaine</b>. Ex. : l'envoi d'un e-mail marketing.</p></div>
   </div>
   <p class="lead" data-step="4" style="margin-top:auto">Plus l'erreur coûte cher, <strong>plus l'humain reste près de la décision.</strong></p>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Pour votre US championne, quel niveau&nbsp;? Dans le chat.</span></div>
 </section>
 
 <section class="slide" data-tag="Bloc 1 · Designer" data-mode="vote" data-note="OUI ou NON dans le chat">
@@ -1032,7 +1042,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <div class="tiles g3" style="margin-top:14px">
     <div class="tile" data-step="1"><h3 class="c-teal">Une minute</h3><p>Le sketch à l'écran, sans débat. <b>On s'inspire, on ne juge pas.</b></p></div>
     <div class="tile" data-step="2"><h3 class="c-sky">Les patterns</h3><p>Lesquels avez-vous choisis, et <b>pour quel risque</b>&nbsp;?</p></div>
-    <div class="tile" data-step="3"><h3 class="c-amber">+1 point</h3><p>Le groupe vote pour <b>l'idée qu'il aimerait voler</b>.</p></div>
+    <div class="tile" data-step="3"><h3 class="c-amber">Le vote</h3><p>Le groupe vote pour <b>l'idée qu'il aimerait voler</b>.</p></div>
   </div>
   <div style="display:flex;gap:28px;align-items:center;margin-top:auto">
     <button class="slide-btn" type="button" data-open="draw">Tirer un binôme</button>
@@ -1056,7 +1066,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <p class="lead">Vous n'avez plus besoin d'attendre un sprint <strong>pour tester une idée.</strong></p>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Échauffement" data-mode="equipes" data-note="V ou F dans le chat · +1 au premier juste">
+<section class="slide b2" data-tag="Bloc 2 · Échauffement" data-note="V ou F dans le chat · +1 au premier juste">
   <div class="eyebrow"><span class="dot"></span>Vrai ou faux express</div>
   <h2>On se réveille</h2>
   <div class="vf">
@@ -1076,7 +1086,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div class="brick hlb" data-step="3"><span class="label">Aujourd'hui</span><h3>Claude</h3><div class="tl-chips"><span>Projets</span><span>Artifacts</span></div><p class="ex">Vos instructions, votre fiche, et une app qui <b>appelle Claude elle-même.</b></p></div>
     <div class="brick" data-step="2"><span class="label">Langage naturel → app</span><h3 class="c-amber">Vibe coding</h3><div class="tl-chips"><span>Claude Code</span><span>Cursor</span><span>GitHub Copilot</span><span>Google AI Studio</span></div><p class="ex">Une vraie base de code. <b>Plus puissant, plus technique.</b></p></div>
   </div>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Lequel avez-vous déjà essayé&nbsp;? Dans le chat.</span></div>
 </section>
 
 <section class="slide b2" data-tag="Bloc 2 · Les outils">
@@ -1116,7 +1125,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div class="tile" data-step="5"><span class="label">5</span><h3 style="font-size:30px">Efficacité</h3><p>Combien de tokens&nbsp;? En combien de temps&nbsp;?</p></div>
   </div>
   <p class="lead" data-step="6" style="margin-top:auto">Sans critères, <strong>impossible de savoir si un prompt est meilleur qu'un autre.</strong></p>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>C'est quoi, une bonne playlist générée&nbsp;? Un critère dans le chat.</span></div>
 </section>
 
 <section class="slide b2" data-tag="Bloc 2 · Le prompt">
@@ -1154,7 +1162,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     </div>
   </div>
   <p class="lead" data-step="2" style="margin-top:auto">Une seule différence entre A et B, <strong>la même humeur en entrée.</strong> Sinon, on ne sait pas ce qui a joué.</p>
-  <div class="ask" data-until="1"><b>VOTEZ</b><span>Lequel donnera la meilleure réponse&nbsp;? A ou B dans le chat.</span></div>
 </section>
 
 <section class="slide b2" data-tag="Bloc 2 · Le prompt">
@@ -1249,7 +1256,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 </section>
 
 <section class="slide skin-bone b2" data-tag="Bloc 2 · Pratique" data-mode="salle" data-note="30 min">
-  <div class="eyebrow"><span class="dot"></span>En équipe · dans Claude</div>
+  <div class="eyebrow"><span class="dot"></span>En groupe · dans Claude</div>
   <h2>À vous&nbsp;: le prototype</h2>
   <div class="split">
     <div style="display:flex;flex-direction:column">
@@ -1269,7 +1276,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 <!-- ============ PITCH ============ -->
 
 <section class="slide cl" data-tag="Pitch">
-  <div class="eyebrow"><span class="dot"></span>Le pitch · une minute par équipe</div>
+  <div class="eyebrow"><span class="dot"></span>Le pitch · une minute par groupe</div>
   <h2>Cinq temps, <em>soixante secondes</em></h2>
   <div class="pitch5">
     <div data-step="1"><b>10 s</b><h3>Le problème</h3><p>L'US championne, pour qui.</p></div>
@@ -1278,31 +1285,26 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div data-step="4"><b>5 s</b><h3>Le coût</h3><p>L'ordre de grandeur par mois.</p></div>
     <div data-step="5"><b>10 s</b><h3>Le verdict</h3><p>On lance&nbsp;? Quelle métrique à 30 jours&nbsp;?</p></div>
   </div>
-  <div class="earn" data-step="6">
-    <div><b>+5</b>Le pitch qui convainc le plus le groupe</div>
-    <div><b>+3</b>Le deuxième</div>
-    <div><b>+1</b>Chaque équipe qui tient la minute</div>
-  </div>
 </section>
 
-<section class="slide cl" data-tag="Pitch" data-mode="tirage" data-note="Tirez l'ordre des équipes">
+<section class="slide cl" data-tag="Pitch" data-mode="tirage" data-note="Tirez l'ordre de passage">
   <div class="eyebrow"><span class="dot"></span>À vous de pitcher</div>
   <div class="split" style="grid-template-columns:1fr 440px">
     <div style="display:flex;flex-direction:column;gap:30px">
       <p class="bigq">Une minute.<br><span class="iri">Pas une seconde de plus.</span></p>
-      <p class="lead" style="color:var(--muted)">Tirez l'équipe, lancez le chrono, <strong>remettez-le à zéro entre deux pitchs.</strong></p>
-      <button class="slide-btn" type="button" data-open="draw">Tirer une équipe</button>
+      <p class="lead" style="color:var(--muted)">Tirez le groupe, lancez le chrono, <strong>remettez-le à zéro entre deux pitchs.</strong></p>
+      <button class="slide-btn" type="button" data-open="draw">Tirer un groupe</button>
     </div>
     <div class="timer" data-min="1"></div>
   </div>
 </section>
 
-<section class="slide cl" data-tag="Pitch" data-mode="vote" data-note="Pas pour votre équipe" data-act="pitch">
+<section class="slide cl" data-tag="Pitch" data-mode="vote" data-note="Pas pour votre groupe" data-act="pitch">
   <div class="eyebrow"><span class="dot"></span>Le vote du pitch</div>
   <div class="poll">
     <div style="display:flex;flex-direction:column;gap:28px">
       <p class="bigq">Quel pitch vous a le plus convaincu&nbsp;?</p>
-      <p class="lead" style="color:var(--muted)">Sur votre téléphone. <strong>Pas pour votre équipe.</strong> +5 au premier, +3 au deuxième.</p>
+      <p class="lead" style="color:var(--muted)">Sur votre téléphone. <strong>Pas pour votre groupe.</strong></p>
     </div>
     <div class="qr live"><span class="label">Sur votre téléphone</span><svg class="qrsvg" viewBox="-1 -1 31 31" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="QR code vers benjamin.arthuys.com/s3"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM0 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM1 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM17 10h1v1h-1zM21 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM28 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM0 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM0 19h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM21 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1z"/></svg><span class="vurl">benjamin.arthuys.com/s3</span></div>
   </div>
@@ -1315,7 +1317,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <div class="poll">
     <div style="display:flex;flex-direction:column;gap:28px">
       <p class="bigq">10 questions, la dernière manche</p>
-      <p class="lead" style="color:var(--muted)">Répondez seul, sur votre téléphone. <strong>Le meilleur score rapporte 3 points à son équipe.</strong></p>
+      <p class="lead" style="color:var(--muted)">Répondez seul, sur votre téléphone.</p>
       <div class="timer sm" data-min="7" style="justify-items:start"></div>
     </div>
     <div class="qr live"><span class="label">Sur votre téléphone</span><svg class="qrsvg" viewBox="-1 -1 31 31" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="QR code vers benjamin.arthuys.com/s3"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM11 0h1v1h-1zM13 0h1v1h-1zM14 0h1v1h-1zM15 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM12 1h1v1h-1zM15 1h1v1h-1zM18 1h1v1h-1zM20 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM8 2h1v1h-1zM9 2h1v1h-1zM11 2h1v1h-1zM12 2h1v1h-1zM14 2h1v1h-1zM16 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM10 3h1v1h-1zM11 3h1v1h-1zM12 3h1v1h-1zM14 3h1v1h-1zM15 3h1v1h-1zM17 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM13 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM19 4h1v1h-1zM20 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM13 5h1v1h-1zM14 5h1v1h-1zM16 5h1v1h-1zM17 5h1v1h-1zM18 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM11 7h1v1h-1zM12 7h1v1h-1zM13 7h1v1h-1zM0 8h1v1h-1zM6 8h1v1h-1zM8 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM14 8h1v1h-1zM15 8h1v1h-1zM17 8h1v1h-1zM18 8h1v1h-1zM19 8h1v1h-1zM21 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM26 8h1v1h-1zM27 8h1v1h-1zM1 9h1v1h-1zM11 9h1v1h-1zM14 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM26 9h1v1h-1zM27 9h1v1h-1zM0 10h1v1h-1zM2 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM8 10h1v1h-1zM10 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM17 10h1v1h-1zM21 10h1v1h-1zM1 11h1v1h-1zM3 11h1v1h-1zM4 11h1v1h-1zM5 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM16 11h1v1h-1zM18 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM25 11h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM13 12h1v1h-1zM14 12h1v1h-1zM19 12h1v1h-1zM22 12h1v1h-1zM23 12h1v1h-1zM28 12h1v1h-1zM1 13h1v1h-1zM2 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM13 13h1v1h-1zM14 13h1v1h-1zM18 13h1v1h-1zM19 13h1v1h-1zM20 13h1v1h-1zM22 13h1v1h-1zM23 13h1v1h-1zM24 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM2 14h1v1h-1zM4 14h1v1h-1zM5 14h1v1h-1zM6 14h1v1h-1zM9 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM14 14h1v1h-1zM15 14h1v1h-1zM16 14h1v1h-1zM17 14h1v1h-1zM18 14h1v1h-1zM22 14h1v1h-1zM25 14h1v1h-1zM26 14h1v1h-1zM2 15h1v1h-1zM7 15h1v1h-1zM9 15h1v1h-1zM13 15h1v1h-1zM14 15h1v1h-1zM16 15h1v1h-1zM19 15h1v1h-1zM20 15h1v1h-1zM21 15h1v1h-1zM22 15h1v1h-1zM23 15h1v1h-1zM26 15h1v1h-1zM28 15h1v1h-1zM0 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM8 16h1v1h-1zM9 16h1v1h-1zM10 16h1v1h-1zM11 16h1v1h-1zM14 16h1v1h-1zM15 16h1v1h-1zM17 16h1v1h-1zM20 16h1v1h-1zM25 16h1v1h-1zM26 16h1v1h-1zM0 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM7 17h1v1h-1zM9 17h1v1h-1zM11 17h1v1h-1zM16 17h1v1h-1zM17 17h1v1h-1zM18 17h1v1h-1zM19 17h1v1h-1zM20 17h1v1h-1zM22 17h1v1h-1zM23 17h1v1h-1zM24 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM28 17h1v1h-1zM0 18h1v1h-1zM1 18h1v1h-1zM4 18h1v1h-1zM6 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM16 18h1v1h-1zM19 18h1v1h-1zM21 18h1v1h-1zM24 18h1v1h-1zM25 18h1v1h-1zM28 18h1v1h-1zM0 19h1v1h-1zM2 19h1v1h-1zM3 19h1v1h-1zM4 19h1v1h-1zM5 19h1v1h-1zM8 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM21 19h1v1h-1zM23 19h1v1h-1zM24 19h1v1h-1zM0 20h1v1h-1zM3 20h1v1h-1zM6 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM12 20h1v1h-1zM17 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM26 20h1v1h-1zM27 20h1v1h-1zM28 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM10 22h1v1h-1zM11 22h1v1h-1zM13 22h1v1h-1zM14 22h1v1h-1zM15 22h1v1h-1zM16 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM26 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM13 23h1v1h-1zM15 23h1v1h-1zM19 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM27 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM12 24h1v1h-1zM13 24h1v1h-1zM15 24h1v1h-1zM18 24h1v1h-1zM19 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM25 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM17 25h1v1h-1zM18 25h1v1h-1zM20 25h1v1h-1zM21 25h1v1h-1zM25 25h1v1h-1zM26 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM15 26h1v1h-1zM16 26h1v1h-1zM17 26h1v1h-1zM19 26h1v1h-1zM20 26h1v1h-1zM21 26h1v1h-1zM22 26h1v1h-1zM23 26h1v1h-1zM24 26h1v1h-1zM25 26h1v1h-1zM26 26h1v1h-1zM27 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM14 27h1v1h-1zM15 27h1v1h-1zM16 27h1v1h-1zM21 27h1v1h-1zM25 27h1v1h-1zM26 27h1v1h-1zM28 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM15 28h1v1h-1zM16 28h1v1h-1zM17 28h1v1h-1zM21 28h1v1h-1zM22 28h1v1h-1zM24 28h1v1h-1zM26 28h1v1h-1z"/></svg><span class="vurl">benjamin.arthuys.com/s3</span></div>
@@ -1334,12 +1336,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
 </section>
 
-<section class="slide cl" data-tag="Clôture" data-mode="equipes" data-podium>
-  <div class="eyebrow"><span class="dot"></span>Fin de la formation</div>
-  <h2>Le podium final</h2>
-  <div class="podium"></div>
-  <p class="small">LES CHAMPIONS DE MUSIC MOODS</p>
-</section>
 
 <section class="slide cl" data-tag="Clôture">
   <div class="eyebrow"><span class="dot"></span>Et lundi&nbsp;?</div>
@@ -1381,13 +1377,12 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <div class="draw">
     <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
       <label class="ov-help" for="draw-names">Un nom ou un binôme par ligne</label>
-      <textarea id="draw-names" placeholder="Jazz · Léa et Hugo&#10;Rock · Sami et Inès&#10;…"></textarea>
+      <textarea id="draw-names" placeholder="Léa et Hugo&#10;Sami et Inès&#10;…"></textarea>
     </div>
     <div class="drawn">
       <div class="name" id="draw-name">?</div>
       <div class="ov-row" style="justify-content:center">
         <button class="tbtn primary" type="button" id="draw-go">Tirer</button>
-        <button class="tbtn" type="button" id="draw-team">Tirer une équipe</button>
         <label class="check"><input type="checkbox" id="draw-remove" checked> Retirer le nom tiré</label>
       </div>
     </div>
@@ -1402,10 +1397,9 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <span class="count" id="count">1</span>
   <span class="pips" id="pips"></span>
   <button type="button" id="next" aria-label="Slide suivante">→</button>
-  <button type="button" class="txt" id="btn-score">Scores · S</button>
-  <button type="button" class="txt" id="btn-draw">Tirage · T</button>
+    <button type="button" class="txt" id="btn-draw">Tirage · T</button>
   <button type="button" id="fs" aria-label="Plein écran">⛶</button>
-  <span class="hint">← → espace · 1-4 points</span>
+  <span class="hint">← → espace</span>
 </nav>
 <script>
 (function () {
@@ -1419,10 +1413,10 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 
   /* ---------- Équipes et scores ---------- */
   const TEAMS = [
-    { name: 'Jazz', color: '#7189ff', hex: '#7189ff' },
-    { name: 'Rock', color: '#ece8f4', hex: '#ece8f4' },
-    { name: 'Électro', color: '#c8f542', hex: '#c8f542' },
-    { name: 'Hip-hop', color: '#a98bfa', hex: '#a98bfa' }
+    { name: 'Jazz', color: 'var(--tm-jazz)', hex: '#7189ff' },
+    { name: 'Rock', color: 'var(--tm-rock)', hex: '#ece8f4' },
+    { name: 'Électro', color: 'var(--tm-electro)', hex: '#c8f542' },
+    { name: 'Hip-hop', color: 'var(--tm-hiphop)', hex: '#a98bfa' }
   ];
   const KEY = 'mm-scores-v1';
   let scores = [0, 0, 0, 0];
@@ -1660,7 +1654,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
       }
     });
   });
-  document.getElementById('draw-team').addEventListener('click', () => spin(TEAMS.map(t => t.name)));
 
   function toggle(ov, force) {
     const show = typeof force === 'boolean' ? force : ov.hidden;
@@ -1673,7 +1666,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   board.addEventListener('dblclick', e => { const sc = e.target.closest('.score'); if (!sc) return; const i = parseInt(sc.id.slice(2), 10);
     const v = window.prompt('Score de ' + TEAMS[i].name, String(scores[i])); if (v === null) return; const n = parseInt(v, 10);
     if (!isNaN(n) && n >= 0) { scores[i] = n; save(); renderBoard(i); } });
-  document.getElementById('btn-score').addEventListener('click', () => toggle(ovScore));
   document.getElementById('btn-draw').addEventListener('click', () => toggle(ovDraw));
 
   /* ---------- Navigation ---------- */
@@ -1690,9 +1682,8 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     const tg = e.target;
     if (tg && (tg.tagName === 'TEXTAREA' || tg.tagName === 'INPUT')) { if (e.key === 'Escape') tg.blur(); return; }
     if (tg.closest && tg.closest('button, video') && (e.key === ' ' || e.key === 'Enter')) return;
-    const dm = /^Digit([1-4])$/.exec(e.code);
+    const dm = null; // plus d'équipes, plus de points
     if (dm) { e.preventDefault(); addPoint(parseInt(dm[1], 10) - 1, e.shiftKey ? -1 : 1); return; }
-    if (e.key === 's' || e.key === 'S') { toggle(ovScore); return; }
     if (e.key === 't' || e.key === 'T') { toggle(ovDraw); return; }
     if (e.key === 'Escape') { ovScore.hidden = true; ovDraw.hidden = true; return; }
     if (!ovScore.hidden || !ovDraw.hidden) return;

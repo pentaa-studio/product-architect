@@ -211,7 +211,7 @@ function render(){
     $('#title').textContent=''; $('#count').innerHTML=''; built='home';
     $('#view').innerHTML=`<div class="home"><div class="qr">${QR}</div><div><h2>Sortez votre <span class="iri">téléphone</span></h2>
       <div class="mono muted" style="font-size:14px">Scannez ou allez sur</div><div class="u">${esc(joinUrl)}</div>
-      <p>Prénom, équipe, et c'est parti. Les questions arriveront toutes seules.</p></div></div>`;
+      <p>Un prénom, et c'est parti. Les questions arriveront toutes seules.</p></div></div>`;
     return;
   }
   $('#title').textContent=a.title;
@@ -268,10 +268,8 @@ function renderQuiz(a,r){
       return `<div class="c"><span class="n">${i+1}</span><span class="q">${esc(q.q)}</span><span class="a">${esc(q.o[A.answers[i]])}</span><span class="pc">${ok}%</span></div>`}).join('')}</div>`;
   } else {
     const top=r.people.slice(0,6);
-    const best=Math.max(...r.teams.map(t=>t.avg),0.0001);
-    $('#view').innerHTML=tabs+`<div class="qz"><div><h4 class="mono">Classement individuel</h4><div class="lb">${top.map((p,i)=>`<div class="p t-${esc(p.team)}"><span class="rk">${i+1}</span><span class="nm"><i></i>${esc(p.name||'Anonyme')}</span><span class="sc">${p.score}<span class="muted" style="font-size:16px"> / ${r.total}</span></span></div>`).join('')||'<div class="empty">Aucune réponse</div>'}</div>
-      ${top[0]?`<p style="font-size:18px;color:var(--mist);margin-top:18px">+3 points pour <b class="t-${esc(top[0].team)}" style="color:var(--tc)">${esc(top[0].team)}</b>${r.people[1]&&r.people[1].score===top[0].score?' (à égalité de score, le plus rapide l\'emporte)':''}</p>`:''}</div>
-      <div><h4 class="mono">Moyenne par équipe</h4><div class="tm">${r.teams.map(t=>`<div class="r t-${esc(t.team)}"><span style="font-weight:700">${esc(t.team)}</span><div class="track"><div class="fill" style="width:${t.players?Math.max(4,t.avg/r.total*100):0}%"></div></div><span class="mono" style="text-align:right">${t.players?t.avg:'·'}<span class="muted" style="font-size:13px"> ${t.players?'('+t.players+')':''}</span></span></div>`).join('')}</div></div></div>`;
+    $('#view').innerHTML=tabs+`<div class="qz"><div><h4 class="mono">Classement individuel</h4><div class="lb">${top.map((p,i)=>`<div class="p"><span class="rk">${i+1}</span><span class="nm"><i></i>${esc(p.name||'Anonyme')}</span><span class="sc">${p.score}<span class="muted" style="font-size:16px"> / ${r.total}</span></span></div>`).join('')||'<div class="empty">Aucune réponse</div>'}</div>
+      ${top[0]?`<p style="font-size:18px;color:var(--mist);margin-top:18px">Bravo <b style="color:var(--bone)">${esc(top[0].name||'Anonyme')}</b>${r.people[1]&&r.people[1].score===top[0].score?' (à égalité de score, le plus rapide l\'emporte)':''}</p>`:''}</div></div>`;
   }
   $('#view').querySelectorAll('[data-tab]').forEach(b=>b.onclick=()=>{tab=b.dataset.tab;render()});
 }

@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>
+(function(){var d=document.documentElement;if(!/[?&]theme=dark/.test(location.search))d.classList.add('light');
+addEventListener('keydown',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;if(e.key==='l'||e.key==='L')d.classList.toggle('light')});})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Copiloter un produit IA</title>
@@ -1036,6 +1040,23 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 .ihm-dots { display: flex; gap: 18px; margin-top: 18px; }
 .ihm-dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--c); transform: scale(0); transition: transform .5s cubic-bezier(.3,1.6,.4,1); transition-delay: calc(1.3s + var(--k) * 60ms); }
 .ihm[data-at="13"] .ihm-dots i { transform: scale(1); }
+
+/* ===== Thème clair (par défaut) — ?theme=dark ou touche L pour revenir au sombre =====
+   Fond os, encre nuit. Les quatre briques gardent chacune leur couleur, assombrie pour rester lisible. */
+:root { --tm-jazz: #7189ff; --tm-rock: #ece8f4; --tm-electro: #c8f542; --tm-hiphop: #a98bfa; }
+html.light { --tm-jazz: #3b5bff; --tm-rock: #14121c; --tm-electro: #5f9400; --tm-hiphop: #6d3ff0; }
+html.light body { background: #e4dfd3; }
+html.light .slide {
+  --ink: #f7f4ec; --ink-2: #fbf9f4; --ink-3: #ece7dc; --line: #d6d0c2;
+  --paper: #14121c; --muted: #66627a;
+  --teal: #4d7c0f; --sky: #3b5bff; --amber: #6d3ff0; --rose: #14121c; --hl: #3b5bff;
+  color: var(--paper);
+  border-color: #d6d0c2;
+  box-shadow: 0 30px 80px -40px rgba(20,18,28,.35);
+}
+html.light .slide.skin-bone { --ink-2: #eeeae0; }
+html.light .grain-layer { opacity: .04; }
+.foot .mini { display: none !important; }
 </style>
 </head>
 <body>
@@ -1099,7 +1120,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
 </section>
 
-<section class="slide ihm" data-tag="Ouverture" data-mode="equipes" data-note="+1 au pari le plus proche">
+<section class="slide ihm" data-tag="Ouverture" data-note="+1 au pari le plus proche">
   <svg class="ihm-svg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
   <div class="eyebrow"><span class="dot"></span>L'évolution des interfaces homme-machine · 1945 → 2025</div>
   <div class="ihm-txt" aria-live="polite"></div>
@@ -1111,8 +1132,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
   <div class="ihm-tl" aria-hidden="true"><div class="ihm-tl-line"><i></i></div><div class="ihm-tl-pts"></div></div>
   <span data-step="12" hidden></span>
-  <div class="ask" data-until="1"><b>PARIEZ</b><span>En quelle année est née la souris d'ordinateur&nbsp;? Une année dans le chat.</span></div>
-  <div class="ask after" data-step="13"><b>À VOUS</b><span>Quelle interface utilisez-vous le plus aujourd'hui&nbsp;? Et dans 5 ans&nbsp;?</span></div>
 </section>
 
 <section class="slide" data-tag="Ouverture" data-mode="main" data-note="Lequel êtes-vous aujourd'hui ?">
@@ -1147,21 +1166,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <p class="lead" data-step="1" style="margin-top:auto">À la fin de la séance 3, vous avez <strong>de quoi pitcher un POC à votre équipe.</strong></p>
 </section>
 
-<section class="slide" data-tag="Ouverture" data-mode="equipes">
-  <div class="eyebrow"><span class="dot"></span>On joue</div>
-  <h2>4 équipes, 3 séances, un podium</h2>
-  <div class="teams">
-    <div class="team" style="--tc:var(--sky)"><h3>Jazz</h3></div>
-    <div class="team" style="--tc:var(--rose)"><h3>Rock</h3></div>
-    <div class="team" style="--tc:var(--teal)"><h3>Électro</h3></div>
-    <div class="team" style="--tc:var(--amber)"><h3>Hip-hop</h3></div>
-  </div>
-  <div class="earn">
-    <div data-step="1"><b>+1</b>Le premier qui répond juste dans le chat</div>
-    <div data-step="2"><b>+1</b>Le pari le plus proche quand on devine un chiffre</div>
-    <div data-step="3"><b>+1</b>La meilleure idée votée par le groupe</div>
-  </div>
-</section>
 
 <!-- ============ BLOC 1 ============ -->
 
@@ -1185,7 +1189,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <span class="bars-note">CHIFFRES ILLUSTRATIFS</span>
   </div>
   <p class="punch" data-step="2">Il a été entraîné à <em>prédire le mot suivant</em>. Puis le suivant, puis le suivant.</p>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Quel mot vient ensuite&nbsp;? Écrivez-le dans le chat.</span></div>
 </section>
 
 <section class="slide" data-tag="Bloc 1 · Comprendre" data-mode="chat">
@@ -1199,7 +1202,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div class="tile" data-step="2"><span class="label">Second entraînement</span><h3>Apprendre à suivre des consignes</h3><p>C'est ce qui en fait un assistant.</p></div>
   </div>
   <div class="result" data-step="3"><span class="op">=</span><p>Des capacités que personne n'a programmées une par une.</p></div>
-  <div class="ask" data-until="2"><b>À VOUS</b><span>Selon vous, qu'est-ce qui transforme un prédicteur de texte en assistant&nbsp;?</span></div>
 </section>
 
 <section class="slide" data-tag="Bloc 1 · Comprendre" data-mode="chat" data-note="Les poids · 3 clics">
@@ -1226,7 +1228,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Comprendre" data-mode="equipes" data-note="+1 au pari le plus proche">
+<section class="slide" data-tag="Bloc 1 · Comprendre" data-note="+1 au pari le plus proche">
   <div class="eyebrow"><span class="dot"></span>Bloc 1 · Le LLM utile au PM</div>
   <h2>Il ne lit pas des mots, il lit des <em>tokens</em></h2>
   <p class="plain">En tant qu'utilisateur, je veux une playlist selon mon humeur</p>
@@ -1241,7 +1243,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div class="tile" data-step="3"><h3 class="c-teal">La limite</h3><p>Le modèle lit un nombre maximum de tokens à la fois : sa fenêtre de contexte.</p></div>
     <div class="tile" data-step="4"><h3 class="c-rose">Certaines erreurs</h3><p>Compter les lettres d'un mot, par exemple : il ne voit pas les lettres, il voit des morceaux.</p></div>
   </div>
-  <div class="ask" data-until="1"><b>PARIEZ</b><span>Combien de tokens dans cette phrase&nbsp;? Un chiffre dans le chat.</span></div>
 </section>
 
 <section class="slide" data-tag="Bloc 1 · Comprendre" data-mode="chat" data-note="3 min">
@@ -1283,7 +1284,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     </div>
   </div>
   <p class="caption" data-step="4">Le modèle ne retient rien d'un appel à l'autre. <strong>Le contexte, c'est tout ce que vous lui donnez</strong> pour qu'il réponde juste.</p>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Que faut-il lui donner pour qu'il réponde juste&nbsp;? Dans le chat.</span></div>
 </section>
 
 <section class="slide" data-tag="Bloc 1 · Comprendre" data-mode="vote" data-note="Pouce levé = oui, pouce baissé = non">
@@ -1302,10 +1302,9 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div class="type"><span class="label">AI-Native</span><h3 class="c-amber">Cœur du produit</h3><p class="def">Sans IA, le produit n'existe pas.</p><p class="ex" data-step="3"><b>Music Moods</b>L'app devient un DJ à qui on parle.</p></div>
   </div>
   <p class="askline" data-step="4">La question à se poser : <em>l'utilisateur doit-il savoir qu'il utilise de l'IA&nbsp;?</em></p>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Avant chaque carte : proposez votre exemple Music Moods dans le chat.</span></div>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Comprendre" data-mode="equipes" data-note="+1 au premier juste">
+<section class="slide" data-tag="Bloc 1 · Comprendre" data-note="+1 au premier juste">
   <div class="eyebrow"><span class="dot"></span>Quiz · Classez-les</div>
   <h2>Invisible, visible ou cœur du produit&nbsp;?</h2>
   <div class="match">
@@ -1329,7 +1328,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Qualifier" data-mode="equipes" data-note="+1 au pari le plus proche">
+<section class="slide" data-tag="Bloc 1 · Qualifier" data-note="+1 au pari le plus proche">
   <div class="eyebrow"><span class="dot"></span>Contre-exemple · Avril 2024</div>
   <h2>Meta AI dans la barre de recherche</h2>
   <div class="case">
@@ -1345,7 +1344,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
   <p class="lead" data-step="4">La recherche marchait. <strong>L'IA a surtout ajouté de la friction.</strong></p>
   <p class="src">Source : NBC News, avril 2024</p>
-  <div class="ask" data-until="2"><b>PARIEZ</b><span>Combien de réactions en une journée pour un post « rendez-moi ma barre de recherche »&nbsp;?</span></div>
 </section>
 
 <section class="slide" data-tag="Bloc 1 · Qualifier" data-mode="chat">
@@ -1361,7 +1359,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div class="c-amber"><b>1 oui</b>Peut-être, creusez</div>
     <div class="yes"><b>2-3 oui</b>Clairement de l'IA</div>
   </div>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Avant de voir la grille : quelle question vous poseriez-vous pour décider&nbsp;?</span></div>
   <p class="aside" data-step="5">Et un réflexe en plus : <b>peut-on tolérer une erreur&nbsp;?</b> Si non, il faudra un humain pour valider.</p>
 </section>
 
@@ -1374,7 +1371,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div class="qrow"><span class="qn">Q3</span><span>Adapté à chacun&nbsp;? Ma playlist triste n'est pas la vôtre.</span><span class="ans yes" data-step="3">OUI</span></div>
   </div>
   <div class="demo-foot"><span class="stamp yes" data-step="4">IA pertinente</span></div>
-  <div class="ask" data-until="1"><b>VOTEZ</b><span>Avant moi : cette US mérite-t-elle l'IA&nbsp;? OUI ou NON dans le chat.</span></div>
 </section>
 
 <section class="slide" data-tag="Bloc 1 · Qualifier" data-mode="vote" data-note="OUI ou NON dans le chat">
@@ -1386,7 +1382,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div class="qrow"><span class="qn">Q3</span><span>Adapté à chacun&nbsp;? Non, le même pour tout le monde.</span><span class="ans no" data-step="3">NON</span></div>
   </div>
   <div class="demo-foot"><span class="stamp no" data-step="4">Dev classique</span></div>
-  <div class="ask" data-until="1"><b>VOTEZ</b><span>Et celle-ci&nbsp;? OUI ou NON dans le chat.</span></div>
 </section>
 
 <section class="slide" data-tag="Bloc 1 · Qualifier" data-mode="vote" data-note="OUI ou NON dans le chat">
@@ -1402,10 +1397,9 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <div class="reform" data-step="3">Et si le vrai besoin était : <b>« retrouver la bonne playlist au bon moment »</b>&nbsp;? Là, c'est trois oui.</div>
   </div>
   <p class="lead" data-step="4">C'est <strong>la formulation de l'US</strong> qui décide, pas la feature.</p>
-  <div class="ask" data-until="1"><b>VOTEZ</b><span>Dernière : OUI ou NON&nbsp;? Attention, piège.</span></div>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Qualifier" data-mode="equipes" data-note="+1 à la meilleure idée">
+<section class="slide" data-tag="Bloc 1 · Qualifier" data-note="+1 à la meilleure idée">
   <div class="eyebrow"><span class="dot"></span>Défi éclair · 60 secondes</div>
   <h2>Dans le chat, le plus vite possible</h2>
   <div class="defi">
@@ -1415,7 +1409,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     </ol>
     <div class="timer sm" data-min="1"></div>
   </div>
-  <p class="lead" data-step="2">Le groupe vote pour la meilleure réponse : <strong>+1 pour son équipe.</strong></p>
+  <p class="lead" data-step="2">Le groupe vote pour <strong>la meilleure réponse.</strong></p>
 </section>
 
 <section class="slide skin-bone" data-tag="Bloc 1 · Qualifier" data-mode="salle" data-note="15 min">
@@ -1454,7 +1448,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <div class="eq" data-bars="18"></div>
   <h2>Pause</h2>
   <div class="timer sm" data-min="15"></div>
-  <p class="lead" style="color:var(--muted)">On reprend avec : <strong>un vrai ou faux express, en équipes.</strong></p>
+  <p class="lead" style="color:var(--muted)">On reprend avec : <strong>un vrai ou faux express.</strong></p>
 </section>
 
 <!-- ============ BLOC 2 ============ -->
@@ -1466,7 +1460,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <p class="lead">Votre US mérite l'IA. <strong>Mais quelle IA&nbsp;?</strong></p>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Échauffement" data-mode="equipes" data-note="V ou F dans le chat · +1 au premier juste">
+<section class="slide b2" data-tag="Bloc 2 · Échauffement" data-note="V ou F dans le chat · +1 au premier juste">
   <div class="eyebrow"><span class="dot"></span>Vrai ou faux express</div>
   <h2>On se réveille</h2>
   <div class="vf">
@@ -1498,7 +1492,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     </div>
   </div>
   <p class="lead" data-step="2">Le chemin reste écrit à l'avance. <strong>C'est l'essentiel de ce qu'on construit en vrai.</strong></p>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Une tâche déjà automatisée sans IA dans votre boîte&nbsp;? Dans le chat.</span></div>
 </section>
 
 <section class="slide b2" data-tag="Bloc 2 · Choisir la brique" data-mode="chat">
@@ -1515,7 +1508,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <p><b>Le catalogue dans son contexte</b>, pour qu'il ne propose que des titres disponibles. Un petit catalogue se colle tel quel. <b>Trop gros&nbsp;? On va chercher les bons passages : c'est le RAG.</b></p>
   </div>
   <p class="aside" data-step="6">Dans Claude, un <b>projet</b> fait exactement ça : des instructions et des fichiers. On le construira en séance 3.</p>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Quel rôle donneriez-vous à l'assistant Music Moods&nbsp;? Dans le chat.</span></div>
 </section>
 
 <section class="slide b2" data-tag="Bloc 2 · Choisir la brique" data-mode="chat">
@@ -1530,7 +1522,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
   <div class="back" data-step="4">ET IL RECOMMENCE</div>
   <p class="src">Distinction workflow / agent : Anthropic, « Building effective agents », 2024</p>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Qu'est-ce qu'un agent pourrait faire seul pour Music Moods&nbsp;?</span></div>
 </section>
 
 <section class="slide b2" data-tag="Bloc 2 · Choisir la brique" data-mode="chat">
@@ -1554,7 +1545,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     </div>
   </div>
   <p class="lead" data-step="6">Le modèle, on le choisit. <strong>Le harnais, c'est vous qui le concevez : les décisions produit vivent là.</strong></p>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Même modèle dans ChatGPT et dans un agent de code. Pourquoi ils ne font pas la même chose&nbsp;?</span></div>
 </section>
 
 <section class="slide b2" data-tag="Bloc 2 · Choisir la brique" data-mode="chat">
@@ -1580,7 +1570,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     <span class="hnode ai" style="left:70%;top:53%" data-step="2">Agent B</span>
   </div>
   <p class="caption" data-step="3">Un connecteur écrit une fois sert à <strong>n'importe quelle IA compatible</strong>, qui doit quand même être autorisée à s'en servir. Lancé par Anthropic fin 2024, confié depuis décembre 2025 à une fondation neutre.</p>
-  <div class="ask" data-until="1"><b>À VOUS</b><span>Quel outil brancheriez-vous en premier sur votre produit&nbsp;?</span></div>
 </section>
 
 <section class="slide b2" data-tag="Bloc 2 · Choisir la brique">
@@ -1621,7 +1610,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <span data-step="5" hidden></span>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Bingo : la brique, avant le clic. Piège : aucune, c'est un humain">
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-note="Bingo : la brique, avant le clic. Piège : aucune, c'est un humain">
   <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 1/7</div>
   <div class="tm">
     <div class="tm-txt">
@@ -1636,7 +1625,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
   <div class="tm-rail"><span class="cur">1 · Le like</span><span class="">2 · File d'attente</span><span class="">3 · Fiche IA</span><span class="">4 · Publication</span><span class="">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
 </section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Bingo : la brique, avant le clic">
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-note="Bingo : la brique, avant le clic">
   <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 2/7</div>
   <div class="tm">
     <div class="tm-txt">
@@ -1650,7 +1639,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
   <div class="tm-rail"><span class="past">1 · Le like</span><span class="cur">2 · File d'attente</span><span class="">3 · Fiche IA</span><span class="">4 · Publication</span><span class="">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
 </section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Bingo : la brique, avant le clic">
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-note="Bingo : la brique, avant le clic">
   <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 3/7</div>
   <div class="tm">
     <div class="tm-txt">
@@ -1669,7 +1658,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
   <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="cur">3 · Fiche IA</span><span class="">4 · Publication</span><span class="">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
 </section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Bingo : la brique, avant le clic">
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-note="Bingo : la brique, avant le clic">
   <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 4/7</div>
   <div class="tm">
     <div class="tm-txt">
@@ -1690,7 +1679,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
   <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="past">3 · Fiche IA</span><span class="cur">4 · Publication</span><span class="">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
 </section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Bingo : la brique, avant le clic">
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-note="Bingo : la brique, avant le clic">
   <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 5/7</div>
   <div class="tm">
     <div class="tm-txt">
@@ -1703,7 +1692,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
   <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="past">3 · Fiche IA</span><span class="past">4 · Publication</span><span class="cur">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
 </section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Lis la citation : c'est l'agent qui a ajouté la règle, seul">
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-note="Lis la citation : c'est l'agent qui a ajouté la règle, seul">
   <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 6/7</div>
   <div class="tm">
     <div class="tm-txt">
@@ -1718,7 +1707,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
   <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="past">3 · Fiche IA</span><span class="past">4 · Publication</span><span class="past">5 · Les agents</span><span class="cur">6 · Un agent</span><span class="">7 · La notif</span></div>
 </section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Bingo : la brique, avant le clic. Deux réponses">
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-note="Bingo : la brique, avant le clic. Deux réponses">
   <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 7/7</div>
   <div class="tm">
     <div class="tm-txt">
@@ -1732,7 +1721,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
   <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="past">3 · Fiche IA</span><span class="past">4 · Publication</span><span class="past">5 · Les agents</span><span class="past">6 · Un agent</span><span class="cur">7 · La notif</span></div>
 </section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks" data-mode="equipes" data-note="Récap : chaque brique à sa place">
+<section class="slide b2" data-tag="Bloc 2 · Trunks" data-note="Récap : chaque brique à sa place">
   <div class="eyebrow"><span class="dot"></span>Trunks · le récap</div>
   <h2>Un like, six étapes, trois briques</h2>
   <div class="tm-chain" style="grid-template-columns:repeat(6,1fr)"><div class="k" style="--c:#ff5a5f;--i:0"><span class="n">1</span><b>Le like</b><small>Humain</small></div><div class="k" style="--c:var(--teal);--i:1"><span class="n">2</span><b>File d'attente</b><small>Automatisation</small></div><div class="k" style="--c:var(--sky);--i:2"><span class="n">3</span><b>Fiche</b><small>Workflow IA</small></div><div class="k" style="--c:var(--teal);--i:3"><span class="n">4</span><b>Publication</b><small>Automatisation</small></div><div class="k" style="--c:var(--rose);--i:4"><span class="n">5</span><b>Agents réseaux</b><small>Agents</small></div><div class="k" style="--c:var(--sky);--i:5"><span class="n">6</span><b>Notif</b><small>Auto + IA</small></div></div>
@@ -1740,7 +1729,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <p class="punch" data-step="2" style="margin-top:auto">Des règles là où c'est sûr, de l'IA là où il y a du flou, <em>des agents là où il faut décider.</em></p>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Quiz" data-mode="equipes" data-note="+1 au premier juste">
+<section class="slide b2" data-tag="Bloc 2 · Quiz" data-note="+1 au premier juste">
   <div class="eyebrow"><span class="dot"></span>Quiz · 1 / 2</div>
   <h2>Quelle solution pour quel besoin&nbsp;?</h2>
   <div class="quiz">
@@ -1751,7 +1740,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Quiz" data-mode="equipes" data-note="+1 au premier juste">
+<section class="slide b2" data-tag="Bloc 2 · Quiz" data-note="+1 au premier juste">
   <div class="eyebrow"><span class="dot"></span>Quiz · 2 / 2</div>
   <h2>Quelle solution pour quel besoin&nbsp;?</h2>
   <div class="quiz">
@@ -1800,7 +1789,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <div class="poll">
     <div style="display:flex;flex-direction:column;gap:28px">
       <p class="bigq">10 questions sur la séance</p>
-      <p class="lead" style="color:var(--muted)">Répondez seul, sur votre téléphone. <strong>Le meilleur score rapporte 3 points à son équipe.</strong></p>
+      <p class="lead" style="color:var(--muted)">Répondez seul, sur votre téléphone.</p>
       <div class="timer sm" data-min="7" style="justify-items:start"></div>
     </div>
     <div class="qr live"><span class="label">Sur votre téléphone</span><svg class="qrsvg" viewBox="-1 -1 31 31" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="QR code vers benjamin.arthuys.com/s1"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM11 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM3 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM3 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM27 28h1v1h-1z"/></svg><span class="vurl">benjamin.arthuys.com/s1</span></div>
@@ -1817,12 +1806,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   </div>
 </section>
 
-<section class="slide cl" data-tag="Clôture" data-mode="equipes" data-podium>
-  <div class="eyebrow"><span class="dot"></span>Fin de la séance 1</div>
-  <h2>Le podium</h2>
-  <div class="podium" id="podium"></div>
-  <p class="small">LES SCORES SONT GARDÉS DANS CE NAVIGATEUR POUR LES SÉANCES 2 ET 3</p>
-</section>
 
 <section class="slide cl" data-tag="Clôture">
   <div class="eyebrow"><span class="dot"></span>Avant la séance 2</div>
@@ -1832,7 +1815,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
       <li><div>Créez votre compte sur claude.ai<span>Le plan gratuit suffit pour démarrer</span></div></li>
       <li><div>Créez un projet « Music Moods »</div></li>
       <li><div>Envoyez un premier message<span>« Propose-moi 5 titres pour un dimanche matin pluvieux. »</span></div></li>
-      <li><div>Postez une capture dans le canal de la formation<span>+1 point pour chaque membre de l'équipe qui le fait</span></div></li>
+      <li><div>Postez une capture dans le canal de la formation</div></li>
       <li><div>Choisissez 1 ou 2 US « championnes »</div></li>
     </ol>
     <div class="tile hl"><span class="label">Important</span><h3>Si ça bloque, dites-le avant la séance.</h3><p>Pas pendant : on aura besoin de tout le monde prêt dès la première minute.</p></div>
@@ -1865,13 +1848,12 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <div class="draw">
     <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
       <label class="ov-help" for="draw-names">Un nom ou un binôme par ligne</label>
-      <textarea id="draw-names" placeholder="Jazz · Léa et Hugo&#10;Rock · Sami et Inès&#10;…"></textarea>
+      <textarea id="draw-names" placeholder="Léa et Hugo&#10;Sami et Inès&#10;…"></textarea>
     </div>
     <div class="drawn">
       <div class="name" id="draw-name">?</div>
       <div class="ov-row" style="justify-content:center">
         <button class="tbtn primary" type="button" id="draw-go">Tirer</button>
-        <button class="tbtn" type="button" id="draw-team">Tirer une équipe</button>
         <label class="check"><input type="checkbox" id="draw-remove" checked> Retirer le nom tiré</label>
       </div>
     </div>
@@ -1886,10 +1868,9 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   <span class="count" id="count">1</span>
   <span class="pips" id="pips"></span>
   <button type="button" id="next" aria-label="Slide suivante">→</button>
-  <button type="button" class="txt" id="btn-score">Scores · S</button>
-  <button type="button" class="txt" id="btn-draw">Tirage · T</button>
+    <button type="button" class="txt" id="btn-draw">Tirage · T</button>
   <button type="button" id="fs" aria-label="Plein écran">⛶</button>
-  <span class="hint">← → espace · 1-4 points</span>
+  <span class="hint">← → espace</span>
 </nav>
 <script>
 (function () {
@@ -1903,10 +1884,10 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 
   /* ---------- Équipes et scores ---------- */
   const TEAMS = [
-    { name: 'Jazz', color: '#7189ff', hex: '#7189ff' },
-    { name: 'Rock', color: '#ece8f4', hex: '#ece8f4' },
-    { name: 'Électro', color: '#c8f542', hex: '#c8f542' },
-    { name: 'Hip-hop', color: '#a98bfa', hex: '#a98bfa' }
+    { name: 'Jazz', color: 'var(--tm-jazz)', hex: '#7189ff' },
+    { name: 'Rock', color: 'var(--tm-rock)', hex: '#ece8f4' },
+    { name: 'Électro', color: 'var(--tm-electro)', hex: '#c8f542' },
+    { name: 'Hip-hop', color: 'var(--tm-hiphop)', hex: '#a98bfa' }
   ];
   const KEY = 'mm-scores-v1';
   let scores = [0, 0, 0, 0];
@@ -2144,7 +2125,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
       }
     });
   });
-  document.getElementById('draw-team').addEventListener('click', () => spin(TEAMS.map(t => t.name)));
 
   function toggle(ov, force) {
     const show = typeof force === 'boolean' ? force : ov.hidden;
@@ -2153,7 +2133,6 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
   }
   document.querySelectorAll('[data-close]').forEach(b => b.addEventListener('click', () => { ovScore.hidden = true; ovDraw.hidden = true; }));
   document.querySelectorAll('[data-open="draw"]').forEach(b => b.addEventListener('click', () => toggle(ovDraw, true)));
-  document.getElementById('btn-score').addEventListener('click', () => toggle(ovScore));
   document.getElementById('btn-draw').addEventListener('click', () => toggle(ovDraw));
 
   /* ---------- Navigation ---------- */
@@ -2170,9 +2149,8 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
     const tg = e.target;
     if (tg && (tg.tagName === 'TEXTAREA' || tg.tagName === 'INPUT')) { if (e.key === 'Escape') tg.blur(); return; }
     if (tg.closest && tg.closest('button, video') && (e.key === ' ' || e.key === 'Enter')) return;
-    const dm = /^Digit([1-4])$/.exec(e.code);
+    const dm = null; // plus d'équipes, plus de points
     if (dm) { e.preventDefault(); addPoint(parseInt(dm[1], 10) - 1, e.shiftKey ? -1 : 1); return; }
-    if (e.key === 's' || e.key === 'S') { toggle(ovScore); return; }
     if (e.key === 't' || e.key === 'T') { toggle(ovDraw); return; }
     if (e.key === 'Escape') { ovScore.hidden = true; ovDraw.hidden = true; return; }
     if (!ovScore.hidden || !ovDraw.hidden) return;
