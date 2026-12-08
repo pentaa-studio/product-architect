@@ -3,7 +3,7 @@
    Le nombre de clics de chaque slide est lu dans le deck : inutile de le noter ici. */
 window.NOTES = {
   s1: [
-    [1, "Accueille pendant que les gens arrivent.", "Demande de couper les micros et d'ouvrir music-moods-vote.vercel.app/s1 sur leur ordinateur."],
+    [1, "Accueille pendant que les gens arrivent.", "Demande de couper les micros et d'ouvrir benjamin.arthuys.com/s1 sur leur ordinateur."],
     [2, "Une minute de présentation, pas plus.", "Le QR code mène à ton site : laisse-le 10 secondes à l'écran."],
     [2, "Vote : ouvre « D'où partez-vous ? » dans le panneau Vote.", "Laisse 90 secondes, puis commente les résultats sur l'écran animateur.", "Ferme le vote avant de passer."],
     [2, "Vote : ouvre le nuage « En un mot… ».", "90 secondes, commente deux ou trois mots, puis ferme."],
@@ -59,7 +59,7 @@ window.NOTES = {
     [2, "Vote : ouvre le nuage « Un mot pour dire avec quoi vous repartez »."]
   ],
   s2: [
-    [1, "Accueille. Demande d'ouvrir music-moods-vote.vercel.app/s2."],
+    [1, "Accueille. Demande d'ouvrir benjamin.arthuys.com/s2."],
     [3, "Chat : leur US championne en une phrase, avant le clic."],
     [3, "Ouvre les scores (bouton) : +1 par membre qui a posté sa capture."],
     [2, "Si les scores de la séance 1 n'apparaissent pas : touche S, puis double-clic sur chaque score."],
@@ -97,7 +97,7 @@ window.NOTES = {
     [2, "Vote : ouvre le nuage de clôture."]
   ],
   s3: [
-    [1, "Accueille. Demande d'ouvrir music-moods-vote.vercel.app/s3."],
+    [1, "Accueille. Demande d'ouvrir benjamin.arthuys.com/s3."],
     [3, "Chat : OUI ou NON, le verdict de leur fiche, avant le clic."],
     [3, "Ouvre les scores : +1 par membre qui a posté son résultat."],
     [2, "Vérifie que les scores des séances 1 et 2 sont bien là."],
