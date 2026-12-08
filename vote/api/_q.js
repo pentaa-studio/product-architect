@@ -96,7 +96,6 @@ export const SESSIONS = {
   },
 };
 
-export const TEAMS = ['Jazz', 'Rock', 'Électro', 'Hip-hop'];
 
 export function findAct(room, id) {
   const s = SESSIONS[room] || SESSIONS.s1;
