@@ -1,28 +1,26 @@
 import type { Metadata } from "next";
-import { Abel, Anonymous_Pro, Figtree } from "next/font/google";
+import { Inter } from "next/font/google";
+import { SITE_URL } from "@/content/site";
 import "./globals.css";
 
-const figtree = Figtree({
-  variable: "--font-figtree",
+const inter = Inter({
+  variable: "--font-inter",
   subsets: ["latin"],
-});
-
-const abel = Abel({
-  variable: "--font-abel",
-  weight: "400",
-  subsets: ["latin"],
-});
-
-const anonymousPro = Anonymous_Pro({
-  variable: "--font-anonymous-pro",
-  weight: ["400", "700"],
-  subsets: ["latin"],
+  style: ["normal", "italic"],
 });
 
 export const metadata: Metadata = {
-  title: "Benjamin Arthuys — Product Architect & formateur IA",
+  metadataBase: new URL(SITE_URL),
+  title: "Benjamin Arthuys — Product Architect",
   description:
-    "L’IA redéfinit les règles de la créativité. Je vous forme à l’intelligence créative et je code pour vous.",
+    "Je conçois des produits numériques depuis une quinzaine d’années, et j’écris sur ce que l’IA change à nos façons de créer.",
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    siteName: "Benjamin Arthuys",
+    locale: "fr_FR",
+    images: ["/benjamin-arthuys.webp"],
+  },
 };
 
 export default function RootLayout({
@@ -31,12 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="fr" data-bg="night" suppressHydrationWarning>
-      <body
-        className={`${figtree.variable} ${abel.variable} ${anonymousPro.variable} font-sans antialiased`}
-      >
-        {children}
-      </body>
+    <html lang="fr">
+      <body className={`${inter.variable} font-sans antialiased`}>{children}</body>
     </html>
   );
 }

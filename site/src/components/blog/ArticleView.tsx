@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import BlogShell from "@/components/BlogShell";
 import ListenArticle from "@/components/ListenArticle";
+import PostList from "@/components/blog/PostList";
 import { blogPath, formatDate, getAudio, getPost, getPosts, readingTime, renderMarkdown, type Lang } from "@/lib/blog";
 import { BLOG_TEXT } from "@/lib/blog-i18n";
 
@@ -17,11 +18,18 @@ export function articleMetadata(slug: string, lang: Lang): Metadata {
     title: `${post.title} · Benjamin Arthuys`,
     description: post.excerpt,
     alternates: { canonical: blogPath(lang, post.slug), languages },
-    openGraph: { title: post.title, description: post.excerpt, images: post.cover ? [post.cover] : [] },
+    openGraph: {
+      type: "article",
+      title: post.title,
+      description: post.excerpt,
+      publishedTime: post.date,
+      locale: lang === "fr" ? "fr_FR" : "en_US",
+      ...(post.cover ? { images: [post.cover] } : {}),
+    },
   };
 }
 
-// Page d'un article, dans une langue.
+// Page d'un écrit, dans une langue.
 export default function ArticleView({ slug, lang }: { slug: string; lang: Lang }) {
   const t = BLOG_TEXT[lang];
   const post = getPost(slug, lang);
@@ -30,51 +38,38 @@ export default function ArticleView({ slug, lang }: { slug: string; lang: Lang }
 
   return (
     <BlogShell lang={lang} altHref={post.alt ? blogPath(other(lang), post.alt) : undefined}>
-      <article className="pt-16 pb-24">
-        <header className="mx-auto max-w-[760px] px-[6vw] md:px-0">
-          <Link href={blogPath(lang)} className="font-mono text-xs uppercase tracking-[0.2em] text-mist hover:text-morpho">
+      <article className="px-6 pt-14 sm:px-10 md:pt-24">
+        <header className="mx-auto max-w-[680px]">
+          <Link href={blogPath(lang)} className="label transition-colors hover:text-ink">
             {t.allPosts}
           </Link>
-          <div className="mt-8 flex flex-wrap gap-2">
-            {post.tags.map((tag) => (
-              <span key={tag} className="rounded-full border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-[0.15em]">
-                {tag}
-              </span>
-            ))}
-          </div>
-          <h1 className="mt-6 text-[clamp(2.25rem,5vw,3.75rem)] font-extrabold leading-[1.02] tracking-tight">{post.title}</h1>
-          {post.excerpt && <p className="mt-5 font-display text-2xl italic text-mist">{post.excerpt}</p>}
-          <p className="mt-8 font-mono text-xs uppercase tracking-[0.2em] text-mist">
+          <h1 className="mt-10 text-[clamp(2rem,4.4vw,3rem)] leading-[1.15] font-normal tracking-[-0.025em]">{post.title}</h1>
+          {post.excerpt && <p className="mt-5 text-xl leading-relaxed italic text-mist">{post.excerpt}</p>}
+          <p className="label mt-8 tabular-nums">
             {formatDate(post.date, lang)} · {readingTime(post.body)} {t.minRead}
+            {post.tags.length > 0 && <> · {post.tags.join(", ")}</>}
           </p>
           <ListenArticle title={post.title} targetId="article-body" audio={getAudio(post.slug, lang)} lang={lang} />
         </header>
 
         {post.cover && (
-          <div className="mx-auto mt-12 max-w-[1100px] px-[6vw] md:px-6">
-            <img src={post.cover} alt="" className="aspect-[21/9] w-full rounded-3xl object-cover" />
+          <div className="mx-auto mt-12 max-w-[900px]">
+            <img src={post.cover} alt="" className="aspect-[21/9] w-full rounded-md object-cover" />
           </div>
         )}
 
         <div
           id="article-body"
-          className="prose-ba mx-auto mt-14 max-w-[760px] px-[6vw] md:px-0"
+          className="prose-ba mx-auto mt-14 max-w-[680px] border-t border-line pt-12"
           dangerouslySetInnerHTML={{ __html: renderMarkdown(post.body) }}
         />
       </article>
 
       {others.length > 0 && (
-        <section className="border-t border-line bg-paper">
-          <div className="mx-auto max-w-[1100px] px-[6vw] py-20 md:px-6">
-            <p className="font-mono text-xs uppercase tracking-[0.3em] opacity-60">{t.readNext}</p>
-            <div className="mt-8 grid gap-8 sm:grid-cols-2">
-              {others.map((p) => (
-                <Link key={p.slug} href={blogPath(lang, p.slug)} className="group rounded-3xl border border-line p-8 transition hover:border-morpho">
-                  <p className="font-mono text-xs uppercase tracking-[0.2em] text-mist">{formatDate(p.date, lang)}</p>
-                  <h2 className="mt-3 text-2xl font-extrabold leading-tight group-hover:text-morpho">{p.title}</h2>
-                </Link>
-              ))}
-            </div>
+        <section className="mt-24 px-6 sm:px-10">
+          <div className="mx-auto max-w-[680px]">
+            <h2 className="label border-t border-line pt-10 pb-6">{t.readNext}</h2>
+            <PostList posts={others} lang={lang} />
           </div>
         </section>
       )}

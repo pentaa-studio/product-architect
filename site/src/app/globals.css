@@ -1,152 +1,88 @@
 @import "tailwindcss";
 
+/* Un carnet : papier blanc cassé, encre douce, une seule couleur d’accent, discrète. */
 @theme inline {
-  --color-bone: #eeeae0;
-  --color-paper: #f7f4ec;
-  --color-line: #d6d0c2;
-  --color-ink: #14121c;
-  --color-night: #0b0a12;
-  --color-mist: #8a86a0;
-  --color-morpho: #3b5bff;
-  --color-violet: #8b5cf6;
-  --color-imago: #c8f542;
-  --color-page: var(--page-bg);
-  --color-fg: var(--page-fg);
-  --font-sans: var(--font-figtree);
-  --font-display: var(--font-abel);
-  --font-mono: var(--font-anonymous-pro);
+  --color-bone: #fafaf7;
+  --color-paper: #f3f2ee;
+  --color-line: #e4e2dc;
+  --color-ink: #1c1c1a;
+  --color-mist: #74726c;
+  --color-morpho: #3e4c8a;
+  --font-sans: var(--font-inter);
 }
 
-/* La page change de peau selon la section : nuit du cocon, clarté de l’envol. */
-:root {
-  --page-bg: var(--color-bone);
-  --page-fg: var(--color-ink);
-}
-
-html[data-bg="night"] {
-  --page-bg: var(--color-night);
-  --page-fg: #ece8f4;
-}
-
-body {
-  background: var(--page-bg);
-  color: var(--page-fg);
-  transition:
-    background-color 0.9s cubic-bezier(0.65, 0, 0.35, 1),
-    color 0.9s cubic-bezier(0.65, 0, 0.35, 1);
-}
-
-.hairline {
-  border-color: color-mix(in oklab, currentColor 18%, transparent);
-}
-
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in oklab, var(--page-fg) 45%, transparent);
-}
-
-/* Grain léger sur toute la page. */
-.grain {
-  pointer-events: none;
-  position: fixed;
-  inset: -50%;
-  z-index: 60;
-  opacity: 0.06;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-  animation: grain 1.2s steps(6) infinite;
-}
-
-@keyframes grain {
-  0% { transform: translate(0, 0); }
-  20% { transform: translate(-3%, 2%); }
-  40% { transform: translate(2%, -4%); }
-  60% { transform: translate(-4%, -2%); }
-  80% { transform: translate(3%, 3%); }
-  100% { transform: translate(0, 0); }
-}
-
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-
-.marquee {
-  animation: marquee 38s linear infinite;
-}
-
-.marquee-reverse {
-  animation: marquee 44s linear infinite reverse;
-}
-
-@media (hover: hover) and (pointer: fine) {
-  html.has-cursor,
-  html.has-cursor a,
-  html.has-cursor button,
-  html.has-cursor summary,
-  html.has-cursor label {
-    cursor: none;
-  }
-}
-
-html.lenis,
-html.lenis body {
-  height: auto;
-}
-
-.lenis.lenis-smooth {
-  scroll-behavior: auto !important;
+html {
+  background: var(--color-bone);
+  color: var(--color-ink);
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .grain,
-  .marquee,
-  .marquee-reverse {
-    animation: none;
+  html {
+    scroll-behavior: auto;
   }
 }
 
-.iridescent {
-  background: linear-gradient(100deg, var(--color-morpho), var(--color-violet) 50%, var(--color-imago));
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+body {
+  font-feature-settings: "ss01", "cv11";
+  text-rendering: optimizeLegibility;
 }
 
-@keyframes scrollhint {
-  0% { transform: translateY(-100%); }
-  100% { transform: translateY(200%); }
+::selection {
+  background: color-mix(in oklab, var(--color-morpho) 18%, transparent);
+}
+
+/* Petites étiquettes de marge : discrètes, jamais criardes. */
+.label {
+  font-size: 0.8125rem;
+  letter-spacing: 0.01em;
+  color: var(--color-mist);
+}
+
+/* Un lien qui se souligne doucement. */
+.link {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 25%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.22em;
+  transition: text-decoration-color 0.3s ease, color 0.3s ease;
+}
+.link:hover {
+  color: var(--color-morpho);
+  text-decoration-color: currentColor;
 }
 
 /* Articles du blog : une lecture confortable. */
-.prose-ba { font-size: 1.15rem; line-height: 1.75; }
-.prose-ba > * + * { margin-top: 1.1em; }
-.prose-ba h2 { margin-top: 2.2em; font-size: clamp(1.6rem, 3vw, 2.1rem); font-weight: 800; line-height: 1.15; letter-spacing: -0.02em; }
-.prose-ba h3 { margin-top: 1.8em; font-size: 1.4rem; font-weight: 800; line-height: 1.25; }
-.prose-ba h4 { margin-top: 1.5em; font-size: 1.15rem; font-weight: 700; }
+.prose-ba { font-size: 1.125rem; line-height: 1.8; }
+.prose-ba > * + * { margin-top: 1.15em; }
+.prose-ba h2 { margin-top: 2.4em; font-size: 1.5rem; font-weight: 500; line-height: 1.3; letter-spacing: -0.015em; }
+.prose-ba h3 { margin-top: 2em; font-size: 1.2rem; font-weight: 500; line-height: 1.35; }
+.prose-ba h4 { margin-top: 1.6em; font-size: 1.05rem; font-weight: 600; }
 .prose-ba h2 + *, .prose-ba h3 + *, .prose-ba h4 + * { margin-top: 0.6em; }
-.prose-ba strong { font-weight: 700; }
-.prose-ba a { color: var(--color-morpho); text-decoration: underline; text-underline-offset: 3px; }
+.prose-ba strong { font-weight: 600; }
+.prose-ba a { color: var(--color-morpho); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
 .prose-ba ul, .prose-ba ol { padding-left: 1.3em; }
 .prose-ba ul { list-style: disc; }
 .prose-ba ol { list-style: decimal; }
 .prose-ba li + li { margin-top: 0.35em; }
-.prose-ba li::marker { color: var(--color-morpho); }
-.prose-ba hr { margin: 2.5em 0; border: 0; border-top: 1px solid var(--color-line); }
-.prose-ba blockquote { border-left: 3px solid var(--color-morpho); padding-left: 1.2em; font-style: italic; }
+.prose-ba li::marker { color: var(--color-mist); }
+.prose-ba hr { margin: 3em auto; width: 3rem; border: 0; border-top: 1px solid var(--color-line); }
+.prose-ba blockquote { border-left: 1px solid var(--color-line); padding-left: 1.25em; font-style: italic; color: var(--color-mist); }
 
 /* Paragraphe en cours de lecture à voix haute. */
-.prose-ba > * { transition: background-color 0.5s ease, box-shadow 0.5s ease; border-radius: 6px; }
+.prose-ba > * { transition: background-color 0.5s ease, box-shadow 0.5s ease; border-radius: 4px; }
 .prose-ba > .is-speaking {
-  background: color-mix(in oklab, var(--color-morpho) 9%, transparent);
-  box-shadow: 0 0 0 10px color-mix(in oklab, var(--color-morpho) 9%, transparent);
+  background: color-mix(in oklab, var(--color-morpho) 6%, transparent);
+  box-shadow: 0 0 0 10px color-mix(in oklab, var(--color-morpho) 6%, transparent);
 }
 
 /* Lecture audio : le texte s'écrit au rythme de la voix. */
 #article-body.is-streaming .w {
-  opacity: 0.14;
+  opacity: 0.18;
   transition: opacity 0.45s ease, filter 0.45s ease, color 0.6s ease;
 }
-#article-body.is-streaming .is-speaking .w:not(.is-read) { filter: blur(1.5px); }
+#article-body.is-streaming .is-speaking .w:not(.is-read) { filter: blur(1px); }
 #article-body.is-streaming .w.is-read { opacity: 1; filter: none; }
 #article-body.is-streaming .w.is-now { color: var(--color-morpho); }
 @media (prefers-reduced-motion: reduce) {
