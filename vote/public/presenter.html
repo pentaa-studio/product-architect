@@ -165,7 +165,7 @@ function showSlide(){
   const left=(info.steps||0)-s.step, more=$('#more');
   if(left>0){$('#nextLbl').textContent='Ensuite, sur cette slide';more.textContent=left+(left>1?' clics restants':' clic restant');more.classList.add('on');sendThumb(s.i,s.step+1)}
   else{$('#nextLbl').textContent=s.i+1<D.count?'Slide suivante':'Fin du deck';more.classList.remove('on');sendThumb(Math.min(D.count-1,s.i+1),0)}
-  drawVote(info.act); drawClock();
+  drawVote(info.act); drawClock(); autoVote(info.act);
 }
 function sendThumb(i,step){try{thumbEl.contentWindow.postMessage({mm:'show',i,step},location.origin)}catch{}}
 function fitThumb(){const b=$('#nextBox');thumbEl.style.transform=`scale(${b.clientWidth/1280})`}
@@ -186,8 +186,17 @@ async function setVote(phase){
   try{vstate=await api('/api/state',{act:voteAct.id,phase});toast(phase==='open'?'Vote ouvert sur les téléphones':'Vote fermé');drawVote(voteAct.id)}
   catch(e){if(e.key)return askKey('Clé animateur incorrecte');toast('Erreur réseau')}
 }
+// Arriver sur une slide de vote l'ouvre sur les téléphones, une seule fois :
+// un vote déjà ouvert ou fermé (résultats à l'écran) n'est jamais rouvert.
+let vready=false, autoDone=null;
+function autoVote(id){
+  if(!id||!vready||id===autoDone) return;
+  autoDone=id;
+  if(vstate.act===id) return;
+  setVote('open');
+}
 $('#voteOpen').onclick=()=>setVote('open'); $('#voteClose').onclick=()=>setVote('closed');
-async function pollVote(){try{const s=await api(`/api/state?r=${room}&_=${Date.now()}`);vstate=s;if(voteAct)drawVote(voteAct.id)}catch{}setTimeout(pollVote,3000)}
+async function pollVote(){try{const s=await api(`/api/state?r=${room}&_=${Date.now()}`);vstate=s;if(voteAct)drawVote(voteAct.id);if(!vready){vready=true;if(voteAct)autoVote(voteAct.id)}}catch{}setTimeout(pollVote,3000)}
 
 /* ---------- Navigation ---------- */
 $('#next').onclick=()=>D&&D.next(); $('#prev').onclick=()=>D&&D.prev();
