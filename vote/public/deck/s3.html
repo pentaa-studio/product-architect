@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
+<script>
+(function(){var d=document.documentElement;if(!/[?&]theme=dark/.test(location.search))d.classList.add('light');
+addEventListener('keydown',function(e){var t=e.target;if(t&&(t.tagName==='INPUT'||t.tagName==='TEXTAREA'))return;if(e.key==='l'||e.key==='L')d.classList.toggle('light')});})();
+</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Copiloter un produit IA · Séance 3</title>
@@ -842,6 +846,22 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 .slide[data-at="7"] [data-p="7"] { opacity: 1; }
 .slide[data-at="7"] .phone [data-p="7"] { outline-color: var(--teal); }
 .slide[data-at="7"] .plist [data-p="7"] { border-color: var(--teal); background: color-mix(in oklab, var(--teal) 8%, var(--ink)); }
+
+/* ===== Thème clair (par défaut) — ?theme=dark ou touche L pour revenir au sombre =====
+   Fond os, encre nuit. Les quatre briques gardent chacune leur couleur, assombrie pour rester lisible. */
+:root { --tm-jazz: #7189ff; --tm-rock: #ece8f4; --tm-electro: #c8f542; --tm-hiphop: #a98bfa; }
+html.light { --tm-jazz: #3b5bff; --tm-rock: #14121c; --tm-electro: #5f9400; --tm-hiphop: #6d3ff0; }
+html.light body { background: #e4dfd3; }
+html.light .slide {
+  --ink: #f7f4ec; --ink-2: #fbf9f4; --ink-3: #ece7dc; --line: #d6d0c2;
+  --paper: #14121c; --muted: #66627a;
+  --teal: #4d7c0f; --sky: #3b5bff; --amber: #6d3ff0; --rose: #14121c; --hl: #3b5bff;
+  color: var(--paper);
+  border-color: #d6d0c2;
+  box-shadow: 0 30px 80px -40px rgba(20,18,28,.35);
+}
+html.light .slide.skin-bone { --ink-2: #eeeae0; }
+html.light .grain-layer { opacity: .04; }
 </style>
 </head>
 <body>
@@ -1419,10 +1439,10 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 
   /* ---------- Équipes et scores ---------- */
   const TEAMS = [
-    { name: 'Jazz', color: '#7189ff', hex: '#7189ff' },
-    { name: 'Rock', color: '#ece8f4', hex: '#ece8f4' },
-    { name: 'Électro', color: '#c8f542', hex: '#c8f542' },
-    { name: 'Hip-hop', color: '#a98bfa', hex: '#a98bfa' }
+    { name: 'Jazz', color: 'var(--tm-jazz)', hex: '#7189ff' },
+    { name: 'Rock', color: 'var(--tm-rock)', hex: '#ece8f4' },
+    { name: 'Électro', color: 'var(--tm-electro)', hex: '#c8f542' },
+    { name: 'Hip-hop', color: 'var(--tm-hiphop)', hex: '#a98bfa' }
   ];
   const KEY = 'mm-scores-v1';
   let scores = [0, 0, 0, 0];
