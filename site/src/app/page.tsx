@@ -9,7 +9,7 @@ import { getPosts } from "@/lib/blog";
 
 // Le parcours, dans l'ordre où il s'est vécu. Les étapes sans date restent sans date.
 const path: { year?: string; text: string; where?: string }[] = [
-  { year: "1986", text: "Naissance à Toulouse" },
+  { year: "1986", text: "Né à Toulouse" },
   { year: "2008", text: "Je fonde une marque de vêtements", where: "PEE" },
   { year: "2009", text: "San Francisco, pour la vendre" },
   { year: "2012", text: "Product designer", where: "Mediaswapp" },
