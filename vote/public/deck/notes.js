@@ -9,7 +9,7 @@ window.NOTES = {
     [2, "Vote : ouvre le nuage « En un mot… ».", "90 secondes, commente deux ou trois mots, puis ferme."],
     [4, "Laisse l'animation dérouler : 80 ans d'interfaces, de la carte perforée à la conversation.", "Le message : avant on apprenait la langue des machines, maintenant elles apprennent la nôtre."],
     [2, "Main levée : « Lequel êtes-vous aujourd'hui ? »", "Insiste sur le dernier clic : leur métier, c'est surtout le premier."],
-    [2, "Rappelle de garder leur Notion ouvert."],
+    [2, "Rappelle de garder leur conversation Claude ouverte."],
     [1, "Le parcours en 3 séances. Un clic pour la promesse finale."],
     [0.5, "Bloc 1 : 70 minutes."],
     [3, "Clic 1 : les probabilités. Clic 2 : la phrase clé."],
@@ -51,7 +51,7 @@ window.NOTES = {
     [5, "Un clic par branche de l'arbre.", "Tire un binôme : il teste une US dans l'arbre, en direct."],
     [8, "Vote : ouvre le QCM, puis lance le minuteur de 7 minutes.", "Ferme le QCM, affiche la correction (touche C sur l'écran animateur)."],
     [2, "Vote : ouvre « Ce qu'on retient »."],
-    [2, "Le défi pour la séance 2 : le compte Claude et la capture."],
+    [2, "Le défi pour la séance 2 : le projet Claude « Music Moods » avec leurs US qualifiées, et la capture. Ils ont déjà un compte depuis l'atelier de Jonathan."],
     [2, "Vote : ouvre le nuage « Un mot pour dire avec quoi vous repartez »."]
   ],
   s2: [
