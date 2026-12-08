@@ -83,17 +83,17 @@ function Player(props: {
       <button
         type="button"
         onClick={props.onToggle}
-        className="group inline-flex items-center gap-3 rounded-full bg-ink py-2.5 pl-3 pr-5 text-bone transition hover:bg-morpho"
+        className="group inline-flex items-center gap-2.5 rounded-full border border-line py-1.5 pl-1.5 pr-4 text-sm transition-colors hover:border-ink"
         aria-label={state === "playing" ? t.pauseAria : t.listenAria}
       >
-        <span className="grid size-7 place-items-center rounded-full bg-bone/15">
+        <span className="grid size-7 place-items-center rounded-full bg-ink text-bone">
           {state === "playing" ? (
             <svg viewBox="0 0 16 16" className="size-3.5 fill-current"><rect x="3" y="2" width="3.5" height="12" rx="1" /><rect x="9.5" y="2" width="3.5" height="12" rx="1" /></svg>
           ) : (
             <svg viewBox="0 0 16 16" className="ml-0.5 size-3.5 fill-current"><path d="M4 2.5v11a.5.5 0 0 0 .76.43l9-5.5a.5.5 0 0 0 0-.86l-9-5.5A.5.5 0 0 0 4 2.5Z" /></svg>
           )}
         </span>
-        <span className="font-mono text-xs uppercase tracking-[0.18em]">
+        <span className="tabular-nums">
           {state === "idle" && <>{t.listen} · {formatMinutes(props.minutesTotal)}</>}
           {state === "playing" && <>{t.pause} · {t.left(formatMinutes(props.minutesLeft))}</>}
           {state === "paused" && <>{t.resume} · {t.left(formatMinutes(props.minutesLeft))}</>}
@@ -103,7 +103,7 @@ function Player(props: {
       <button
         type="button"
         onClick={props.onRate}
-        className="rounded-full border border-line px-3 py-2 font-mono text-xs tracking-[0.1em] transition hover:border-morpho hover:text-morpho"
+        className="rounded-full border border-line px-3 py-2 text-sm tabular-nums text-mist transition-colors hover:border-ink hover:text-ink"
         aria-label={t.speedAria}
       >
         {String(rate).replace(".", t.decimal)}×
@@ -113,7 +113,7 @@ function Player(props: {
         <button
           type="button"
           onClick={props.onStop}
-          className="rounded-full border border-line px-3 py-2 font-mono text-xs uppercase tracking-[0.15em] transition hover:border-morpho hover:text-morpho"
+          className="rounded-full border border-line px-3 py-2 text-sm text-mist transition-colors hover:border-ink hover:text-ink"
         >
           {t.stop}
         </button>
