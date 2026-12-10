@@ -72,7 +72,7 @@ window.NOTES = {
     [4, "Chat avant le premier clic : une règle simple pour repérer un client sur le départ."],
     [4, "Chat avant le premier clic : l'indicateur que leur sponsor regarde en premier."],
     [3, "Un clic par hypothèse."],
-    [3, "Ligne par ligne : laisse-les répondre, puis révèle."],
+    [3, "Le quiz s'ouvre tout seul sur les téléphones : laisse une minute pour voter.", "Puis ligne par ligne : un clic révèle chaque réponse."],
     [2, "Chat : la ligne qui colle à leur US championne."],
     [20, "Sous-salles en binôme. Lance le minuteur de 20 minutes avant de les envoyer."],
     [5, "Un clic par hypothèse, puis tire un binôme qui présente sa chaîne."],
@@ -90,7 +90,7 @@ window.NOTES = {
     [5, "Un clic par ligne, puis tire un binôme qui présente sa fiche."],
     [8, "Vote : ouvre le QCM, puis lance le minuteur de 7 minutes.", "Ferme le QCM et affiche la correction."],
     [2, "Vote : ouvre « Ce qu'on retient »."],
-    [2, "Le défi pour la séance 3 : la fiche dans le projet Claude, le premier prompt."],
+    [2, "Le défi pour la séance 3 : installer Claude Code, un dossier music-moods avec la fiche, une première demande.", "Insiste : ceux qui bloquent le disent dans le canal avant jeudi prochain."],
     [2, "Vote : ouvre le nuage de clôture."]
   ],
   s3: [
