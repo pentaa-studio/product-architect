@@ -43,6 +43,16 @@ export const SESSIONS = {
     title: 'Séance 2 · Cadrer la valeur',
     acts: [
       {
+        id: 'chaine', kind: 'quiz', title: 'Quiz · À quel niveau de la chaîne ?',
+        questions: [
+          { q: 'Le % de titres réels dans les playlists générées', o: ['Opérationnel', 'Activation', 'Stratégique'], ok: 0 },
+          { q: "Le taux d'écoute complète des playlists", o: ['Opérationnel', 'Activation', 'Stratégique'], ok: 1 },
+          { q: 'Le taux de rétention des abonnés à 3 mois', o: ['Opérationnel', 'Activation', 'Stratégique'], ok: 2 },
+          { q: 'Le temps de réponse du modèle', o: ['Opérationnel', 'Activation', 'Stratégique'], ok: 0 },
+          { q: 'La part des playlists ajoutées aux favoris', o: ['Opérationnel', 'Activation', 'Stratégique'], ok: 1 },
+        ],
+      },
+      {
         id: 'qcm', kind: 'quiz', title: 'QCM · 10 questions sur la séance',
         questions: [
           { q: "Les trois niveaux de la chaîne d'impact, dans l'ordre :", o: ['Stratégique, activation, opérationnel', 'Opérationnel, activation, stratégique', 'Activation, opérationnel, stratégique', 'Données, modèle, UX'], ok: 1 },

@@ -196,7 +196,7 @@ function autoVote(id){
   setVote('open');
 }
 $('#voteOpen').onclick=()=>setVote('open'); $('#voteClose').onclick=()=>setVote('closed');
-async function pollVote(){try{const s=await api(`/api/state?r=${room}&_=${Date.now()}`);vstate=s;if(voteAct)drawVote(voteAct.id);if(!vready){vready=true;if(voteAct)autoVote(voteAct.id)}}catch{}setTimeout(pollVote,3000)}
+async function pollVote(){try{const s=await api(`/api/state?r=${room}&_=${Date.now()}`);vstate={...s,act:s.act?.id??s.act};if(voteAct)drawVote(voteAct.id);if(!vready){vready=true;if(voteAct)autoVote(voteAct.id)}}catch{}setTimeout(pollVote,3000)}
 
 /* ---------- Navigation ---------- */
 $('#next').onclick=()=>D&&D.next(); $('#prev').onclick=()=>D&&D.prev();
