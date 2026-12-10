@@ -57,6 +57,7 @@ window.NOTES = {
   s2: [
     [1, "Accueille. Demande d'ouvrir benjamin.arthuys.com/s2."],
     [3, "Chat : leur US championne en une phrase, avant le clic."],
+    [3, "Assume : « 5 sur 7 se sont trompés sur la Q3, c'est mon explication qui était floue. »", "Un clic par carte : contexte, mémoire, effort, paramètres.", "Le lien avec ce soir : l'effort et le contexte, ce sont des tokens, donc des coûts."],
     [3, "Demande à chacun de poster sa capture."],
     [1, "Un clic : le livrable du jour."],
     [0.5, "Bloc 1 : 70 minutes."],
