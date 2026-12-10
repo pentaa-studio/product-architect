@@ -1741,7 +1741,12 @@ html.light .grain-layer { opacity: .04; }
     inputs.users.value = p.users; inputs.per.value = p.per; inputs.tin.value = p.tin; inputs.tout.value = p.tout;
     note.innerHTML = p.note; calc();
   }
-  Object.values(inputs).forEach(el => el.addEventListener('input', calc));
+  // Synchronise les curseurs entre la vue présentateur et la fenêtre de projection (même navigateur).
+  const room = (new URLSearchParams(location.search).get('r') || '').replace(/[^a-z0-9-]/g, '');
+  const bc = 'BroadcastChannel' in window ? new BroadcastChannel('mm-calc-' + room) : null;
+  const vals = () => Object.fromEntries(Object.entries(inputs).map(([k, el]) => [k, el.value]));
+  Object.values(inputs).forEach(el => el.addEventListener('input', () => { calc(); if (bc) bc.postMessage(vals()); }));
+  if (bc) bc.onmessage = e => { const v = e.data || {}; Object.keys(inputs).forEach(k => { if (k in v) inputs[k].value = v[k]; }); calc(); };
   let last = -1;
   new MutationObserver(() => {
     if (!slide.classList.contains('active')) { last = -1; return; }
