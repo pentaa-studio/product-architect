@@ -69,6 +69,7 @@ aside{border-left:1px solid var(--line);display:flex;flex-direction:column;gap:1
   <span class="grow"></span>
   <span class="sync" id="sync">Hors ligne</span>
   <button class="btn" id="proj" type="button" title="Une fenêtre sans contrôles, à partager en visio">Fenêtre de projection</button>
+  <a class="btn" href="/accueil">Accueil</a>
   <a class="btn" id="votes" target="_blank" rel="noopener">Écran des votes</a>
 </div>
 <div class="main">
@@ -101,7 +102,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let KEY=qs.get('k')||LS.get('mmv-k','');
 if(qs.get('k')){LS.set('mmv-k',KEY);history.replaceState(null,'',location.pathname+'?r='+room)}
-const MODES={chat:'Chat',vote:'Vote',main:'Main levée',equipes:'Équipes',tirage:'Tirage au sort',salle:'En binôme'};
+const MODES={chat:'Chat',vote:'Vote',main:'Main levée',equipes:'Équipes',tirage:'Tirage au sort',salle:'Travail seul'};
 const deckEl=$('#deck'), thumbEl=$('#thumb');
 let D=null, acts=[], vstate={act:null,phase:'idle'}, notes=[], cur={i:0,step:0};
 const bc=('BroadcastChannel' in window)?new BroadcastChannel('mm-deck-'+room):null;
@@ -115,7 +116,7 @@ async function api(path,body){
 }
 function askKey(msg){
   const w=document.createElement('div'); w.className='key';
-  w.innerHTML=`<form><b>${esc(msg)}</b><input type="password" placeholder="Clé animateur" autocomplete="current-password" required><button class="btn pri" type="submit">Valider</button></form>`;
+  w.innerHTML=`<form><b>${esc(msg)}</b><input type="password" placeholder="Mot de passe" autocomplete="current-password" required><button class="btn pri" type="submit">Valider</button></form>`;
   document.body.appendChild(w);
   w.querySelector('form').onsubmit=e=>{e.preventDefault();KEY=w.querySelector('input').value.trim();LS.set('mmv-k',KEY);w.remove();boot()};
   setTimeout(()=>w.querySelector('input').focus(),50);
@@ -211,7 +212,7 @@ $('#votes').href='/animateur?r='+room;
 /* ---------- Démarrage ---------- */
 async function boot(){
   $('#roomlbl').textContent=room.toUpperCase();
-  try{const r=await api('/api/state',{check:true});acts=r.acts}catch(e){return askKey(KEY?'Clé incorrecte, réessayez':'Clé animateur')}
+  try{const r=await api('/api/state',{check:true});acts=r.acts}catch(e){return askKey(KEY?'Mot de passe incorrect, réessayez':'Mot de passe formateur')}
   const st=await api(`/api/state?r=${room}`); $('#stitle').textContent=st.title||room; document.title='Présentateur · '+(st.title||room);
   if(!st.deck){$('#title').textContent='Pas de deck pour cette salle.';return}
   await new Promise(res=>{const s=document.createElement('script');s.src='/deck/notes.js';s.onload=res;s.onerror=res;document.head.appendChild(s)});

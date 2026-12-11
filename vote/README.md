@@ -32,3 +32,10 @@ Tout est dans `api/_q.js`. Une séance = une clé (`s1`, `s2`…), une liste d'a
 - Stockage : Vercel Blob privé. Chaque vote est un fichier dont le nom contient la réponse, donc les résultats se lisent en une seule opération `list`.
 - Variables d'environnement : `BLOB_READ_WRITE_TOKEN` (ajoutée par le store Blob). `HOST_KEY` n'est plus utilisée.
 - En local : `node dev.mjs` puis http://localhost:3311/s1 et http://localhost:3311/animateur?r=s1&k=test (stockage en mémoire).
+
+## Accueils formateur et apprenants
+
+- **Formateur** : `/accueil`. Mot de passe = variable d'environnement `HOST_PASS` (cookie de 4 mois). Séances (présenter, animer, résultats, participants), publication des slides, code apprenants, contenus bonus. Le même mot de passe protège le pilotage (`/api/state` en écriture, résultats complets) : `/presentateur` et `/animateur` le demandent si le cookie manque.
+- **Apprenants** : `/espace`. Code commun, réglé depuis l'accueil (`config.json` dans le Blob). On y voit les séances publiées et les contenus bonus.
+- Les decks (`/deck/s1.html`…) restent publics, car le direct en a besoin : l'espace protège la liste et les contenus bonus, pas les fichiers eux-mêmes.
+- Sans `HOST_PASS` (en local), tout est ouvert. Pour tester l'accès : `HOST_PASS=test PORT=3312 node dev.mjs`.

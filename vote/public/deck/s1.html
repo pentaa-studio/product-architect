@@ -1107,6 +1107,19 @@ html.light .slide {
 html.light .slide.skin-bone { --ink-2: #eeeae0; }
 html.light .grain-layer { opacity: .04; }
 .foot .mini { display: none !important; }
+.bk { display: inline-flex; gap: 5px; margin-left: 18px; vertical-align: middle; }
+.bk i { width: 22px; height: 6px; border-radius: 3px; background: currentColor; opacity: .2; }
+.bk i.done { opacity: .55; }
+.bk i.on { opacity: 1; background: var(--hl); }
+.slide.pic .pic-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: center; }
+.slide.pic .pic-img { margin: 0; border-radius: 24px; overflow: hidden; background: #f7f1e8; aspect-ratio: 4 / 3; max-height: 640px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.55); }
+.slide.pic .pic-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide.pic.active .pic-img img { animation: picIn 1.2s var(--ease) both; }
+@keyframes picIn { from { transform: scale(1.06); opacity: 0; } to { transform: none; opacity: 1; } }
+.slide.pic .pic-txt { display: flex; flex-direction: column; gap: 28px; }
+.slide.pic .pic-txt h2 { font-size: 64px; }
+.slide.pic .pic-txt .lead { font-size: 32px; }
+.slide.pic .pic-link { font-family: var(--f-mono); font-size: 20px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin: 0; }
 </style>
 </head>
 <body>
@@ -1158,7 +1171,7 @@ html.light .grain-layer { opacity: .04; }
       <li>Utilisez-vous l'IA dans votre travail&nbsp;?</li>
       <li>Avez-vous déjà prototypé une app en langage naturel (vibe coding)&nbsp;?</li>
     </ol>
-    <div class="qr live"><span class="label">Sur votre téléphone</span><svg class="qrsvg" viewBox="-1 -1 31 31" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="QR code vers benjamin.arthuys.com/s1"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM11 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM3 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM3 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM27 28h1v1h-1z"/></svg><span class="vurl">benjamin.arthuys.com/s1</span></div>
+    <div class="qr live"><span class="label">Sur votre téléphone</span><svg class="qrsvg" viewBox="-1 -1 31 31" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="QR code vers benjamin.arthuys.com/session"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM27 28h1v1h-1z"/></svg><span class="vurl">benjamin.arthuys.com/session</span></div>
   </div>
 </section>
 
@@ -1166,7 +1179,7 @@ html.light .grain-layer { opacity: .04; }
   <div class="eyebrow"><span class="dot"></span>Nuage de mots</div>
   <div class="poll">
     <p class="bigq">En un mot, c'est quoi l'IA pour vous&nbsp;?</p>
-    <div class="qr live"><span class="label">Sur votre téléphone</span><svg class="qrsvg" viewBox="-1 -1 31 31" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="QR code vers benjamin.arthuys.com/s1"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM11 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM3 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM3 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM27 28h1v1h-1z"/></svg><span class="vurl">benjamin.arthuys.com/s1</span></div>
+    <div class="qr live"><span class="label">Sur votre téléphone</span><svg class="qrsvg" viewBox="-1 -1 31 31" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="QR code vers benjamin.arthuys.com/session"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM27 28h1v1h-1z"/></svg><span class="vurl">benjamin.arthuys.com/session</span></div>
   </div>
 </section>
 
@@ -1205,29 +1218,55 @@ html.light .grain-layer { opacity: .04; }
   <p class="lead" data-step="2">On ne repart pas de zéro. <strong>Gardez votre conversation Claude ouverte à côté.</strong></p>
 </section>
 
-<section class="slide" data-tag="Ouverture">
-  <div class="eyebrow"><span class="dot"></span>Le parcours</div>
-  <h2>3 séances, 3 livrables</h2>
-  <div class="frise">
-    <div class="node now"><span class="n">1</span><h3>Comprendre et qualifier</h3><p>Livrable : <b>vos US qualifiées</b> et la brique choisie pour chacune.</p></div>
-    <div class="node"><span class="n">2</span><h3>Cadrer la valeur</h3><p>Livrable : <b>un cadrage de POC</b> en une page (ROI, KPI, coûts, données).</p></div>
-    <div class="node"><span class="n">3</span><h3>Prototyper et pitcher</h3><p>Livrable : <b>un prototype dans Claude</b> et un pitch d'une minute.</p></div>
+<section class="slide pic" data-tag="Ouverture">
+  <div class="eyebrow"><span class="dot"></span>Music Moods</div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/abonnee-perdue.jpg" alt="Le problème de départ" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le problème de départ</h2>
+      <p class="lead">Des centaines de playlists, et aucune ne colle à ce que je ressens ce soir.</p>
+      <p class="pic-link" data-step="1">→ Ce que Music Moods veut résoudre</p>
+    </div>
   </div>
-  <p class="lead" data-step="1" style="margin-top:auto">À la fin de la séance 3, vous avez <strong>de quoi pitcher un POC à votre équipe.</strong></p>
 </section>
 
+<section class="slide" data-tag="Ouverture">
+  <div class="eyebrow"><span class="dot"></span>Aujourd'hui</div>
+  <h2>On comprend la playlist d'humeur, <em>brique par brique</em></h2>
+  <div class="tiles g4" style="margin-top:14px">
+    <div class="tile" data-step="1"><span class="label">Brique 1</span><h3 style="font-size:28px">Le moteur</h3><p>Ce qu'un LLM fait vraiment.</p></div>
+    <div class="tile" data-step="1"><span class="label">Brique 2</span><h3 style="font-size:28px">Les tokens</h3><p>Ce qu'il lit, et ce que ça coûte.</p></div>
+    <div class="tile" data-step="1"><span class="label">Brique 3</span><h3 style="font-size:28px">Le contexte</h3><p>Ce qu'il sait, et ce qu'il faut lui donner.</p></div>
+    <div class="tile" data-step="1"><span class="label">Brique 4</span><h3 style="font-size:28px">La place de l'IA</h3><p>Invisible, visible ou cœur du produit.</p></div>
+    <div class="tile" data-step="1"><span class="label">Brique 5</span><h3 style="font-size:28px">Le tri des US</h3><p>Quelles US de Music Moods méritent l'IA.</p></div>
+    <div class="tile hl" data-step="2"><span class="label">Brique 6</span><h3 style="font-size:28px">Sans IA ou chemin fixe</h3><p>Les briques sans IA ou à chemin fixe.</p></div>
+    <div class="tile hl" data-step="2"><span class="label">Brique 7</span><h3 style="font-size:28px">L'assistant</h3><p>La brique qui répond : la playlist d'humeur.</p></div>
+    <div class="tile hl" data-step="2"><span class="label">Brique 8</span><h3 style="font-size:28px">L'agent</h3><p>La brique qui décide et agit.</p></div>
+  </div>
+  <p class="lead" data-step="3" style="margin-top:auto">Chaque brique : <strong>un peu de théorie, puis vous l'essayez tout de suite</strong> sur Music Moods.</p>
+</section>
 
-<!-- ============ BLOC 1 ============ -->
-
-<section class="slide skin-bone section" data-tag="Bloc 1">
+<section class="slide skin-bone section" data-tag="Partie 1">
   <span class="sec-num" aria-hidden="true">1</span>
-  <div class="eyebrow"><span class="dot"></span>Bloc 1 · 70 min</div>
-  <h2>Comprendre</h2>
+  <div class="eyebrow"><span class="dot"></span>Partie 1 · 75 min · Briques 1 à 5</div>
+  <h2>Comprendre ce qui fait tourner Music Moods</h2>
   <p class="lead">Savoir ce qu'un LLM fait vraiment, <strong>pour savoir où il sert.</strong></p>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Comprendre" data-note="10 secondes">
-  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Le LLM utile au PM</div>
+<section class="slide pic" data-tag="Brique 1 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Le LLM utile au PM<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/moteur.jpg" alt="Un cerveau qui a tout lu" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Un cerveau qui a tout lu</h2>
+      <p class="lead">Des livres, des sites, du code. Et une seule chose apprise : deviner le mot suivant.</p>
+      <p class="pic-link" data-step="1">→ Le moteur : le LLM</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-tag="Brique 1 · Théorie" data-note="10 secondes">
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Le LLM utile au PM<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Un LLM, ça fait quoi&nbsp;?</h2>
   <p class="sentence">Ma playlist du dimanche matin est <span class="slot"><span class="fill">douce</span><span class="caret"></span></span></p>
   <div class="bars" data-step="1">
@@ -1241,8 +1280,8 @@ html.light .grain-layer { opacity: .04; }
   <p class="punch" data-step="2">Il a été entraîné à <em>prédire le mot suivant</em>. Puis le suivant, puis le suivant.</p>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Comprendre">
-  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Le LLM utile au PM</div>
+<section class="slide" data-tag="Brique 1 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Le LLM utile au PM<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Pourquoi ça marche si bien&nbsp;?</h2>
   <div class="eqn">
     <div class="tile"><span class="label">Données</span><h3>Énormément de textes</h3><p>Une bonne partie du web, des livres, du code.</p></div>
@@ -1254,9 +1293,9 @@ html.light .grain-layer { opacity: .04; }
   <div class="result" data-step="3"><span class="op">=</span><p>Des capacités que personne n'a programmées une par une.</p></div>
 </section>
 
-<section class="slide hz-scene" data-scene="foal" data-tag="Bloc 1 · Comprendre">
+<section class="slide hz-scene" data-scene="foal" data-tag="Brique 1 · Théorie">
   <svg class="hz-svg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
-  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Du poulain au cheval de course · 1/4</div>
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Du poulain au cheval de course · 1/4<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <div class="hz-txt">
     <span class="k">01 · Le modèle</span>
     <h2>Un poulain vient de naître</h2>
@@ -1267,9 +1306,9 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
-<section class="slide hz-scene" data-scene="herd" data-tag="Bloc 1 · Comprendre">
+<section class="slide hz-scene" data-scene="herd" data-tag="Brique 1 · Théorie">
   <svg class="hz-svg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
-  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Du poulain au cheval de course · 2/4</div>
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Du poulain au cheval de course · 2/4<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <div class="hz-txt">
     <span class="k">02 · Le pré-entraînement</span>
     <h2>Il regarde le troupeau</h2>
@@ -1280,9 +1319,9 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
-<section class="slide hz-scene" data-scene="train" data-tag="Bloc 1 · Comprendre">
+<section class="slide hz-scene" data-scene="train" data-tag="Brique 1 · Théorie">
   <svg class="hz-svg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
-  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Du poulain au cheval de course · 3/4</div>
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Du poulain au cheval de course · 3/4<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <div class="hz-txt">
     <span class="k">03 · Le second entraînement</span>
     <h2>Le dressage</h2>
@@ -1292,9 +1331,9 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
-<section class="slide hz-scene" data-scene="race" data-tag="Bloc 1 · Comprendre">
+<section class="slide hz-scene" data-scene="race" data-tag="Brique 1 · Théorie">
   <svg class="hz-svg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
-  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Du poulain au cheval de course · 4/4</div>
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Du poulain au cheval de course · 4/4<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <div class="hz-txt">
     <span class="k">04 · Le modèle livré</span>
     <h2>Le cheval de course</h2>
@@ -1304,8 +1343,24 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Comprendre">
-  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Le LLM utile au PM</div>
+<section class="slide skin-bone" data-tag="Brique 1 · À vous" data-mode="salle" data-note="4 min">
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Seul<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <h2>À vous&nbsp;: faites prédire la suite</h2>
+  <div class="split">
+    <div style="display:flex;flex-direction:column">
+      <ol class="steps">
+        <li><div>Ouvrez Claude<span>Une nouvelle conversation.</span></div></li>
+        <li><div>Collez ce début de phrase<span>« Ma playlist du dimanche matin est… » et demandez : « Continue en un mot. »</span></div></li>
+        <li><div>Recommencez trois fois<span>Une nouvelle conversation à chaque fois. Le mot change-t-il&nbsp;?</span></div></li>
+      </ol>
+      <div class="livrable"><b>Livrable</b>Vos trois mots, postés dans le chat</div>
+    </div>
+    <div class="timer" data-min="4"></div>
+  </div>
+</section>
+
+<section class="slide" data-tag="Brique 2 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 2 / 8 · Les tokens · Le LLM utile au PM<span class="bk"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Il ne lit pas des mots, il lit des <em>tokens</em></h2>
   <p class="plain">En tant qu'utilisateur, je veux une playlist selon mon humeur</p>
   <div data-step="1" style="display:flex;flex-direction:column;gap:14px">
@@ -1321,8 +1376,8 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Comprendre" data-note="3 min">
-  <div class="eyebrow"><span class="dot"></span>Bloc 1 · À vous</div>
+<section class="slide" data-tag="Brique 2 · À vous" data-note="3 min">
+  <div class="eyebrow"><span class="dot"></span>Brique 2 / 8 · Les tokens · À vous<span class="bk"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Combien pèse votre US&nbsp;?</h2>
   <div class="split">
     <div style="display:flex;flex-direction:column">
@@ -1336,8 +1391,20 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Comprendre">
-  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Le LLM utile au PM</div>
+<section class="slide pic" data-tag="Brique 3 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Le contexte · Le LLM utile au PM<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/contexte.jpg" alt="Le DJ amnésique" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le DJ amnésique</h2>
+      <p class="lead">Chaque soir, il oublie tout. Si on ne lui tend pas la fiche, il joue au hasard.</p>
+      <p class="pic-link" data-step="1">→ Le contexte</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-tag="Brique 3 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Le contexte · Le LLM utile au PM<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Brillant, mais amnésique</h2>
   <div class="pipe">
     <div class="card"><span class="label">Entrée · l'utilisateur</span><p class="quote">« J'ai eu une semaine épuisante, j'ai envie de musique douce. »</p></div>
@@ -1361,15 +1428,43 @@ html.light .grain-layer { opacity: .04; }
   <p class="caption" data-step="4">Le modèle ne retient rien d'un appel à l'autre. <strong>Le contexte, c'est tout ce que vous lui donnez</strong> pour qu'il réponde juste.</p>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Comprendre" data-mode="vote" data-note="Pouce levé = oui, pouce baissé = non">
-  <div class="eyebrow"><span class="dot"></span>Question flash</div>
+<section class="slide" data-tag="Brique 3 · Question flash" data-mode="vote" data-note="Pouce levé = oui, pouce baissé = non">
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Le contexte · Question flash<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Est-ce qu'un LLM connaît le catalogue de Music Moods&nbsp;?</h2>
   <div class="yn"><div class="wrong">Oui</div><div class="right">Non</div></div>
   <p class="lead" data-step="1" style="margin-top:auto">Il connaît beaucoup de chansons, mais <strong>pas votre catalogue</strong> ni ce qui est disponible chez vous. Il peut proposer des titres absents, ou en inventer. <strong>Il faut lui donner le catalogue.</strong></p>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Comprendre">
-  <div class="eyebrow"><span class="dot"></span>Bloc 1 · La place de l'IA dans le produit</div>
+<section class="slide skin-bone" data-tag="Brique 3 · À vous" data-mode="salle" data-note="5 min">
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Le contexte · Seul<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <h2>À vous&nbsp;: donnez-lui le contexte</h2>
+  <div class="split">
+    <div style="display:flex;flex-direction:column">
+      <ol class="steps">
+        <li><div>Demandez sans contexte<span>« Propose 5 titres pour quelqu'un qui a eu une semaine épuisante. »</span></div></li>
+        <li><div>Recommencez avec le catalogue<span>Ajoutez : « Uniquement parmi : Holocene, Saman, Clair de lune, Weightless, Nuvole bianche, Re: Stacks, Bloodbuzz Ohio. »</span></div></li>
+        <li><div>Comparez<span>Lequel pourrait vraiment tourner dans Music Moods&nbsp;?</span></div></li>
+      </ol>
+      <div class="livrable"><b>Livrable</b>La différence en une phrase, dans le chat</div>
+    </div>
+    <div class="timer" data-min="5"></div>
+  </div>
+</section>
+
+<section class="slide pic" data-tag="Brique 4 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · La place de l'IA · La place de l'IA dans le produit<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/place.jpg" alt="Trois façons d'inviter l'IA" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Trois façons d'inviter l'IA</h2>
+      <p class="lead">En coulisses, sous un bouton, ou au centre de la scène.</p>
+      <p class="pic-link" data-step="1">→ La place de l'IA</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-tag="Brique 4 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · La place de l'IA · La place de l'IA dans le produit<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Où se place l'IA dans votre produit&nbsp;?</h2>
   <div class="types3">
     <div class="type"><span class="label">AI-Enhanced</span><h3 class="c-teal">Invisible</h3><p class="def">Elle améliore une fonction qui existe déjà, sans se montrer.</p><p class="ex" data-step="1"><b>Music Moods</b>Chaque morceau est classé par humeur à partir de l'audio.</p></div>
@@ -1379,8 +1474,8 @@ html.light .grain-layer { opacity: .04; }
   <p class="askline" data-step="4">La question à se poser : <em>l'utilisateur doit-il savoir qu'il utilise de l'IA&nbsp;?</em></p>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Comprendre">
-  <div class="eyebrow"><span class="dot"></span>Quiz · Classez-les</div>
+<section class="slide" data-tag="Brique 4 · Quiz">
+  <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · La place de l'IA · Quiz · Classez-les<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Invisible, visible ou cœur du produit&nbsp;?</h2>
   <div class="match">
     <div class="mrow"><span>La suppression du bruit dans Google Meet</span><span class="arrow">→</span><span class="chip c-teal" data-step="1">Invisible</span></div>
@@ -1390,8 +1485,32 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Qualifier" data-mode="main">
-  <div class="eyebrow"><span class="dot"></span>Bloc 1 · Qualifier les US</div>
+<section class="slide" data-tag="Brique 4 · Vote" data-mode="vote" data-note="Votez sur votre téléphone" data-act="place1">
+  <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · La place de l'IA · On décide<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="poll">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <p class="bigq">Dans Music Moods, la playlist d'humeur est…</p>
+      <p class="lead" style="color:var(--muted)">Sur votre téléphone.</p>
+      <p class="def" data-step="1"><em>Une fonction visible</em> : l'abonné la voit et s'en sert. Pas encore le cœur du produit.</p>
+    </div>
+    <div class="qr live"><span class="label">Sur votre téléphone</span><svg class="qrsvg" viewBox="-1 -1 31 31" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="QR code vers benjamin.arthuys.com/session"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM27 28h1v1h-1z"/></svg><span class="vurl">benjamin.arthuys.com/session</span></div>
+  </div>
+</section>
+
+<section class="slide pic" data-tag="Brique 5 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · Qualifier les US<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/hype.jpg" alt="« Il nous faut de l'IA ! »" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>« Il nous faut de l'IA ! »</h2>
+      <p class="lead">L'envie vient souvent d'en haut. Le travail du PM : trouver où elle sert vraiment.</p>
+      <p class="pic-link" data-step="1">→ Le tri des US</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-tag="Brique 5 · Théorie" data-mode="main">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · Qualifier les US<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Levez la main si…</h2>
   <div class="tiles" style="gap:20px;max-width:1300px">
     <div class="tile"><h3>…un CEO vous a déjà dit : « Il faut mettre de l'IA dans le produit. »</h3></div>
@@ -1403,8 +1522,8 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Qualifier">
-  <div class="eyebrow"><span class="dot"></span>Contre-exemple · Avril 2024</div>
+<section class="slide" data-tag="Brique 5 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · Contre-exemple · Avril 2024<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Meta AI dans la barre de recherche</h2>
   <div class="case">
     <div>
@@ -1421,8 +1540,20 @@ html.light .grain-layer { opacity: .04; }
   <p class="src">Source : NBC News, avril 2024</p>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Qualifier">
-  <div class="eyebrow"><span class="dot"></span>La grille · à garder en capture d'écran</div>
+<section class="slide pic" data-tag="Brique 5 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · La grille · à garder en capture d'écran<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/tamis.jpg" alt="Le tamis" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le tamis</h2>
+      <p class="lead">Toutes les US ne méritent pas l'IA. On secoue, on garde celles qui passent.</p>
+      <p class="pic-link" data-step="1">→ Le tri des US</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-tag="Brique 5 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · La grille · à garder en capture d'écran<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Cette US mérite-t-elle l'IA&nbsp;?</h2>
   <div class="grille">
     <div class="gq" data-step="1"><span class="n">Q1</span><div><h3>Y a-t-il du flou à traiter&nbsp;?</h3><p>Du langage naturel, des goûts, des nuances, du contexte.</p></div></div>
@@ -1437,8 +1568,8 @@ html.light .grain-layer { opacity: .04; }
   <p class="aside" data-step="5">Et un réflexe en plus : <b>peut-on tolérer une erreur&nbsp;?</b> Si non, il faudra un humain pour valider.</p>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Qualifier">
-  <div class="eyebrow"><span class="dot"></span>Démo · US 1 sur 3</div>
+<section class="slide" data-tag="Brique 5 · Démo">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · Démo · US 1 sur 3<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <p class="us">Je veux que l'app me propose une playlist selon mon humeur.</p>
   <div class="qrows">
     <div class="qrow"><span class="qn">Q1</span><span>Du flou&nbsp;? L'humeur, c'est le flou par excellence.</span><span class="ans yes" data-step="1">OUI</span></div>
@@ -1448,8 +1579,8 @@ html.light .grain-layer { opacity: .04; }
   <div class="demo-foot"><span class="stamp yes" data-step="4">IA pertinente</span></div>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Qualifier">
-  <div class="eyebrow"><span class="dot"></span>Démo · US 2 sur 3</div>
+<section class="slide" data-tag="Brique 5 · Démo">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · Démo · US 2 sur 3<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <p class="us">Je veux partager une playlist sur WhatsApp.</p>
   <div class="qrows">
     <div class="qrow"><span class="qn">Q1</span><span>Du flou&nbsp;? Non, c'est un bouton de partage.</span><span class="ans no" data-step="1">NON</span></div>
@@ -1459,8 +1590,8 @@ html.light .grain-layer { opacity: .04; }
   <div class="demo-foot"><span class="stamp no" data-step="4">Dev classique</span></div>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Qualifier">
-  <div class="eyebrow"><span class="dot"></span>Démo · US 3 sur 3</div>
+<section class="slide" data-tag="Brique 5 · Démo">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · Démo · US 3 sur 3<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <p class="us">Je veux trier mes playlists par date d'écoute.</p>
   <div class="qrows">
     <div class="qrow"><span class="qn">Q1</span><span>Du flou&nbsp;? Non, c'est une date.</span><span class="ans no" data-step="1">NON</span></div>
@@ -1474,9 +1605,8 @@ html.light .grain-layer { opacity: .04; }
   <p class="lead" data-step="4">C'est <strong>la formulation de l'US</strong> qui décide, pas la feature.</p>
 </section>
 
-
-<section class="slide skin-bone" data-tag="Bloc 1 · Qualifier" data-mode="salle" data-note="15 min">
-  <div class="eyebrow"><span class="dot"></span>En binôme</div>
+<section class="slide skin-bone" data-tag="Brique 5 · À vous" data-mode="salle" data-note="15 min">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · Seul<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>À vous&nbsp;: qualifiez vos US</h2>
   <div class="split">
     <div style="display:flex;flex-direction:column">
@@ -1493,8 +1623,8 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
-<section class="slide" data-tag="Bloc 1 · Qualifier" data-mode="tirage" data-note="2 binômes présentent">
-  <div class="eyebrow"><span class="dot"></span>Retour en plénière · 5 min</div>
+<section class="slide" data-tag="Brique 5 · Retour" data-mode="tirage" data-note="2 personnes présentent">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · Retour en plénière · 5 min<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Ce qu'on regarde dans vos tris</h2>
   <div class="tiles g3" style="margin-top:14px">
     <div class="tile" data-step="1"><h3 class="c-amber">Pas de bon nombre</h3><p>Toutes vos US méritent l'IA, ou aucune&nbsp;? <b>Repassez la grille.</b></p></div>
@@ -1502,7 +1632,7 @@ html.light .grain-layer { opacity: .04; }
     <div class="tile" data-step="3"><h3 class="c-teal">Bonne justification</h3><p>Elle nomme <b>le flou traité</b> ou <b>l'adaptation</b> nécessaire.</p></div>
   </div>
   <div style="display:flex;gap:28px;align-items:center;margin-top:auto">
-    <button class="slide-btn" type="button" data-open="draw">Tirer un binôme au sort</button>
+    <button class="slide-btn" type="button" data-open="draw">Tirer quelqu'un au sort</button>
     <p class="lead">Il partage son écran, <strong>une minute.</strong></p>
   </div>
 </section>
@@ -1514,18 +1644,27 @@ html.light .grain-layer { opacity: .04; }
   <p class="lead" style="color:var(--muted)">On reprend avec : <strong>choisir la bonne brique.</strong></p>
 </section>
 
-<!-- ============ BLOC 2 ============ -->
-
-<section class="slide skin-bone section b2" data-tag="Bloc 2">
+<section class="slide skin-bone section" data-tag="Partie 2">
   <span class="sec-num" aria-hidden="true">2</span>
-  <div class="eyebrow"><span class="dot"></span>Bloc 2 · 65 min</div>
-  <h2>Choisir la brique</h2>
+  <div class="eyebrow"><span class="dot"></span>Partie 2 · 60 min · Briques 6 à 8</div>
+  <h2>Choisir la brique de Music Moods</h2>
   <p class="lead">Votre US mérite l'IA. <strong>Mais quelle IA&nbsp;?</strong></p>
 </section>
 
+<section class="slide pic b2" data-tag="Brique 6 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Sans IA ou chemin fixe · Les briques<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/manege.jpg" alt="Le manège" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le manège</h2>
+      <p class="lead">Il tourne, toujours le même tour. Fiable, prévisible, sans surprise.</p>
+      <p class="pic-link" data-step="1">→ Automatisation et workflow</p>
+    </div>
+  </div>
+</section>
 
-<section class="slide b2" data-tag="Bloc 2 · Choisir la brique">
-  <div class="eyebrow"><span class="dot"></span>Bloc 2 · Les briques</div>
+<section class="slide b2" data-tag="Brique 6 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Sans IA ou chemin fixe · Les briques<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   <h2>Des étapes écrites à l'avance</h2>
   <div class="duo">
     <div class="brick">
@@ -1548,8 +1687,26 @@ html.light .grain-layer { opacity: .04; }
   <p class="lead" data-step="2">Le chemin reste écrit à l'avance. <strong>C'est l'essentiel de ce qu'on construit en vrai.</strong></p>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Choisir la brique">
-  <div class="eyebrow"><span class="dot"></span>Bloc 2 · Brique 3</div>
+<section class="slide" data-tag="Brique 6 · À vous" data-note="3 min · dans le chat">
+  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Sans IA ou chemin fixe · Dans le chat<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
+  <p class="bigq" style="max-width:1300px;margin-top:40px">Quelle US de Music Moods <span class="iri">se fait sans IA</span>&nbsp;?</p>
+  <p class="lead" data-step="1" style="margin-top:auto">Une US par personne, avec sa brique : <strong>automatisation ou workflow IA.</strong></p>
+</section>
+
+<section class="slide pic b2" data-tag="Brique 7 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 7 / 8 · L'assistant · Brique 3<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/cavaliere.jpg" alt="La cavalière" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>La cavalière</h2>
+      <p class="lead">Elle demande, le cheval exécute. Chaque geste vient d'elle.</p>
+      <p class="pic-link" data-step="1">→ L'assistant</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide b2" data-tag="Brique 7 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 7 / 8 · L'assistant · Brique 3<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
   <h2><span class="c-amber">L'assistant</span> : l'utilisateur demande, l'IA répond</h2>
   <p class="hz"><span>Côté écurie</span>Le cheval monté : le cavalier demande, le cheval répond. Un ordre, un mouvement.</p>
   <div class="stack">
@@ -1565,8 +1722,37 @@ html.light .grain-layer { opacity: .04; }
   <p class="aside" data-step="6">Dans Claude, un <b>projet</b> fait exactement ça : des instructions et des fichiers. On le construira en séance 3.</p>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Choisir la brique">
-  <div class="eyebrow"><span class="dot"></span>Bloc 2 · Brique 4</div>
+<section class="slide skin-bone" data-tag="Brique 7 · À vous" data-mode="salle" data-note="10 min">
+  <div class="eyebrow"><span class="dot"></span>Brique 7 / 8 · L'assistant · Seul<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
+  <h2>À vous&nbsp;: réglez l'assistant de la playlist d'humeur</h2>
+  <div class="split">
+    <div style="display:flex;flex-direction:column">
+      <ol class="steps">
+        <li><div>Ouvrez Claude<span>Une nouvelle conversation.</span></div></li>
+        <li><div>Écrivez les quatre réglages<span>Rôle, tâche, contexte, format. Ex. de rôle : « Tu es un DJ qui conseille un ami. »</span></div></li>
+        <li><div>Testez une humeur<span>« J'ai eu une semaine épuisante, j'ai envie de musique douce. »</span></div></li>
+        <li><div>Changez un seul réglage<span>Le ton, par exemple. Qu'est-ce qui change&nbsp;?</span></div></li>
+      </ol>
+      <div class="livrable"><b>Livrable</b>Vos quatre réglages et une capture, dans le chat</div>
+    </div>
+    <div class="timer" data-min="10"></div>
+  </div>
+</section>
+
+<section class="slide pic b2" data-tag="Brique 8 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Brique 4<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/cheval-libre.jpg" alt="Le cheval libre" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le cheval libre</h2>
+      <p class="lead">On lui montre le refuge à atteindre. Il choisit lui-même son chemin.</p>
+      <p class="pic-link" data-step="1">→ L'agent</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide b2" data-tag="Brique 8 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Brique 4<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
   <h2><span class="c-rose">L'agent</span> : il choisit lui-même ses étapes</h2>
   <p class="def">Un objectif. Des outils. <em>C'est lui qui décide</em> quoi faire, dans quel ordre, avec quel outil.</p>
   <p class="hz"><span>Côté écurie</span>Le cheval qui connaît le chemin : on lui donne le refuge, il choisit le sentier.</p>
@@ -1580,8 +1766,20 @@ html.light .grain-layer { opacity: .04; }
   <p class="src">Distinction workflow / agent : Anthropic, « Building effective agents », 2024</p>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Choisir la brique">
-  <div class="eyebrow"><span class="dot"></span>Bloc 2 · Le harnais</div>
+<section class="slide pic b2" data-tag="Brique 8 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Le harnais<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/harnais.jpg" alt="Le harnais" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le harnais</h2>
+      <p class="lead">Un cheval seul ne fait rien d'utile. Ce sont les outils accrochés au harnais qui le font agir.</p>
+      <p class="pic-link" data-step="1">→ Agent = modèle + harnais</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide b2" data-tag="Brique 8 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Le harnais<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
   <h2>Agent = modèle + <em>harnais</em></h2>
   <div class="harness">
     <div class="hmodel">
@@ -1603,8 +1801,20 @@ html.light .grain-layer { opacity: .04; }
   <p class="lead" data-step="6">Le modèle, on le choisit. <strong>Le harnais, c'est vous qui le concevez : les décisions produit vivent là.</strong></p>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Choisir la brique">
-  <div class="eyebrow"><span class="dot"></span>Bloc 2 · Le MCP</div>
+<section class="slide pic b2" data-tag="Brique 8 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Le MCP<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/charrettes.jpg" alt="Le même crochet pour tout" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le même crochet pour tout</h2>
+      <p class="lead">Disques, lettres, agenda : toutes les charrettes s'attellent de la même façon.</p>
+      <p class="pic-link" data-step="1">→ MCP, la prise standard</p>
+    </div>
+  </div>
+</section>
+
+<section class="slide b2" data-tag="Brique 8 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Le MCP<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
   <h2>Une prise standard entre l'IA et vos outils</h2>
   <p class="hz"><span>Côté écurie</span>L'attelage standard : n'importe quelle charrette s'accroche à n'importe quel cheval.</p>
   <div class="hub">
@@ -1629,8 +1839,14 @@ html.light .grain-layer { opacity: .04; }
   <p class="caption" data-step="3">Un connecteur écrit une fois sert à <strong>n'importe quelle IA compatible</strong>, qui doit quand même être autorisée à s'en servir. Lancé par Anthropic fin 2024, confié depuis décembre 2025 à une fondation neutre.</p>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Choisir la brique">
-  <div class="eyebrow"><span class="dot"></span>Bloc 2 · Récap</div>
+<section class="slide" data-tag="Brique 8 · À vous" data-note="4 min · dans le chat">
+  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Dans le chat<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
+  <p class="bigq" style="max-width:1300px;margin-top:40px">Un agent Music Moods&nbsp;: <span class="iri">quel objectif, quels outils</span>&nbsp;?</p>
+  <p class="lead" data-step="1" style="margin-top:auto">Ex. : « +10 % d'écoute des playlists », avec le catalogue et les notifications. <strong>Un objectif, pas des étapes.</strong></p>
+</section>
+
+<section class="slide b2" data-tag="Synthèse · Récap">
+  <div class="eyebrow"><span class="dot"></span>Synthèse · Récap</div>
   <h2>Quatre briques, quatre logiques</h2>
   <div class="grid">
     <div class="rh" style="border-top:none"></div>
@@ -1672,126 +1888,7 @@ html.light .grain-layer { opacity: .04; }
   <span data-step="5" hidden></span>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Trunks">
-  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 1/7</div>
-  <div class="tm">
-    <div class="tm-txt">
-      <h2>Tout part d'un geste humain</h2>
-      <p class="lead">Je tombe sur un clip qui me plaît sur YouTube. Je mets un like. C'est tout ce que je fais.</p>
-      <div class="tm-ask"><span class="chip tm-brick c-human" data-step="1">Aucune : un humain</span><p class="tm-why" data-step="1">Le piège&nbsp;: <b>pas d'IA ici.</b> Le goût, c'est l'humain. Le système part de son choix.</p></div>
-    </div>
-    <div class="tm-stage"><div class="tm-player"><div class="bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div><span class="tm-play"></span><div class="meta">Nouveau clip · rap FR<small>chaîne de 811 abonnés · il y a 2 jours</small></div><span class="prog"></span></div>
-  <div class="tm-likebar"><span class="tm-like"><svg viewBox="0 0 24 24"><path d="M7 10v11H3V10h4zm2 11h8.5a2 2 0 0 0 2-1.6l1.4-7A2 2 0 0 0 19 10h-5l.8-4.2A1.8 1.8 0 0 0 13 3.6L9 10v11z"/></svg><span class="cnt"><b>1 312</b><b>1 313</b></span><span class="tm-burst"><i style="--a:0deg"></i><i style="--a:45deg"></i><i style="--a:90deg"></i><i style="--a:135deg"></i><i style="--a:180deg"></i><i style="--a:225deg"></i><i style="--a:270deg"></i><i style="--a:315deg"></i></span></span></div>
-  <span class="tm-who">un <b>like</b> sur YouTube</span>
-  <span class="tm-sig"></span><span class="tm-exit">→ Trunks prend le relais</span><svg class="tm-cursor" viewBox="0 0 24 24"><path d="M4 2l15 9-6.5 1.6L16 20l-3 1.4-3.4-7.3L4 18z" fill="#fff" stroke="#000" stroke-width="1"/></svg></div>
-  </div>
-  <div class="tm-rail"><span class="cur">1 · Le like</span><span class="">2 · File d'attente</span><span class="">3 · Fiche IA</span><span class="">4 · Publication</span><span class="">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
-</section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks">
-  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 2/7</div>
-  <div class="tm">
-    <div class="tm-txt">
-      <h2>Une file d'attente qui a le sens du rythme</h2>
-      <p class="lead">Toutes les 30 minutes, n8n relève les likes. Les doublons sont écartés, chaque clip attend son créneau.</p>
-      <div class="tm-ask"><span class="chip tm-brick c-teal" data-step="1">1 · Automatisation</span><p class="tm-why" data-step="1">Des règles écrites une fois&nbsp;: <b>créneaux, 4 à 10 clips par jour, rien après 23&nbsp;h</b>. Pas besoin d'IA.</p></div>
-    </div>
-    <div class="tm-stage"><span class="tm-lbl" style="left:70px;top:34px">File d'attente · premier liké, premier publié</span><div class="tm-q"><div class="tm-card " style="--y:0px;--d:0.0s"><i></i><div>Clip A<small>aimé à 08:12</small></div><span class="tag">en file</span></div><div class="tm-card " style="--y:96px;--d:0.5s"><i></i><div>Clip B<small>aimé à 09:40</small></div><span class="tag">en file</span></div><div class="tm-card dup" style="--y:192px;--d:1.0s"><i></i><div>Clip A<small>déjà en file</small></div><span class="tag">doublon</span></div><div class="tm-card " style="--y:192px;--d:1.5s"><i></i><div>Clip C<small>aimé à 11:05</small></div><span class="tag">en file</span></div></div>
-  <span class="tm-lbl" style="right:60px;top:34px">Créneaux éditoriaux</span><div class="tm-clock"><div class="tm-slot" style="--d:0s">12:18<em>Déjeuner</em></div><div class="tm-slot" style="--d:2s">17:18<em>Sortie des cours</em></div><div class="tm-slot" style="--d:4s">20:48<em>Soirée</em></div><div class="tm-slot" style="--d:6s">22:12<em>Dernier créneau</em></div></div>
-  <div class="tm-rule"><span>Doublons <b>écartés</b></span><span>Retard de file : <b>+ de créneaux</b></span><span>Échec : <b>3 essais</b>, toutes les 4 h</span></div></div>
-  </div>
-  <div class="tm-rail"><span class="past">1 · Le like</span><span class="cur">2 · File d'attente</span><span class="">3 · Fiche IA</span><span class="">4 · Publication</span><span class="">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
-</section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks">
-  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 3/7</div>
-  <div class="tm">
-    <div class="tm-txt">
-      <h2>L'IA remplit la fiche</h2>
-      <p class="lead">Le clip sort de la file. Une IA écrit la chronique, retrouve l'artiste, les crédits et les liens d'écoute.</p>
-      <div class="tm-ask"><span class="chip tm-brick c-sky" data-step="1">2 · Workflow IA</span><p class="tm-why" data-step="1">Une étape fixe, avec de l'IA dedans&nbsp;: <b>elle écrit, elle ne décide pas</b> de la suite.</p></div>
-    </div>
-    <div class="tm-stage"><div class="tm-doc"><div class="hd"><i></i><div><b>Fiche clip</b><small>trunksmagazine.com/clip/…</small></div></div>
-    <div class="tm-field"><span>Artiste</span><span class="tm-fill" style="--d:.2s">relié à sa fiche artiste</span></div>
-    <div class="tm-field"><span>Réalisation</span><span class="tm-fill" style="--d:.6s">réalisateur, beatmaker</span></div>
-    <div class="tm-field"><span>Chronique</span><span class="tm-fill" style="--d:1s">texte éditorial, en français</span></div>
-    <div class="tm-prose"><i style="width:100%;--d:1.4s"></i><i style="width:94%;--d:1.75s"></i><i style="width:98%;--d:2.0999999999999996s"></i><i style="width:72%;--d:2.4499999999999997s"></i><i style="width:90%;--d:2.8s"></i><i style="width:60%;--d:3.15s"></i></div>
-    <div class="tm-links"><span style="--d:3.6s">Spotify</span><span style="--d:3.9s">Apple Music</span><span style="--d:4.2s">Deezer</span></div></div>
-  <div class="tm-scan"></div>
-  <div class="tm-ai"><span class="ring"></span><span class="core">IA</span></div><div class="tm-ai-lbl">Le LLM rédige.<br>Le chemin, lui, est fixé.</div></div>
-  </div>
-  <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="cur">3 · Fiche IA</span><span class="">4 · Publication</span><span class="">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
-</section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks">
-  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 4/7</div>
-  <div class="tm">
-    <div class="tm-txt">
-      <h2>En base, puis en ligne</h2>
-      <p class="lead">La fiche entre dans la base de données. Le clip apparaît sur le site et dans l'app, avec ses visuels.</p>
-      <div class="tm-ask"><span class="chip tm-brick c-teal" data-step="1">1 · Automatisation</span><p class="tm-why" data-step="1">Si X, alors Y&nbsp;: <b>la fiche est prête, donc on publie.</b> Aucune décision à prendre.</p></div>
-    </div>
-    <div class="tm-stage"><div class="tm-fly"><i></i><i style="width:80%"></i><i style="width:60%"></i></div><span class="tm-lbl" style="left:50px;top:350px">Fiche clip</span>
-  <div class="tm-db"><svg viewBox="0 0 170 210"><g fill="none" stroke="var(--teal)" stroke-width="2"><ellipse cx="85" cy="28" rx="70" ry="20" fill="var(--ink-2)"/>
-<path d="M15 28v150c0 11 31 20 70 20s70-9 70-20V28"/><path d="M15 78c0 11 31 20 70 20s70-9 70-20M15 128c0 11 31 20 70 20s70-9 70-20"/></g>
-<rect class="row" x="40" y="100" width="90" height="10" rx="5" fill="var(--ink-3)"/></svg><div class="lbl">BASE TRUNKS</div></div>
-  <span class="tm-wire" style="left:500px;top:250px;width:60px;transform:rotate(-40deg)"></span>
-  <span class="tm-wire" style="left:500px;top:300px;width:90px;transform:rotate(25deg)"></span>
-  <span class="tm-pkt" style="left:495px;top:240px;--tx:70px;--ty:-90px"></span>
-  <span class="tm-pkt" style="left:495px;top:295px;--tx:120px;--ty:60px;animation-delay:.3s"></span>
-  <div class="tm-web"><div class="bar">trunksmagazine.com</div><div class="tm-feed"><div class="it new"><i></i>Nouveau clip · à l'instant</div><div class="it"><i></i>Clip d'hier</div><div class="it"><i></i>Clip d'hier</div><div class="it"><i></i>Il y a 2 jours</div></div></div>
-  <div class="tm-phone"><div class="tm-feed"><div class="it new"><i></i>Nouveau clip · à l'instant</div><div class="it"><i></i>Clip d'hier</div><div class="it"><i></i>Clip d'hier</div><div class="it"><i></i>Il y a 2 jours</div></div></div></div>
-  </div>
-  <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="past">3 · Fiche IA</span><span class="cur">4 · Publication</span><span class="">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
-</section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks">
-  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 5/7</div>
-  <div class="tm">
-    <div class="tm-txt">
-      <h2>Une constellation d'agents</h2>
-      <p class="lead">Dans Rockbot, chaque réseau a son agent. Tous lisent la même base via un MCP, et un manager les coordonne.</p>
-      <div class="tm-ask"><span class="chip tm-brick c-agent" data-step="1">4 · Agents</span><p class="tm-why" data-step="1">Chacun a <b>un objectif, pas un script</b>&nbsp;: faire grandir son compte. Ils choisissent quoi publier, quand, et comment.</p></div>
-    </div>
-    <div class="tm-stage"><div class="tm-const"><svg class="lines" viewBox="0 0 890 610" preserveAspectRatio="none"><line x1="445" y1="70" x2="445" y2="305"/><line x1="120" y1="140" x2="445" y2="305"/><line x1="105" y1="360" x2="445" y2="305"/><line x1="255" y1="530" x2="445" y2="305"/><line x1="635" y1="530" x2="445" y2="305"/><line x1="785" y1="360" x2="445" y2="305"/><line x1="770" y1="140" x2="445" y2="305"/><line x1="445" y1="70" x2="120" y2="140" style="opacity:.35"/><line x1="445" y1="70" x2="105" y2="360" style="opacity:.35"/><line x1="445" y1="70" x2="255" y2="530" style="opacity:.35"/><line x1="445" y1="70" x2="635" y2="530" style="opacity:.35"/><line x1="445" y1="70" x2="785" y2="360" style="opacity:.35"/><line x1="445" y1="70" x2="770" y2="140" style="opacity:.35"/></svg>
-  <div class="tm-hub"><div><b>Base</b>Trunks<br><small>MCP</small></div></div><div class="tm-node master" style="left:50.00%;top:11.48%;--c:var(--paper);--d:0s"><span class="av">TM</span><b>Trunks Master</b><small>le manager</small></div><div class="tm-node " style="left:13.48%;top:22.95%;--c:#ff5a5f;--d:0.8s"><span class="av">R</span><b>Radar</b><small>repère les clips à suivre</small></div><div class="tm-node " style="left:11.80%;top:59.02%;--c:#e1306c;--d:1.6s"><span class="av">IG</span><b>Insta</b><small>stories, reels, DM</small></div><div class="tm-node " style="left:28.65%;top:86.89%;--c:#25f4ee;--d:2.4s"><span class="av">TT</span><b>TikTok</b><small>vidéos, punchlines</small></div><div class="tm-node " style="left:71.35%;top:86.89%;--c:#ff3b30;--d:3.2s"><span class="av">YT</span><b>YouTube</b><small>shorts</small></div><div class="tm-node " style="left:88.20%;top:59.02%;--c:var(--paper);--d:4s"><span class="av">X</span><b>X</b><small>posts, réponses</small></div><div class="tm-node " style="left:86.52%;top:22.95%;--c:var(--amber);--d:4.8s"><span class="av">P</span><b>Punchlines</b><small>les meilleures phrases</small></div><span class="tm-msg" style="--x:150px;--y:250px;--d:1.6s">Story 12h en ligne</span><span class="tm-msg" style="--x:560px;--y:225px;--d:4s">Doublon bloqué</span><span class="tm-msg" style="--x:175px;--y:75px;--d:0.8s">3 clips repérés</span><span class="tm-msg" style="--x:470px;--y:440px;--d:2.4s">+31 % d'abonnés en 7 j</span></div></div>
-  </div>
-  <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="past">3 · Fiche IA</span><span class="past">4 · Publication</span><span class="cur">5 · Les agents</span><span class="">6 · Un agent</span><span class="">7 · La notif</span></div>
-</section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks" data-note="Lis la citation : c'est l'agent qui a ajouté la règle, seul">
-  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 6/7</div>
-  <div class="tm">
-    <div class="tm-txt">
-      <h2>Zoom sur un agent : Insta</h2>
-      <p class="lead">Un objectif (+10&nbsp;% d'abonnés par mois), des outils, et une boucle. Il recommence tous les jours.</p>
-      <div class="tm-ask"><span class="chip tm-brick c-agent" data-step="1">4 · Agent</span><p class="tm-why" data-step="1"><span class="tm-quote">« J'ai ajouté à la routine un contrôle anti-doublon qui bloque la publication. »<small>L'AGENT INSTA, APRÈS UNE STORY EN DOUBLE</small></span></p></div>
-    </div>
-    <div class="tm-stage"><div class="tm-loop"><span class="orbit"></span><span class="dot"></span><div class="tm-st" style="left:260px;top:60px;--d:0s"><b>Lit la base</b><small>via le MCP : le clip du jour</small></div><div class="tm-st" style="left:460px;top:260px;--d:2.5s"><b>Monte</b><small>story, reel, short</small></div><div class="tm-st" style="left:260px;top:460px;--d:5s"><b>Publie</b><small>12h, 20h, tague l'artiste</small></div><div class="tm-st" style="left:60px;top:260px;--d:7.5s"><b>Mesure</b><small>vues, abonnés, puis ajuste</small></div><div class="tm-center"><b>Insta</b><small>OBJECTIF : +10 % / MOIS</small></div></div>
-  <div class="tm-story"><div class="seg"><i style="--d:0s"></i><i style="--d:3s"></i><i style="--d:6s"></i></div>
-    <div class="fr f1" style="--d:0s">Le nouveau clip de la semaine</div><div class="fr f2" style="--d:3s">« La punchline du jour »</div><div class="fr f3" style="--d:6s">Abonne-toi à Trunks Mag</div><span class="tagb">@artiste</span></div>
-  <div class="tm-tools"><span>Montage vidéo</span><span>Base via MCP</span><span>Publication</span><span>DM aux artistes</span><span>Stats</span></div></div>
-  </div>
-  <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="past">3 · Fiche IA</span><span class="past">4 · Publication</span><span class="past">5 · Les agents</span><span class="cur">6 · Un agent</span><span class="">7 · La notif</span></div>
-</section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks">
-  <div class="eyebrow"><span class="dot"></span>Trunks · un vrai système, en production · 7/7</div>
-  <div class="tm">
-    <div class="tm-txt">
-      <h2>La notif, au bon moment</h2>
-      <p class="lead">Pour chaque abonné, le système décide s'il notifie, quand et de quoi. Puis Claude écrit le message.</p>
-      <div class="tm-ask"><span class="chip tm-brick c-teal" data-step="1">1 · Automatisation</span><span class="chip tm-brick c-sky" data-step="1">+ 2 · Workflow IA</span><p class="tm-why" data-step="1">Le «&nbsp;push agent&nbsp;» porte mal son nom&nbsp;: <b>ce sont des règles</b>. L'IA n'écrit que le texte, et apprend des notifs ouvertes.</p></div>
-    </div>
-    <div class="tm-stage"><div class="tm-dec"><div class="q " style="--d:0s"><span class="ok">✓</span>Notifier cette personne ?<em>oui, elle suit l'artiste</em></div><div class="q " style="--d:0.6s"><span class="ok">✓</span>À quelle heure ?<em>19 h, son heure</em></div><div class="q " style="--d:1.2s"><span class="ok">✓</span>Combien cette semaine ?<em>rythme « régulier »</em></div><div class="q ia" style="--d:2s"><span class="ok">✓</span>Et le texte ?<em>Claude l'écrit</em></div><span class="own">Règles écrites à l'avance · l'IA seulement pour le texte</span></div>
-  <div class="tm-lock"><div class="time">19:00</div><div class="date">un soir de semaine</div>
-    <div class="tm-notif"><i>T</i><b>Trunks · maintenant</b><span>Ton artiste vient de sortir un clip. Tu l'écoutes en premier ?</span></div></div></div>
-  </div>
-  <div class="tm-rail"><span class="past">1 · Le like</span><span class="past">2 · File d'attente</span><span class="past">3 · Fiche IA</span><span class="past">4 · Publication</span><span class="past">5 · Les agents</span><span class="past">6 · Un agent</span><span class="cur">7 · La notif</span></div>
-</section>
-<section class="slide b2" data-tag="Bloc 2 · Trunks" data-note="Récap : chaque brique à sa place">
-  <div class="eyebrow"><span class="dot"></span>Trunks · le récap</div>
-  <h2>Un like, six étapes, trois briques</h2>
-  <div class="tm-chain" style="grid-template-columns:repeat(6,1fr)"><div class="k" style="--c:#ff5a5f;--i:0"><span class="n">1</span><b>Le like</b><small>Humain</small></div><div class="k" style="--c:var(--teal);--i:1"><span class="n">2</span><b>File d'attente</b><small>Automatisation</small></div><div class="k" style="--c:var(--sky);--i:2"><span class="n">3</span><b>Fiche</b><small>Workflow IA</small></div><div class="k" style="--c:var(--teal);--i:3"><span class="n">4</span><b>Publication</b><small>Automatisation</small></div><div class="k" style="--c:var(--rose);--i:4"><span class="n">5</span><b>Agents réseaux</b><small>Agents</small></div><div class="k" style="--c:var(--sky);--i:5"><span class="n">6</span><b>Notif</b><small>Auto + IA</small></div></div>
-  <div class="tm-back" data-step="1"><span class="ar">↺</span><span>Et la boucle se referme&nbsp;: <b>l'agent Radar repère les clips prometteurs</b>, un humain valide d'un like.</span></div>
-  <p class="punch" data-step="2" style="margin-top:auto">Des règles là où c'est sûr, de l'IA là où il y a du flou, <em>des agents là où il faut décider.</em></p>
-</section>
-
-<section class="slide b2" data-tag="Bloc 2 · Quiz">
+<section class="slide b2" data-tag="Synthèse · Quiz">
   <div class="eyebrow"><span class="dot"></span>Quiz · 1 / 2</div>
   <h2>Quelle solution pour quel besoin&nbsp;?</h2>
   <div class="quiz">
@@ -1802,7 +1899,7 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Quiz">
+<section class="slide b2" data-tag="Synthèse · Quiz">
   <div class="eyebrow"><span class="dot"></span>Quiz · 2 / 2</div>
   <h2>Quelle solution pour quel besoin&nbsp;?</h2>
   <div class="quiz">
@@ -1812,8 +1909,8 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
-<section class="slide skin-bone b2" data-tag="Bloc 2 · Pratique" data-mode="salle" data-note="20 min">
-  <div class="eyebrow"><span class="dot"></span>En binôme</div>
+<section class="slide skin-bone b2" data-tag="Synthèse · Pratique" data-mode="salle" data-note="20 min">
+  <div class="eyebrow"><span class="dot"></span>Seul</div>
   <h2>À vous&nbsp;: choisissez la brique</h2>
   <div class="split">
     <div style="display:flex;flex-direction:column">
@@ -1828,7 +1925,7 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
-<section class="slide b2" data-tag="Bloc 2 · Corrigé" data-mode="tirage" data-note="Un binôme teste une US dans l'arbre">
+<section class="slide b2" data-tag="Synthèse · Corrigé" data-mode="tirage" data-note="Une personne teste une US dans l'arbre">
   <div class="eyebrow"><span class="dot"></span>Corrigé · 5 min</div>
   <h2>L'arbre de décision</h2>
   <div class="tree">
@@ -1840,11 +1937,9 @@ html.light .grain-layer { opacity: .04; }
   <div class="addon" data-step="5"><span class="big">+</span><p>Puis, quelle que soit la brique : a-t-elle besoin de vos documents&nbsp;? <b>Ajoutez-les à son contexte.</b> Trop gros pour tout coller&nbsp;? <b>RAG.</b></p></div>
   <div style="display:flex;gap:28px;align-items:center;margin-top:auto" data-step="6">
     <p class="gold" style="margin:0">Descendez dans l'ordre : <em>la première brique qui suffit est la bonne.</em></p>
-    <button class="slide-btn" type="button" data-open="draw">Tirer un binôme</button>
+    <button class="slide-btn" type="button" data-open="draw">Tirer quelqu'un</button>
   </div>
 </section>
-
-<!-- ============ CLÔTURE ============ -->
 
 <section class="slide cl" data-tag="Clôture" data-mode="vote" data-note="7 min · seul" data-act="qcm">
   <div class="eyebrow"><span class="dot"></span>QCM</div>
@@ -1854,7 +1949,7 @@ html.light .grain-layer { opacity: .04; }
       <p class="lead" style="color:var(--muted)">Répondez seul, sur votre téléphone.</p>
       <div class="timer sm" data-min="7" style="justify-items:start"></div>
     </div>
-    <div class="qr live"><span class="label">Sur votre téléphone</span><svg class="qrsvg" viewBox="-1 -1 31 31" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="QR code vers benjamin.arthuys.com/s1"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM11 0h1v1h-1zM15 0h1v1h-1zM16 0h1v1h-1zM17 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM11 1h1v1h-1zM12 1h1v1h-1zM14 1h1v1h-1zM15 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM13 2h1v1h-1zM14 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM16 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM10 4h1v1h-1zM11 4h1v1h-1zM13 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM9 5h1v1h-1zM10 5h1v1h-1zM12 5h1v1h-1zM14 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM11 7h1v1h-1zM13 7h1v1h-1zM14 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM12 8h1v1h-1zM13 8h1v1h-1zM14 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM8 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM15 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM3 10h1v1h-1zM6 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM14 10h1v1h-1zM15 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM2 11h1v1h-1zM3 11h1v1h-1zM7 11h1v1h-1zM10 11h1v1h-1zM13 11h1v1h-1zM14 11h1v1h-1zM15 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM3 12h1v1h-1zM6 12h1v1h-1zM7 12h1v1h-1zM9 12h1v1h-1zM11 12h1v1h-1zM12 12h1v1h-1zM16 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM1 13h1v1h-1zM5 13h1v1h-1zM7 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM12 13h1v1h-1zM13 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM1 14h1v1h-1zM2 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM14 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM0 15h1v1h-1zM3 15h1v1h-1zM8 15h1v1h-1zM10 15h1v1h-1zM11 15h1v1h-1zM13 15h1v1h-1zM15 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM2 16h1v1h-1zM3 16h1v1h-1zM5 16h1v1h-1zM6 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM3 17h1v1h-1zM5 17h1v1h-1zM9 17h1v1h-1zM10 17h1v1h-1zM11 17h1v1h-1zM13 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM8 18h1v1h-1zM9 18h1v1h-1zM12 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM3 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM10 19h1v1h-1zM15 19h1v1h-1zM16 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM5 20h1v1h-1zM6 20h1v1h-1zM13 20h1v1h-1zM15 20h1v1h-1zM16 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM10 21h1v1h-1zM11 21h1v1h-1zM13 21h1v1h-1zM14 21h1v1h-1zM15 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM12 22h1v1h-1zM13 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM10 23h1v1h-1zM11 23h1v1h-1zM16 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM27 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM10 24h1v1h-1zM12 24h1v1h-1zM14 24h1v1h-1zM15 24h1v1h-1zM16 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM28 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM11 25h1v1h-1zM12 25h1v1h-1zM13 25h1v1h-1zM14 25h1v1h-1zM15 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM27 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM10 26h1v1h-1zM11 26h1v1h-1zM13 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM9 27h1v1h-1zM10 27h1v1h-1zM11 27h1v1h-1zM12 27h1v1h-1zM13 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM11 28h1v1h-1zM13 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM27 28h1v1h-1z"/></svg><span class="vurl">benjamin.arthuys.com/s1</span></div>
+    <div class="qr live"><span class="label">Sur votre téléphone</span><svg class="qrsvg" viewBox="-1 -1 31 31" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="QR code vers benjamin.arthuys.com/session"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM27 28h1v1h-1z"/></svg><span class="vurl">benjamin.arthuys.com/session</span></div>
   </div>
 </section>
 
@@ -1867,7 +1962,6 @@ html.light .grain-layer { opacity: .04; }
     <div class="verb" data-step="3"><h3>3 · Choisir</h3><p>La brique la plus simple qui livre la valeur. <b>Un workflow n'est pas un agent.</b></p></div>
   </div>
 </section>
-
 
 <section class="slide cl" data-tag="Clôture">
   <div class="eyebrow"><span class="dot"></span>Avant la séance 2</div>
@@ -1889,7 +1983,7 @@ html.light .grain-layer { opacity: .04; }
   <div class="eyebrow"><span class="dot"></span>Fin de la séance 1</div>
   <h1><span class="rise" style="--w:0">Merci&nbsp;!</span></h1>
   <p class="title-sub">Séance 2 : <b>combien ça coûte, combien ça rapporte.</b></p>
-  <div class="consigne"><b>Sur votre téléphone</b>Un mot pour dire avec quoi vous repartez. <span class="vurl">benjamin.arthuys.com/s1</span></div>
+  <div class="consigne"><b>Sur votre téléphone</b>Un mot pour dire avec quoi vous repartez. <span class="vurl">benjamin.arthuys.com/session</span></div>
 </section>
 
 <!-- ============ OVERLAYS ============ -->
@@ -1909,8 +2003,8 @@ html.light .grain-layer { opacity: .04; }
   <p class="ov-title">Tirage au sort</p>
   <div class="draw">
     <div style="display:flex;flex-direction:column;gap:12px;min-height:0">
-      <label class="ov-help" for="draw-names">Un nom ou un binôme par ligne</label>
-      <textarea id="draw-names" placeholder="Léa et Hugo&#10;Sami et Inès&#10;…"></textarea>
+      <label class="ov-help" for="draw-names">Un prénom par ligne</label>
+      <textarea id="draw-names" placeholder="Léa&#10;Hugo&#10;…"></textarea>
     </div>
     <div class="drawn">
       <div class="name" id="draw-name">?</div>
@@ -1957,7 +2051,7 @@ html.light .grain-layer { opacity: .04; }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(scores)); } catch (e) {} if (window.__deckScores) window.__deckScores(scores); }
 
   /* ---------- Pieds de page et badges ---------- */
-  const MODES = { chat: 'Chat', vote: 'Vote', main: 'Main levée', equipes: 'Équipes', tirage: 'Tirage au sort', salle: 'En binôme' };
+  const MODES = { chat: 'Chat', vote: 'Vote', main: 'Main levée', equipes: 'Équipes', tirage: 'Tirage au sort', salle: 'Travail seul' };
   slides.forEach((s, i) => {
     const f = document.createElement('div');
     f.className = 'foot';

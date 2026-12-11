@@ -17,6 +17,10 @@ export const SESSIONS = {
       },
       { id: 'ia', kind: 'word', title: "En un mot, c'est quoi l'IA pour vous ?", max: 3 },
       {
+        id: 'place1', kind: 'poll', title: "Brique 4 · La place de l'IA",
+        questions: [{ q: "Dans Music Moods, la playlist d'humeur est…", o: ['Invisible', 'Une fonction visible', 'Le cœur du produit'] }],
+      },
+      {
         id: 'qcm', kind: 'quiz', title: 'QCM · 10 questions sur la séance',
         questions: [
           { q: "Un LLM a d'abord été entraîné à…", o: ['Chercher des réponses sur internet', 'Prédire le mot suivant', 'Appliquer des règles écrites par des humains', 'Comprendre le sens comme un humain'], ok: 1 },
@@ -42,6 +46,14 @@ export const SESSIONS = {
     deck: true,
     title: 'Séance 2 · Cadrer la valeur',
     acts: [
+      {
+        id: 'kpi', kind: 'poll', title: 'Brique 4 · Les KPI',
+        questions: [{ q: 'Quel KPI la direction de Music Moods regarde-t-elle en premier ?', o: ['La rétention des abonnés', 'Le revenu par abonné', 'Le NPS', "Le temps d'écoute"] }],
+      },
+      {
+        id: 'v1', kind: 'poll', title: 'Brique 7 · Le MVD',
+        questions: [{ q: "Pour la V1 de la playlist d'humeur, on part sur…", o: ['Du prompting, catalogue dans le prompt', 'Un RAG', 'Du fine-tuning', 'Notre propre modèle'] }],
+      },
       {
         id: 'chaine', kind: 'quiz', title: 'Quiz · À quel niveau de la chaîne ?',
         questions: [
@@ -79,8 +91,15 @@ export const SESSIONS = {
     title: 'Séance 3 · Prototyper et pitcher',
     acts: [
       {
-        id: 'pitch', kind: 'poll', title: 'Le vote du pitch',
-        questions: [{ q: 'Quel pitch vous a le plus convaincu ? (Pas le vôtre.)', o: ['Jazz', 'Rock', 'Électro', 'Hip-hop'] }],
+        id: 'place', kind: 'poll', title: "Brique 2 · L'emplacement",
+        questions: [{ q: "Pour un MVP, où lance-t-on la playlist d'humeur ?", o: ['Un onglet « Humeur » à part', "Sur l'écran d'accueil", 'Un DJ à qui l\'on parle'] }],
+      },
+      {
+        id: 'autonomie', kind: 'poll', title: "Brique 4 · L'autonomie",
+        questions: [{ q: "L'IA peut-elle remplacer seule la playlist sauvegardée d'un abonné ?", o: ['Oui, sans demander', 'Oui, mais il peut annuler', 'Non, il confirme avant'] }],
+      },
+      {
+        id: 'pitch', kind: 'word', title: 'Le prénom du pitch qui vous a le plus convaincu (pas le vôtre)', max: 1,
       },
       {
         id: 'qcm', kind: 'quiz', title: 'QCM · la dernière manche',
@@ -88,12 +107,12 @@ export const SESSIONS = {
           { q: 'Les 3U : utile, utilisable et…', o: ['Unique', 'Utilisée', 'Universelle', 'Urgente'], ok: 1 },
           { q: '« Pourquoi ce titre ? » sous chaque morceau, c\'est le pattern…', o: ['Orientation', 'Explicabilité', 'Garde-fous', 'Choix multiple'], ok: 1 },
           { q: "Pour tester la valeur d'une IA sans casser le parcours existant, on privilégie…", o: ['Une expérience IA à part', "L'IA partout dès la V1", 'Un chat sur toutes les pages', 'Un design system spécial IA'], ok: 0 },
-          { q: "L'assistant prépare le virement, mais vous seul pouvez l'envoyer. C'est…", o: ['Human out of the loop', 'Human on the loop', 'Human in the loop', 'Un agent autonome'], ok: 2 },
+          { q: "L'IA propose une nouvelle playlist du matin, mais l'abonné confirme avant qu'elle remplace la sienne. C'est…", o: ['Human out of the loop', 'Human on the loop', 'Human in the loop', 'Un agent autonome'], ok: 2 },
           { q: "Le code d'un prototype vibe-codé…", o: ['Part en production tel quel', 'Doit être repris avant la production', 'Remplace les développeurs', 'Est plus sûr que du code écrit à la main'], ok: 1 },
           { q: "Avant d'améliorer un prompt, il faut d'abord…", o: ['Changer de modèle', 'Définir ses critères de succès', 'Écrire un prompt plus long', 'Demander à l\'IA de se corriger'], ok: 1 },
           { q: 'Dans un test A/B de prompt, on garde identique…', o: ["L'entrée, par exemple la même humeur", 'Le ton', 'La longueur de la réponse', 'Rien du tout'], ok: 0 },
           { q: "Pour qu'une app exploite la réponse de l'IA, on lui demande…", o: ['Un texte libre et chaleureux', 'Une sortie structurée, en JSON', 'Une image', 'Une réponse en anglais'], ok: 1 },
-          { q: 'Dans un projet Claude, les instructions du projet…', o: ['Ne servent qu\'au premier message', "S'appliquent à chaque conversation du projet", 'Sont visibles par tous les utilisateurs de Claude', 'Remplacent les fichiers du projet'], ok: 1 },
+          { q: 'Dans Claude Code, votre fiche, votre catalogue et prompt.md…', o: ['Doivent être recopiés dans chaque message', 'Restent dans votre dossier, et Claude Code les lit', 'Sont publiés en ligne', 'Sont effacés à chaque session'], ok: 1 },
           { q: "Avec l'IA, le plus dur aujourd'hui, c'est…", o: ['De construire', 'De choisir quoi construire', "D'écrire du code", 'De trouver un outil'], ok: 1 },
         ],
       },

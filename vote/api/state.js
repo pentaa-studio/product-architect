@@ -1,13 +1,15 @@
 import { putJSON, bust, readBody, send, room } from './_store.js';
-import { readState, readSlide, session } from './_logic.js';
+import { readState, readSlide, session, currentRoom } from './_logic.js';
 import { getJSON } from './_store.js';
 import { findAct, publicAct } from './_q.js';
+import { isHost } from './_auth.js';
 
 export default async function handler(req, res) {
   try {
     const url = new URL(req.url, 'http://x');
     if (req.method === 'GET') {
-      const r = room(url.searchParams.get('r'));
+      let r = room(url.searchParams.get('r'));
+      if (r === 'session') r = await currentRoom();
       const ses = session(r);
       const [s, slide] = await Promise.all([readState(r), ses?.deck ? readSlide(r) : null]);
       return send(res, 200, { room: r, title: ses?.title || '', exists: !!ses, deck: !!ses?.deck, ts: s.ts, run: s.run || 0, phase: s.phase,
@@ -15,6 +17,7 @@ export default async function handler(req, res) {
     }
     if (req.method === 'POST') {
       const b = await readBody(req);
+      if (!isHost(req, b.k)) return send(res, 401, { error: 'mot de passe' });
       const r = room(b.r);
       if (b.slide) {
         const v = b.slide, num = (x, max) => Math.max(0, Math.min(max, Math.floor(Number(x) || 0)));
