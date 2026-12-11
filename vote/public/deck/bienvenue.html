@@ -1074,7 +1074,7 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 @keyframes mmw { 0%,100% { height: 25%; } 50% { height: 100%; } }
 .mm-moods { display: flex; flex-wrap: wrap; gap: 10px; }
 .mm-moods span { font-size: 19px; padding: 7px 14px; border-radius: 999px; background: rgba(255,255,255,.14); border: 1px solid rgba(255,255,255,.25); }
-.mm-foot { margin: auto 0 0; font-size: 22px; opacity: .75; }
+.mm-foot { margin: auto 0 0; font-size: 24px; line-height: 1.3; opacity: .92; }
 .prog-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; align-content: stretch; }
 .prog-steps li { display: flex; gap: 26px; align-items: center; padding: 22px 30px; border-radius: 24px; background: rgba(0,0,0,.035); }
 .prog-steps li:last-child { background: #eef0ff; }
@@ -1084,6 +1084,9 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 .prog-steps h3 { font-family: var(--f-display); font-weight: 800; font-size: 38px; line-height: 1.05; margin: 4px 0 6px; }
 .prog-steps p { font-size: 23px; line-height: 1.3; margin: 0; color: var(--muted); }
 .prog-steps p b { color: var(--paper); font-weight: 600; }
+.prog-steps p.tp { display: flex; gap: 12px; align-items: baseline; font-size: 22px; margin-top: 4px; }
+.prog-steps p.tp span { flex: none; width: 96px; font-family: var(--f-mono); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: #3b5bff; }
+.mm-foot b { color: #c8f542; font-weight: 600; }
 /* Accueil : le titre de la formation, seul, au centre */
 .title-slide.welcome { align-items: center; text-align: center; gap: 40px; padding-bottom: 170px; }
 .title-slide.welcome h1 { max-width: none; font-size: 210px; line-height: .86; }
@@ -1291,7 +1294,7 @@ html.light .grain-layer { opacity: .04; }
 
 <section class="slide prog" data-tag="Le programme">
   <div class="eyebrow"><span class="dot"></span>Le programme</div>
-  <h2>C'est ce qu'on va explorer, <em>en trois séances</em></h2>
+  <h2>Ensemble, on va <em>créer Music Moods</em></h2>
   <div class="prog-grid">
     <div class="mm-hero">
       <span class="mm-k">Le fil rouge</span>
@@ -1299,12 +1302,12 @@ html.light .grain-layer { opacity: .04; }
       <p class="mm-pitch">L'app qui compose <b>votre playlist selon votre humeur.</b></p>
       <div class="mm-wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
       <div class="mm-moods"><span>Calme</span><span>Énergie</span><span>Mélancolie</span><span>Focus</span><span>Fête</span></div>
-      <p class="mm-foot">Un seul produit, de la première à la dernière séance.</p>
+      <p class="mm-foot">On la construit ensemble, séance après séance&nbsp;: <b>un peu de théorie, et direct la pratique.</b></p>
     </div>
     <ol class="prog-steps">
-      <li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11"/></svg></span><div><span class="pk">Séance 1</span><h3>Comprendre et qualifier</h3><p>Ce que l'IA sait vraiment faire, et <b>où elle sert dans Music Moods.</b></p></div></li>
-      <li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v36"/><path d="M10 14h28"/><path d="M10 14l-6 14h12z"/><path d="M38 14l-6 14h12z"/><path d="M16 42h16"/></svg></span><div><span class="pk">Séance 2</span><h3>Cadrer la valeur</h3><p>Ce que la playlist d'humeur <b>rapporte, et ce qu'elle coûte.</b></p></div></li>
-      <li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c7 5 10 13 10 22l-4 8H18l-4-8c0-9 3-17 10-22z"/><circle cx="24" cy="19" r="4"/><path d="M18 34l-6 6 2-10"/><path d="M30 34l6 6-2-10"/><path d="M21 38v6M27 38v6"/></svg></span><div><span class="pk">Séance 3</span><h3>Prototyper et pitcher</h3><p>Votre prototype de Music Moods, <b>mis à l'épreuve puis pitché.</b></p></div></li>
+      <li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="21" cy="21" r="12"/><path d="M30 30l11 11"/></svg></span><div><span class="pk">Séance 1</span><h3>Comprendre et qualifier</h3><p class="tp"><span>Théorie</span>Ce que l'IA sait vraiment faire.</p><p class="tp"><span>Pratique</span><b>Choisir où elle sert dans Music Moods.</b></p></div></li>
+      <li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6v36"/><path d="M10 14h28"/><path d="M10 14l-6 14h12z"/><path d="M38 14l-6 14h12z"/><path d="M16 42h16"/></svg></span><div><span class="pk">Séance 2</span><h3>Cadrer la valeur</h3><p class="tp"><span>Théorie</span>Ce qu'une fonction IA rapporte et coûte.</p><p class="tp"><span>Pratique</span><b>Chiffrer la playlist d'humeur, lancer le prototype.</b></p></div></li>
+      <li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 4c7 5 10 13 10 22l-4 8H18l-4-8c0-9 3-17 10-22z"/><circle cx="24" cy="19" r="4"/><path d="M18 34l-6 6 2-10"/><path d="M30 34l6 6-2-10"/><path d="M21 38v6M27 38v6"/></svg></span><div><span class="pk">Séance 3</span><h3>Prototyper et pitcher</h3><p class="tp"><span>Théorie</span>Tester un produit IA, maîtriser ses coûts.</p><p class="tp"><span>Pratique</span><b>Mettre Music Moods à l'épreuve, puis le pitcher.</b></p></div></li>
     </ol>
   </div>
 </section>
