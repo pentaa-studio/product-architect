@@ -9,6 +9,8 @@ export const SESSIONS = {
     acts: [
       {
         id: 'depart', kind: 'poll', title: "D'où partez-vous ?",
+        // always : posé dans l'espace à la première visite, sans que le formateur l'ouvre.
+        always: true,
         questions: [
           { q: "Avez-vous déjà travaillé sur un produit ou une initiative IA ?", o: ['Oui', 'Non'] },
           { q: "Utilisez-vous l'IA dans votre travail ?", o: ['Chaque jour', 'De temps en temps', 'Presque jamais'] },

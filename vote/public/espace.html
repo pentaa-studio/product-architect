@@ -78,6 +78,24 @@ ul.res a:hover h3{color:var(--morpho)}
 ul.res h3{margin:4px 0 0;font-size:1.0625rem;font-weight:400;line-height:1.4}
 ul.res p{margin:4px 0 0;color:var(--mist);font-size:.9375rem;line-height:1.55}
 
+/* Le sondage d'arrivée : posé tout seul à la première visite */
+.ask{margin-top:40px;border:1px solid var(--ink);border-radius:12px;padding:28px 26px 30px}
+@media (min-width:640px){.ask{padding:36px 40px 40px}}
+.ask h2{margin:6px 0 0;font-size:1.5rem;font-weight:400;letter-spacing:-.01em}
+.ask .intro{margin:8px 0 0;color:var(--mist);line-height:1.6}
+.ask .q{margin-top:28px}
+.ask .q p{margin:0;font-size:1.0625rem;line-height:1.45}
+.ask .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.ask .opt{border:1px solid var(--line);border-radius:99px;padding:10px 18px;background:none;cursor:pointer;font-size:.9375rem;transition:border-color .2s,background .2s,color .2s}
+.ask .opt:hover{border-color:var(--ink)}
+.ask .opt[aria-pressed="true"]{background:var(--morpho);border-color:var(--morpho);color:#fff}
+.ask .name{margin-top:28px;display:flex;flex-direction:column;gap:8px;max-width:320px}
+.ask .name input{background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 2px;font-size:1.0625rem;border-radius:0}
+.ask .name input:focus{outline:none;border-bottom-color:var(--morpho)}
+.ask .send{margin-top:28px}
+.ask .send[disabled]{opacity:.35;cursor:default;pointer-events:none}
+.ask.done{border-color:var(--line)}
+
 /* Entrée */
 .gate{padding:40px 0 0;max-width:520px}
 .gate p.sub{margin:14px 0 0;color:var(--mist);line-height:1.6}
@@ -125,6 +143,7 @@ footer.site a:hover,footer.site button:hover{color:var(--ink)}
   </section>
 
   <div id="app" hidden>
+    <section class="ask" id="ask" hidden></section>
     <div class="cards" id="cards"></div>
     <section class="more" id="more" hidden>
       <h2>Pour toute la formation</h2>
@@ -148,11 +167,39 @@ const TOTAL=3;
 const safe=u=>/^https?:\/\//i.test(u)||u.startsWith('/')?u:'#';
 $('#year').textContent=new Date().getFullYear();
 const link=x=>`<a href="${esc(safe(x.url))}" target="_blank" rel="noopener">${esc(x.title)} ↗<span>${esc(x.kind)}${x.desc?' · '+esc(x.desc):''}</span></a>`;
+/* Sondage d'arrivée. Même identifiant que la page /session, pour retrouver le prénom. */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let me=LS.get('mmv-me',null); if(!me||!me.pid){me={pid:Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4),name:''}}
+function ask(polls){
+  const p=(polls||[]).find(x=>!LS.get(`mm-done-${x.r}-${x.id}`,false)); const box=$('#ask');
+  if(!p){box.hidden=true;return}
+  const a=p.questions.map(()=>null);
+  box.hidden=false; box.classList.remove('done');
+  box.innerHTML=`<p class="label">Avant de commencer · 1 minute</p><h2>${esc(p.title)}</h2>
+    <p class="intro">Trois questions pour que je sache d'où vous partez. Rien n'est noté.</p>
+    ${p.questions.map((q,qi)=>`<div class="q"><p>${esc(q.q)}</p><div class="opts">${q.o.map((o,oi)=>`<button type="button" class="opt" data-q="${qi}" data-o="${oi}" aria-pressed="false">${esc(o)}</button>`).join('')}</div></div>`).join('')}
+    <label class="name"><span class="label">Votre prénom</span><input id="askname" maxlength="24" autocomplete="given-name" placeholder="Camille" value="${esc(me.name)}"></label>
+    <button class="pill send" id="asksend" type="button" disabled>Envoyer mes réponses</button>
+    <p class="err" id="askerr" hidden></p>`;
+  const ready=()=>{$('#asksend').disabled=!(a.every(x=>x!==null)&&$('#askname').value.trim())};
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const q=+b.dataset.q;a[q]=+b.dataset.o;
+    box.querySelectorAll(`.opt[data-q="${q}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));ready()});
+  $('#askname').oninput=ready;
+  $('#asksend').onclick=async()=>{
+    me.name=$('#askname').value.trim().slice(0,24); LS.set('mmv-me',me);
+    try{const r=await fetch('/api/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({r:p.r,act:p.id,pid:me.pid,name:me.name,answers:a})});
+      if(!r.ok) throw 0;
+      LS.set(`mm-done-${p.r}-${p.id}`,true); box.classList.add('done');
+      box.innerHTML=`<p class="label">${esc(p.title)}</p><h2>Merci ${esc(me.name)}, c'est noté.</h2><p class="intro">On regarde les réponses ensemble en séance.</p>`;
+    }catch{$('#askerr').textContent="L'envoi n'a pas marché. Réessayez dans un instant.";$('#askerr').hidden=false}
+  };
+}
 async function load(){
   const r=await fetch('/api/espace',{cache:'no-store'});
   if(r.status===401){$('#gate').hidden=false;$('#app').hidden=true;$('#out').hidden=true;$('#code').focus();return}
   const d=await r.json();$('#gate').hidden=true;$('#app').hidden=false;$('#out').hidden=false;
   $('#h1').textContent='Bonjour. Par où on reprend ?';
+  ask(d.polls);
   const ids=d.sessions.map(s=>s.id);
   let html=d.sessions.map(s=>{const [n,...t]=s.title.split(' · ');const b=d.resources.filter(x=>x.session===s.id);return `<article class="card">
     <a class="main" href="${esc(s.deck)}" target="_blank">
