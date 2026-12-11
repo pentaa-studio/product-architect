@@ -7,7 +7,7 @@ window.NOTES = {
     [2, "Une minute de présentation, pas plus.", "Pentaa Studio : ton studio, www.pentaa.studio."],
     [3, "Colle le lien dans le chat aussi, pour ceux qui ne voient pas l'écran.", "Tout s'affiche d'un coup. Le sondage apparaît tout seul dans leur espace.", "Attends que chacun soit entré et ait répondu. Les réponses arrivent dans tes résultats de la séance 1."],
     [4, "Laisse l'animation dérouler : 80 ans d'interfaces, de la carte perforée à la conversation.", "Le message : avant on apprenait la langue des machines, maintenant elles apprennent la nôtre."],
-    [2, "Main levée : « Lequel êtes-vous aujourd'hui ? »", "Insiste sur le dernier clic : leur métier, c'est surtout le premier."],
+    [2, "Trois endroits où mettre l'IA : dans le produit, dans votre travail, entre vos mains. Prends un exemple par carte.", "La formation porte surtout sur la première : décider où l'IA sert l'utilisateur."],
     [2, "Un clic par séance.", "Clic 4 : le lien du téléphone. Vérifie que chacun l'a ouvert."],
   ],
   s1: [

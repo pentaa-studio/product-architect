@@ -1030,6 +1030,13 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 .esp-steps p { font-size: 25px; line-height: 1.35; margin: 0; color: var(--muted); }
 .esp-more { font-size: 28px; margin: auto 0 0; color: var(--muted); }
 .esp-more b { color: var(--paper); font-weight: 600; }
+
+/* Accueil : trois façons de travailler avec l'IA */
+.ways .tile { padding: 40px 36px; }
+.ways .tile h3 { font-size: 48px; margin: 10px 0 16px; }
+.ways .tile p { font-size: 28px; line-height: 1.35; }
+.ways .tile .label { font-size: 17px; }
+.ways .tile .ex { margin-top: 22px; font-size: 23px; color: var(--muted); font-style: italic; }
 /* Accueil : le titre de la formation, seul, au centre */
 .title-slide.welcome { align-items: center; text-align: center; gap: 40px; padding-bottom: 170px; }
 .title-slide.welcome h1 { max-width: none; font-size: 210px; line-height: .86; }
@@ -1209,15 +1216,15 @@ html.light .grain-layer { opacity: .04; }
   <span data-step="12" hidden></span>
 </section>
 
-<section class="slide" data-tag="Ouverture" data-mode="main" data-note="Lequel êtes-vous aujourd'hui ?">
+<section class="slide ways" data-tag="Ouverture">
   <div class="eyebrow"><span class="dot"></span>Trois façons de travailler avec l'IA</div>
-  <h2>Et votre métier, c'est lequel&nbsp;?</h2>
+  <h2>L'IA peut être à trois endroits</h2>
   <div class="tiles g3 grow" style="align-content:start;margin-top:10px">
-    <div class="tile" data-step="1"><span class="label">1</span><h3>PM IA</h3><p>Choisit <b>où</b> mettre l'IA dans le produit, et pilote <b>la valeur</b> qu'elle crée.</p></div>
-    <div class="tile" data-step="2"><span class="label">2</span><h3>PM augmenté</h3><p>Utilise l'IA pour <b>travailler plus vite</b> : specs, synthèses, analyses.</p></div>
-    <div class="tile" data-step="3"><span class="label">3</span><h3>Builder</h3><p>Construit lui-même des <b>assistants</b>, des <b>workflows</b> et des <b>agents</b>.</p></div>
+    <div class="tile"><span class="label">Dans le produit</span><h3>PM IA</h3><p>Vous décidez <b>où l'IA sert vos utilisateurs</b>, et vous mesurez ce qu'elle leur apporte.</p><p class="ex">Ex. : la playlist d'humeur de Music Moods.</p></div>
+    <div class="tile"><span class="label">Dans votre travail</span><h3>PM augmenté</h3><p>L'IA vous aide, vous&nbsp;: <b>écrire, résumer, analyser</b> plus vite.</p><p class="ex">Ex. : synthétiser dix entretiens en cinq minutes.</p></div>
+    <div class="tile"><span class="label">Entre vos mains</span><h3>Builder</h3><p>Vous fabriquez vous-même <b>un assistant, un workflow, un agent</b>.</p><p class="ex">Ex. : prototyper une app avec Claude Code.</p></div>
   </div>
-  <p class="lead" data-step="4">Vous allez toucher les trois. Mais <strong>votre métier, c'est surtout le premier.</strong></p>
+  <p class="lead">Cette formation&nbsp;: <strong>surtout la première</strong>, avec un peu des deux autres.</p>
 </section>
 
 <section class="slide" data-tag="Le programme">
