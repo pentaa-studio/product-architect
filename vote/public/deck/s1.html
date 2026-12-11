@@ -1191,6 +1191,19 @@ template.cc { display: none; }
 .emb-txt h3 { font-family: var(--f-display); font-weight: 800; font-size: 32px; margin: 2px 0 6px; line-height: 1.1; }
 .emb-txt p { font-size: 24px; line-height: 1.38; margin: 0; color: var(--muted); }
 .emb-txt p strong { color: #3b5bff; }
+
+/* Brique 1 : pourquoi ça marche si bien */
+.why-row { display: grid; grid-template-columns: 1fr auto 1fr auto 1fr; align-items: stretch; gap: 22px; margin-top: 18px; }
+.why-c { display: flex; flex-direction: column; gap: 14px; padding: 34px 32px; border-radius: 26px; background: rgba(0,0,0,.035); }
+.why-i { width: 78px; height: 78px; border-radius: 22px; display: grid; place-items: center; background: #fff; box-shadow: 0 6px 18px rgba(40,40,90,.08); }
+.why-i svg { width: 44px; height: 44px; fill: none; stroke: #3b5bff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.why-n { font-family: var(--f-display); font-weight: 800; font-size: 38px; line-height: 1.05; letter-spacing: -.02em; }
+.why-c p { font-size: 23px; line-height: 1.38; margin: 0; color: var(--muted); }
+.why-op { align-self: center; font-family: var(--f-display); font-weight: 800; font-size: 64px; color: #8b5cf6; }
+.why-res { display: flex; align-items: center; gap: 30px; margin-top: auto; padding: 30px 40px; border-radius: 26px; background: linear-gradient(120deg, #3b5bff, #6d4ce6); color: #fff; }
+.why-eq { font-family: var(--f-display); font-weight: 800; font-size: 80px; line-height: .8; color: #c8f542; }
+.why-res p { font-size: 34px; line-height: 1.3; margin: 0; }
+.why-res b { color: #c8f542; }
 </style>
 </head>
 <body>
@@ -1385,17 +1398,17 @@ US8 · En tant qu'auditeur, je veux que l'app prépare seule ma musique de la se
   </div>
 </section>
 
-<section class="slide" data-tag="Brique 1 · Théorie">
+<section class="slide why" data-tag="Brique 1 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Le LLM utile au PM<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  <h2>Pourquoi ça marche si bien&nbsp;?</h2>
-  <div class="eqn">
-    <div class="tile"><span class="label">Données</span><h3>Énormément de textes</h3><p>Une bonne partie du web, des livres, du code.</p></div>
-    <span class="op" data-step="1">+</span>
-    <div class="tile" data-step="1"><span class="label">Taille</span><h3>Des milliards de paramètres</h3><p>Les réglages internes du modèle.</p></div>
-    <span class="op" data-step="2">+</span>
-    <div class="tile" data-step="2"><span class="label">Second entraînement</span><h3>Apprendre à suivre des consignes</h3><p>C'est ce qui en fait un assistant.</p></div>
+  <h2>Pourquoi ça marche <em>si bien</em>&nbsp;?</h2>
+  <div class="why-row">
+    <div class="why-c"><span class="why-i"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M8 10h12a4 4 0 0 1 4 4v26a3 3 0 0 0-3-3H8z"/><path d="M40 10H28a4 4 0 0 0-4 4v26a3 3 0 0 1 3-3h13z"/></svg></span><span class="label">Les données</span><b class="why-n">Des milliers de milliards de mots</b><p>Une bonne partie du web, des livres, du code.</p></div>
+    <span class="why-op" data-step="1">+</span>
+    <div class="why-c" data-step="1"><span class="why-i"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="12" cy="14" r="4"/><circle cx="36" cy="14" r="4"/><circle cx="24" cy="34" r="4"/><circle cx="12" cy="38" r="3"/><circle cx="38" cy="36" r="3"/><path d="M15 16l7 15M33 16l-7 15M16 14h16M15 37h5M28 35h7"/></svg></span><span class="label">La taille</span><b class="why-n">Des centaines de milliards de paramètres</b><p>Les réglages internes du modèle, ajustés pendant l'entraînement.</p></div>
+    <span class="why-op" data-step="2">+</span>
+    <div class="why-c" data-step="2"><span class="why-i"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18l18-9 18 9-18 9z"/><path d="M14 22v9c0 3 5 6 10 6s10-3 10-6v-9"/><path d="M42 18v11"/></svg></span><span class="label">Le second entraînement</span><b class="why-n">Des humains qui notent ses réponses</b><p>Il apprend à suivre des consignes&nbsp;: c'est ce qui en fait un assistant.</p></div>
   </div>
-  <div class="result" data-step="3"><span class="op">=</span><p>Des capacités que personne n'a programmées une par une.</p></div>
+  <div class="why-res" data-step="3"><span class="why-eq">=</span><p>Des capacités que <b>personne n'a programmées</b> une par une&nbsp;: traduire, résumer, coder, raisonner.</p></div>
 </section>
 
 <section class="slide hz-scene" data-scene="foal" data-tag="Brique 1 · Théorie">
