@@ -1430,6 +1430,34 @@ template.cc { display: none; }
 .lm-key p { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 52px; line-height: 1.1; }
 .lm-key em { font-style: normal; color: #c8f542; }
 .lm-key span { display: block; margin-top: 8px; font-size: 24px; color: #a9a4c0; }
+
+/* Brique 5 : on compare les tris */
+.cmp h2 { margin-bottom: 22px; }
+.cmp-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
+.cmp-k { margin: 0 0 12px; display: flex; align-items: center; gap: 12px; font-family: var(--f-display); font-weight: 800; font-size: 26px; }
+.cmp-k b, .cmp-deb b { display: grid; place-items: center; flex: none; width: 38px; height: 38px; border-radius: 50%; background: #3b5bff; color: #fff; font-size: 20px; }
+.cmp-phone, .cmp-ex { padding: 22px 26px; border-radius: 24px; background: #fff; box-shadow: 0 18px 50px -30px rgba(40,40,90,.35); }
+.cmp-phone small, .cmp-ex small { font-family: var(--f-mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cmp-phone p { margin: 6px 0 14px; font-family: var(--f-display); font-weight: 800; font-size: 28px; }
+.cmp-opts { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.cmp-opts span { padding: 12px 16px; border-radius: 14px; border: 2px solid #e4e0d6; font-size: 19px; font-weight: 600; display: flex; align-items: center; gap: 10px; }
+.cmp-opts span::before { content: ''; width: 12px; height: 12px; border-radius: 50%; background: var(--c); }
+.cmp-phone em { display: block; margin-top: 12px; font-style: normal; font-size: 17px; color: var(--muted); }
+.cmp-ex { display: grid; gap: 16px; }
+.cmp-r { display: grid; grid-template-columns: 1fr 140px; grid-template-rows: auto auto; column-gap: 16px; row-gap: 6px; align-items: center; }
+.cmp-r > span { grid-column: 1 / -1; font-size: 18px; color: var(--muted); }
+.cmp-bar { display: flex; gap: 3px; height: 30px; border-radius: 10px; overflow: hidden; }
+.cmp-bar i { display: block; }
+.cmp-r strong { justify-self: start; padding: 6px 14px; border-radius: 999px; font-size: 17px; }
+.cmp-r .ok { background: #ece9e0; color: #5c574c; }
+.cmp-r .go { background: #c8f542; color: #14121c; }
+.cmp-leg { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: 15px; color: var(--muted); }
+.cmp-leg i { display: inline-block; width: 10px; height: 10px; border-radius: 3px; margin-right: 6px; }
+.cmp-ex small.cmp-note { text-transform: none; letter-spacing: 0; font-family: inherit; font-size: 15px; font-style: italic; }
+.cmp-deb { margin-top: auto; display: flex; align-items: center; gap: 18px; padding: 20px 28px; border-radius: 22px; background: #14121c; color: #fff; }
+.cmp-deb b { background: #c8f542; color: #14121c; }
+.cmp-deb p { margin: 0; font-size: 28px; }
+.cmp-deb strong { color: #c8f542; }
 </style>
 </head>
 <body>
@@ -2092,15 +2120,30 @@ Joue l'avocat du diable : pour chaque US, dis-moi en une phrase si tu es d'accor
 Enregistre ensuite le tri final dans docs/tri.md, avec une phrase de justification par US.</template>
 </section>
 
-<section class="slide" data-tag="Brique 5 · Vote" data-mode="vote" data-note="Votez sur votre téléphone" data-act="tri">
+<section class="slide cmp" data-tag="Brique 5 · Vote" data-mode="vote" data-note="Votez sur la page de la séance" data-act="tri">
   <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · On compare<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  <div class="poll">
-    <div style="display:flex;flex-direction:column;gap:28px">
-      <p class="bigq">Vos tris des 8 US, côte à côte</p>
-      <p class="lead" style="color:var(--muted)">Là où tout le monde est d'accord, on passe. <strong>Là où ça diverge, on discute.</strong></p>
+  <h2>On compare vos tris</h2>
+  <div class="cmp-grid">
+    <div class="cmp-col">
+      <p class="cmp-k"><b>1</b>Votez sur la page de la séance</p>
+      <div class="cmp-phone">
+        <small>Pour chacune des 8 US</small>
+        <p>US1 · Décrire mon humeur</p>
+        <div class="cmp-opts"><span style="--c:#8a857a">Sans IA</span><span style="--c:#4d7c0f">IA invisible</span><span style="--c:#3b5bff">Fonction visible</span><span style="--c:#6d3ff0">Cœur du produit</span></div>
+        <em>… puis US2, US3, jusqu'à US8</em>
+      </div>
     </div>
-    <div class="tile hl" style="align-self:center"><span class="label">Pour voter</span><h3 style="font-size:26px;white-space:nowrap">benjamin.arthuys.com/session</h3><p>Une réponse par user story.</p></div>
+    <div class="cmp-col" data-step="1">
+      <p class="cmp-k"><b>2</b>On lit les résultats US par US</p>
+      <div class="cmp-ex">
+        <div class="cmp-r"><span>Tout le monde est d'accord</span><div class="cmp-bar"><i style="flex:9;background:#8a857a"></i><i style="flex:1;background:#4d7c0f"></i></div><strong class="ok">On passe</strong></div>
+        <div class="cmp-r"><span>Les votes se partagent</span><div class="cmp-bar"><i style="flex:3;background:#8a857a"></i><i style="flex:1;background:#4d7c0f"></i><i style="flex:4;background:#3b5bff"></i><i style="flex:2;background:#6d3ff0"></i></div><strong class="go">On discute</strong></div>
+        <div class="cmp-leg"><span><i style="background:#8a857a"></i>Sans IA</span><span><i style="background:#4d7c0f"></i>IA invisible</span><span><i style="background:#3b5bff"></i>Fonction visible</span><span><i style="background:#6d3ff0"></i>Cœur du produit</span></div>
+        <small class="cmp-note">Exemple pour lire les barres. Les vrais résultats s'affichent ensuite.</small>
+      </div>
+    </div>
   </div>
+  <div class="cmp-deb" data-step="2"><b>3</b><p>Là où ça diverge, <strong>deux personnes qui ont voté différemment</strong> défendent leur choix.</p></div>
 </section>
 
 <section class="slide" data-tag="Brique 5 · Retour" data-mode="tirage" data-note="2 personnes présentent">
