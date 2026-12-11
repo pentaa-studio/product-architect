@@ -51,7 +51,7 @@ export function SiteFooter({ lang = "fr" }: { lang?: Lang }) {
     <footer className="mx-auto mt-24 max-w-[1040px] px-6 sm:px-10">
       <div className="flex flex-col gap-3 border-t border-line py-10 text-sm text-mist sm:flex-row sm:justify-between">
         <p>
-          Benjamin Arthuys · {lang === "fr" ? "Pays Basque" : "Basque Country, France"} · {new Date().getFullYear()}
+          Benjamin Arthuys · {new Date().getFullYear()}
         </p>
         <div className="flex gap-5">
           <a href={PENTAA_URL} className="transition-colors hover:text-ink">
