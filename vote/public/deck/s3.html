@@ -694,6 +694,25 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 .bring p:not(.big) { font-size: 25px; line-height: 1.4; margin: 0; color: var(--paper); opacity: .8; }
 .bring p b { opacity: 1; }
 
+
+/* Brique 5 : le crible des 50 humeurs */
+.grade { width: 100%; border-collapse: collapse; margin-top: 18px; font-size: 26px; }
+.grade th { font-family: var(--f-mono); font-size: 16px; letter-spacing: .2em; text-transform: uppercase; font-weight: 500; text-align: left; padding: 0 16px 12px; opacity: .6; }
+.grade td { padding: 12px 16px; border-top: 1px solid color-mix(in oklab, var(--paper) 14%, transparent); }
+.grade td:not(:first-child), .grade th:not(:first-child) { text-align: center; width: 190px; }
+.grade td.ok { color: var(--teal); font-weight: 700; } .grade td.ko { color: #e5484d; font-weight: 700; }
+.grade tr.more td { opacity: .5; font-style: italic; }
+.score { display: flex; align-items: baseline; gap: 24px; margin-top: auto; }
+.score .big { font-family: var(--f-display); font-weight: 800; font-size: 120px; line-height: .9; letter-spacing: -.04em; background: linear-gradient(90deg, #3b5bff, #8b5cf6, #c8f542); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.score .big small { font-size: 48px; }
+.score p { font-size: 30px; margin: 0; }
+/* Brique 6 : le calcul des tokens */
+.duo > .brick { min-width: 0; }
+.tokcalc { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-direction: column; }
+.tokcalc li { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; font-size: 26px; padding: 12px 0; border-bottom: 1px dashed color-mix(in oklab, var(--paper) 20%, transparent); }
+.tokcalc li span { font-family: var(--f-mono); font-size: 22px; white-space: nowrap; }
+.tokcalc li.tot { border-bottom: 0; font-size: 30px; } .tokcalc li.tot span { color: var(--amber); font-weight: 600; font-size: 26px; }
+
 /* Encadrés participatifs */
 .ask { border-radius: 24px; border-color: var(--teal); background: color-mix(in oklab, var(--teal) 9%, var(--ink)); }
 .ask b { color: var(--teal); letter-spacing: .3em; }
@@ -1000,18 +1019,18 @@ html.light .grain-layer { opacity: .04; }
 
 <section class="slide" data-tag="Ouverture">
   <div class="eyebrow"><span class="dot"></span>Aujourd'hui</div>
-  <h2>On construit Music Moods, <em>brique par brique</em></h2>
+  <h2>Votre prototype, <em>brique par brique</em></h2>
   <div class="tiles g4" style="margin-top:14px">
     <div class="tile" data-step="1"><span class="label">Brique 1</span><h3 style="font-size:28px">La promesse</h3><p>Ce que la playlist d'humeur promet à l'abonné.</p></div>
     <div class="tile" data-step="1"><span class="label">Brique 2</span><h3 style="font-size:28px">L'emplacement</h3><p>Où elle apparaît dans l'app.</p></div>
     <div class="tile" data-step="1"><span class="label">Brique 3</span><h3 style="font-size:28px">L'écran</h3><p>Le dessin, avec ses garde-fous.</p></div>
     <div class="tile" data-step="1"><span class="label">Brique 4</span><h3 style="font-size:28px">L'autonomie</h3><p>Ce que l'IA décide seule.</p></div>
-    <div class="tile hl" data-step="2"><span class="label">Brique 5</span><h3 style="font-size:28px">Le prompt</h3><p>Testé et comparé dans Claude.</p></div>
-    <div class="tile hl" data-step="2"><span class="label">Brique 6</span><h3 style="font-size:28px">L'app</h3><p>Construite avec Claude Code.</p></div>
+    <div class="tile hl" data-step="2"><span class="label">Brique 5</span><h3 style="font-size:28px">Le prompt</h3><p>Évalué sur vos 50 humeurs.</p></div>
+    <div class="tile hl" data-step="2"><span class="label">Brique 6</span><h3 style="font-size:28px">Le coût</h3><p>Vérifié sur 1&nbsp;000 vrais titres.</p></div>
     <div class="tile hl" data-step="2"><span class="label">Brique 7</span><h3 style="font-size:28px">Les patterns</h3><p>Votre dessin, dans l'app.</p></div>
     <div class="tile hl" data-step="2"><span class="label">Brique 8</span><h3 style="font-size:28px">Vers la production</h3><p>Ce qui manque au prototype.</p></div>
   </div>
-  <p class="lead" data-step="3" style="margin-top:auto">Chaque brique : <strong>un peu de théorie, puis vous la construisez tout de suite.</strong> À la fin, chacun pitche sa playlist d'humeur.</p>
+  <p class="lead" data-step="3" style="margin-top:auto">Chaque brique : <strong>un peu de théorie, puis vous l'appliquez à votre prototype.</strong> À la fin, chacun pitche sa playlist d'humeur.</p>
 </section>
 
 <section class="slide skin-bone section" data-tag="Partie 1">
@@ -1227,14 +1246,14 @@ html.light .grain-layer { opacity: .04; }
   <div class="eq" data-bars="18"></div>
   <h2>Pause</h2>
   <div class="timer sm" data-min="15"></div>
-  <p class="lead" style="color:var(--muted)">Au retour, <strong>ouvrez Claude et votre dossier music-moods</strong> : on écrit le prompt, puis on construit l'app.</p>
+  <p class="lead" style="color:var(--muted)">Au retour, <strong>ouvrez votre prototype dans Claude Code</strong>, avec vos 50 humeurs à portée de main.</p>
 </section>
 
 <section class="slide skin-bone section b2" data-tag="Partie 2">
   <span class="sec-num" aria-hidden="true">2</span>
   <div class="eyebrow"><span class="dot"></span>Partie 2 · 90 min · Briques 5 à 8</div>
-  <h2>Construire la playlist d'humeur</h2>
-  <p class="lead">Vous n'avez plus besoin d'attendre un sprint <strong>pour tester une idée.</strong></p>
+  <h2>Éprouver la playlist d'humeur</h2>
+  <p class="lead">Votre prototype marche. <strong>Maintenant, on le met à l'épreuve.</strong></p>
 </section>
 
 <section class="slide pic b2" data-tag="Brique 5 · Image">
@@ -1243,7 +1262,7 @@ html.light .grain-layer { opacity: .04; }
     <figure class="pic-img"><img src="img/jury.jpg" alt="Le jury" loading="lazy"></figure>
     <div class="pic-txt">
       <h2>Le jury</h2>
-      <p class="lead">Avant d'écrire le prompt, on décide ce qu'est une bonne playlist.</p>
+      <p class="lead">Avant de toucher au prompt, on décide ce qu'est une bonne playlist.</p>
       <p class="pic-link" data-step="1">→ Le prompt</p>
     </div>
   </div>
@@ -1264,19 +1283,12 @@ html.light .grain-layer { opacity: .04; }
 
 <section class="slide b2" data-tag="Brique 5 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le prompt<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  <h2>Partir du plus simple, <em>puis structurer</em></h2>
-  <div class="duo">
-    <div class="brick" data-step="1">
-      <span class="label">Avant · la référence</span>
-      <p class="prompt">Génère une playlist pour quelqu'un qui a eu une semaine épuisante.</p>
-      <p class="ex">Correct, mais trop générique. <b>C'est votre point de comparaison.</b></p>
-    </div>
-    <div class="brick" data-step="2">
-      <span class="label">Après · le template</span>
-      <p class="prompt"><span class="k">Rôle</span> Tu es un expert en recommandation musicale.<br><span class="k">Contexte</span> Pour un abonné de Music Moods qui décrit son humeur.<br><span class="k">Contraintes</span> 10 titres, uniquement du catalogue joint.<br><span class="k">Format</span> Une liste : titre, artiste, pourquoi ce titre.</p>
-      <p class="ex">Les quatre éléments de l'assistant, <b>vus en séance 1.</b></p>
-    </div>
-  </div>
+  <h2>Vos 50 humeurs, <em>au crible</em></h2>
+  <table class="grade">
+    <thead><tr><th>Humeur testée</th><th>Titres réels</th><th>Humeur respectée</th><th>Ton</th></tr></thead>
+    <tbody><tr data-step="1"><td>« Semaine épuisante, envie de douceur »</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td></tr><tr data-step="1"><td>« Motivé pour courir 10 km »</td><td class="ok">✓</td><td class="ok">✓</td><td class="ko">✗</td></tr><tr data-step="1"><td>« Nostalgique d'un été »</td><td class="ko">✗</td><td class="ok">✓</td><td class="ok">✓</td></tr><tr data-step="1"><td>« Je ne sais pas trop »</td><td class="ok">✓</td><td class="ko">✗</td><td class="ok">✓</td></tr><tr data-step="1"><td>« Fête ce soir, il pleut »</td><td class="ok">✓</td><td class="ok">✓</td><td class="ok">✓</td></tr><tr class="more" data-step="1"><td>… et 45 autres</td><td></td><td></td><td></td></tr></tbody>
+  </table>
+  <div class="score" data-step="2"><span class="big">41<small>/50</small></span><p>bonnes playlists. <b>Les 9 ratées vous disent quoi corriger.</b></p></div>
 </section>
 
 <section class="slide b2" data-tag="Brique 5 · Théorie" data-note="A ou B dans le chat">
@@ -1296,93 +1308,70 @@ html.light .grain-layer { opacity: .04; }
       <span class="stamp yes" data-step="1" style="align-self:flex-start;font-size:26px">Meilleur</span>
     </div>
   </div>
-  <p class="lead" data-step="2" style="margin-top:auto">Une seule différence entre A et B, <strong>la même humeur en entrée.</strong> Sinon, on ne sait pas ce qui a joué.</p>
-</section>
-
-<section class="slide b2" data-tag="Brique 5 · Théorie">
-  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le prompt<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  <h2>Pour une app, <em>du JSON</em></h2>
-  <div class="duo">
-    <div class="brick" data-step="1">
-      <span class="label">Texte libre</span>
-      <p class="prompt">Voici de quoi souffler après ta semaine&nbsp;!<br>1. Holocene, Bon Iver<br>&nbsp;&nbsp;&nbsp;Tempo lent, voix posée<br>2. Saman, Ólafur Arnalds…<br>Prends soin de toi&nbsp;!</p>
-      <p class="ex">Agréable à lire, <b>difficile à afficher dans une app.</b></p>
-    </div>
-    <div class="brick" data-step="2">
-      <span class="label">Sortie structurée</span>
-      <p class="prompt">{ <span class="k">"playlist"</span>: [<br>&nbsp;&nbsp;{ <span class="k">"titre"</span>: "Holocene",<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"artiste"</span>: "Bon Iver",<br>&nbsp;&nbsp;&nbsp;&nbsp;<span class="k">"pourquoi"</span>: "Tempo lent, voix posée" },<br>&nbsp;&nbsp;…<br>] }</p>
-      <p class="ex">L'app lit chaque champ : <b>une carte par titre.</b></p>
-    </div>
-  </div>
+  <p class="lead" data-step="2" style="margin-top:auto">Une seule différence entre A et B, <strong>les mêmes 50 humeurs en entrée.</strong> Sinon, on ne sait pas ce qui a joué.</p>
 </section>
 
 <section class="slide skin-bone b2" data-tag="Brique 5 · À vous" data-mode="salle" data-note="20 min">
-  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le prompt · Seul · dans Claude<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  <h2>À vous&nbsp;: le prompt de la playlist d'humeur</h2>
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le prompt · Seul · dans Claude Code<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <h2>À vous&nbsp;: votre prompt, au crible</h2>
   <div class="split">
     <div style="display:flex;flex-direction:column">
       <ol class="steps">
-        <li><div>Trois critères de succès<span>Par exemple : humeur respectée, titres réels, ton chaleureux</span></div></li>
-        <li><div>Le prompt de référence<span>Gardez-le dans un fichier prompt.md de votre dossier. Testez-le dans Claude : « J'ai eu une semaine épuisante, j'ai envie de musique douce. »</span></div></li>
-        <li><div>Une faiblesse, une hypothèse<span>« Si je change X, le critère Y s'améliore. »</span></div></li>
-        <li><div>Prompt A contre prompt B<span>Même humeur, une nouvelle conversation pour chaque version</span></div></li>
-        <li><div>Le verdict<span>Lequel respecte le mieux vos trois critères&nbsp;?</span></div></li>
+        <li><div>Trois critères<span>Par exemple : titres réels, humeur respectée, ton chaleureux</span></div></li>
+        <li><div>Le tableau des 50 humeurs<span>Demandez à Claude Code : « Passe mes 50 humeurs dans l'app et note chaque playlist sur mes trois critères. »</span></div></li>
+        <li><div>La pire playlist, une hypothèse<span>« Si je change X dans le prompt, le critère Y s'améliore. »</span></div></li>
+        <li><div>Prompt B, une seule différence<span>Repassez les mêmes 50 humeurs</span></div></li>
       </ol>
-      <div class="livrable"><b>Livrable</b>Votre meilleur prompt, et pourquoi il gagne</div>
+      <div class="livrable"><b>Livrable</b>Votre score avant et après, posté dans le chat</div>
     </div>
     <div class="timer" data-min="20"></div>
   </div>
 </section>
 
 <section class="slide pic b2" data-tag="Brique 6 · Image">
-  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · L'app<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Le coût<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   <div class="pic-grid">
-    <figure class="pic-img"><img src="img/batisseur.jpg" alt="Le robot bâtisseur" loading="lazy"></figure>
+    <figure class="pic-img"><img src="img/ticket.jpg" alt="Le ticket de caisse" loading="lazy"></figure>
     <div class="pic-txt">
-      <h2>Le robot bâtisseur</h2>
-      <p class="lead">Vous décrivez, Claude Code construit, fichier par fichier.</p>
-      <p class="pic-link" data-step="1">→ L'app</p>
+      <h2>Le ticket de caisse, le retour</h2>
+      <p class="lead">Mille titres dans chaque demande. À chaque playlist, quelqu'un paie.</p>
+      <p class="pic-link" data-step="1">→ Le coût</p>
     </div>
   </div>
 </section>
 
-<section class="slide b2" data-tag="Brique 6 · Les outils">
-  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · L'app · Les outils<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
-  <h2>Vibe designing, <em>vibe coding</em></h2>
-  <div class="tools">
-    <div class="brick" data-step="1"><span class="label">Langage naturel → prototype</span><h3 class="c-sky">Vibe designing</h3><div class="tl-chips"><span>Lovable</span><span>Figma Make</span><span>v0</span><span>Bolt</span></div><p class="ex">Des écrans haute fidélité, vite. <b>Idéal pour tester un parcours.</b></p></div>
-    <div class="brick hlb" data-step="3"><span class="label">Aujourd'hui</span><h3>Claude Code</h3><div class="tl-chips"><span>Un dossier</span><span>De vrais fichiers</span><span>Un aperçu</span></div><p class="ex">Un agent qui code dans votre dossier : <b>vous décrivez, il construit et lance l'app.</b></p></div>
-    <div class="brick" data-step="2"><span class="label">Langage naturel → app</span><h3 class="c-amber">Vibe coding</h3><div class="tl-chips"><span>Cursor</span><span>GitHub Copilot</span><span>Google AI Studio</span></div><p class="ex">Une vraie base de code. <b>Plus puissant, plus technique.</b></p></div>
+<section class="slide b2" data-tag="Brique 6 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Le coût<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
+  <h2>1&nbsp;000 titres dans le prompt, <em>ça pèse</em></h2>
+  <div class="duo">
+    <div class="brick" data-step="1">
+      <span class="label">Tout le catalogue, à chaque fois</span>
+      <ul class="tokcalc"><li><b>1 titre</b><span>≈ 20 tokens</span></li><li><b>1&nbsp;000 titres</b><span>≈ 20&nbsp;000 tokens</span></li><li class="tot"><b>par playlist</b><span>≈ 20&nbsp;000 tokens</span></li></ul>
+      <p class="ex">× vos playlists par mois × le prix du modèle&nbsp;: <b>c'est là que la facture grimpe.</b></p>
+    </div>
+    <div class="brick hlb" data-step="2">
+      <span class="label">Filtrer avant d'envoyer</span>
+      <ul class="tokcalc"><li><b>Le filtre</b><span>humeur, tempo, genre</span></li><li><b>100 titres</b><span>≈ 2&nbsp;000 tokens</span></li><li class="tot"><b>par playlist</b><span>10 fois moins</span></li></ul>
+      <p class="ex">On ne donne au modèle que les titres utiles&nbsp;: <b>le principe du RAG, vu en séance 2.</b></p>
+    </div>
   </div>
+  <p class="lead" data-step="3" style="margin-top:auto">Moins de tokens, <strong>à condition que la qualité tienne&nbsp;: vos 50 humeurs le diront.</strong></p>
 </section>
 
-<section class="slide b2" data-tag="Brique 6 · Démo" style="gap:20px">
-  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · L'app<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
-  <h2>Demandez l'app à Claude Code</h2>
-  <p class="prompt big-prompt" data-step="1">Construis une app web Music Moods. L'utilisateur écrit son humeur. Pour ce prototype, simule la réponse de l'IA : une playlist de 10 titres tirés uniquement du catalogue de mon dossier, choisis selon l'humeur, affichée en cartes : titre, artiste, et une phrase « pourquoi ce titre ».</p>
-  <div class="tiles g4 tight" style="margin-top:0">
-    <div class="tile" data-step="2"><h3 style="font-size:28px">Ce que fait l'app</h3><p>Les pages, les sorties, la logique.</p></div>
-    <div class="tile" data-step="2"><h3 style="font-size:28px">Pour qui</h3><p>Le persona et son parcours.</p></div>
-    <div class="tile" data-step="2"><h3 style="font-size:28px">L'interface</h3><p>Votre dessin de la brique 3 : champs, boutons, cartes.</p></div>
-    <div class="tile" data-step="2"><h3 style="font-size:28px">Les données</h3><p>Le catalogue, votre fiche, votre meilleur prompt.</p></div>
-  </div>
-  <p class="aside" data-step="3">Claude Code écrit les fichiers dans votre dossier et lance l'app : <b>l'aperçu s'ouvre à côté du chat.</b></p>
-</section>
-
-<section class="slide skin-bone" data-tag="Brique 6 · À vous" data-mode="salle" data-note="25 min">
-  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · L'app · Seul · dans Claude Code<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
-  <h2>À vous&nbsp;: l'app, dans Claude Code</h2>
+<section class="slide skin-bone" data-tag="Brique 6 · À vous" data-mode="salle" data-note="20 min">
+  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Le coût · Seul · dans Claude Code<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
+  <h2>À vous&nbsp;: le vrai coût de votre playlist</h2>
   <div class="split">
     <div style="display:flex;flex-direction:column">
       <ol class="steps">
-        <li><div>Préparez le dossier music-moods<span>Votre fiche, prompt.md, la photo du dessin. Pas de catalogue&nbsp;? Demandez : « Crée un catalogue de 50 titres réels : titre, artiste, genre, humeur, BPM. »</span></div></li>
-        <li><div>Collez la demande de la slide précédente<span>Ajoutez : « Suis mon dessin et mon prompt. »</span></div></li>
-        <li><div>Testez trois humeurs très différentes<span>Dont une humeur piège : « je ne sais pas trop ».</span></div></li>
-        <li><div>Notez ce qui cloche<span>Vous le corrigerez à la brique 7.</span></div></li>
+        <li><div>Comptez<span>Demandez à Claude Code : « Combien de tokens part au modèle pour une playlist ? »</span></div></li>
+        <li><div>Recalculez votre coût par mois<span>Tokens × playlists par mois × prix du modèle. Comparez à votre estimation.</span></div></li>
+        <li><div>Filtrez le catalogue<span>« Avant d'appeler le modèle, ne garde que les titres qui collent à l'humeur. »</span></div></li>
+        <li><div>Vérifiez la qualité<span>Repassez vos 50 humeurs : le score tient-il&nbsp;?</span></div></li>
       </ol>
-      <div class="livrable"><b>Livrable</b>L'app qui tourne dans l'aperçu</div>
+      <div class="livrable"><b>Livrable</b>Votre coût par mois, avant et après, posté dans le chat</div>
     </div>
-    <div class="timer" data-min="25"></div>
+    <div class="timer" data-min="20"></div>
   </div>
 </section>
 
@@ -1494,7 +1483,7 @@ html.light .grain-layer { opacity: .04; }
     <div data-step="1"><b>10 s</b><h3>Le problème</h3><p>Quel abonné, à quel moment. Votre promesse.</p></div>
     <div data-step="2"><b>10 s</b><h3>La valeur</h3><p>Votre chaîne d'impact, un chiffre.</p></div>
     <div data-step="3"><b>25 s</b><h3>La démo</h3><p>Une humeur, la playlist, un pattern.</p></div>
-    <div data-step="4"><b>5 s</b><h3>Le coût</h3><p>L'ordre de grandeur par mois.</p></div>
+    <div data-step="4"><b>5 s</b><h3>Le coût</h3><p>Votre coût par mois, vérifié sur 1&nbsp;000 titres.</p></div>
     <div data-step="5"><b>10 s</b><h3>Le verdict</h3><p>On lance&nbsp;? Quelle métrique à 30 jours&nbsp;?</p></div>
   </div>
 </section>
@@ -1505,7 +1494,7 @@ html.light .grain-layer { opacity: .04; }
   <div class="split">
     <div style="display:flex;flex-direction:column">
       <ol class="steps">
-        <li><div>Reprenez vos briques<span>La promesse, le dessin, le prompt, l'app.</span></div></li>
+        <li><div>Reprenez vos briques<span>La promesse, le dessin, votre score sur 50, votre coût par mois.</span></div></li>
         <li><div>Choisissez l'humeur de la démo<span>Celle qui montre le mieux un pattern.</span></div></li>
         <li><div>Répétez une fois, chrono en main<span>Soixante secondes, pas une de plus.</span></div></li>
       </ol>
