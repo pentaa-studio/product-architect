@@ -1,12 +1,12 @@
 @import "tailwindcss";
 
-/* Un carnet : papier blanc, encre douce, une seule couleur d’accent, discrète. */
+/* Un carnet : papier blanc, encre et gris neutres, une seule couleur d’accent, discrète. */
 @theme inline {
   --color-bone: #ffffff;
-  --color-paper: #f3f2ee;
-  --color-line: #e4e2dc;
-  --color-ink: #1c1c1a;
-  --color-mist: #74726c;
+  --color-paper: #f5f5f5;
+  --color-line: #e5e5e5;
+  --color-ink: #171717;
+  --color-mist: #737373;
   --color-morpho: #3e4c8a;
   --font-sans: var(--font-inter);
 }
