@@ -1229,6 +1229,13 @@ template.cc { display: none; }
 .hz-svg .lp-dust { fill: #b9b3a6; }
 .hz-svg .lp-q { fill: #14142a; }
 .hz-svg .lp-qtxt { font-family: var(--f-display); font-size: 52px; font-weight: 800; fill: #c8f542; }
+
+/* Transition vers le cheval */
+.hz-road { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 14px; }
+.hz-road li { display: flex; gap: 18px; align-items: center; }
+.hz-road b { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #3b5bff; color: #fff; font-family: var(--f-display); font-size: 22px; }
+.hz-road span { font-size: 23px; color: var(--muted); }
+.hz-road strong { display: block; font-family: var(--f-display); font-size: 30px; font-weight: 800; color: var(--paper); line-height: 1.1; }
 </style>
 </head>
 <body>
@@ -1434,6 +1441,22 @@ US8 · En tant qu'auditeur, je veux que l'app prépare seule ma musique de la se
     <div class="why-c" data-step="2"><span class="why-i"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 18l18-9 18 9-18 9z"/><path d="M14 22v9c0 3 5 6 10 6s10-3 10-6v-9"/><path d="M42 18v11"/></svg></span><span class="label">Le second entraînement</span><b class="why-n">Des humains qui notent ses réponses</b><p>Il apprend à suivre des consignes&nbsp;: c'est ce qui en fait un assistant.</p></div>
   </div>
   <div class="why-res" data-step="3"><span class="why-eq">=</span><p>Des capacités que <b>personne n'a programmées</b> une par une&nbsp;: traduire, résumer, coder, raisonner.</p></div>
+</section>
+
+<section class="slide hz-scene hz-intro" data-scene="intro" data-tag="Brique 1 · Théorie">
+  <svg class="hz-svg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Comment on fabrique un LLM<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="hz-txt">
+    <span class="k">Comment on le fabrique</span>
+    <h2>Un LLM, ça s'élève comme un cheval de course</h2>
+    <p class="d">Il ne naît pas intelligent. On l'entraîne longtemps, en plusieurs étapes.</p>
+    <ol class="hz-road">
+      <li><b>1</b><span><strong>Le poulain</strong>Le modèle, vide</span></li>
+      <li><b>2</b><span><strong>Le troupeau</strong>Le pré-entraînement</span></li>
+      <li><b>3</b><span><strong>Le dressage</strong>Le second entraînement</span></li>
+      <li><b>4</b><span><strong>La course</strong>Le modèle livré</span></li>
+    </ol>
+  </div>
 </section>
 
 <section class="slide hz-scene" data-scene="foal" data-tag="Brique 1 · Théorie">
@@ -3141,9 +3164,8 @@ function defs(acc){return `<defs>
 })();
 </script>
 <script>
-/* Slides « Du poulain au cheval de course » : un cheval low poly.
-   Chaque facette a une couleur ; ses arêtes sont les connexions, donc les paramètres.
-   Au départ les couleurs sont tirées au hasard (poids au hasard) ; l'entraînement les fait converger. */
+/* Slides « Du poulain au cheval de course » : un seul cheval, illustré, qui grandit d'une slide à l'autre.
+   Une caméra commune glisse et zoome (sur son cerveau quand on parle des paramètres), sans couper entre les slides. */
 (function () {
   const scenes = Array.from(document.querySelectorAll('.slide.hz-scene'));
   if (!scenes.length) return;
@@ -3153,203 +3175,240 @@ function defs(acc){return `<defs>
   const lerp = (a, b, t) => a + (b - a) * t;
   const eOC = t => 1 - Math.pow(1 - clamp(t), 3);
   const f1 = v => (+v).toFixed(1);
+  const L2 = (A, B, t) => [lerp(A[0], B[0], t), lerp(A[1], B[1], t)];
   let reduce = false; try { reduce = matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
 
-  /* Le maillage : un cheval de profil, tête à droite, sol à y = 300. */
-  const P = {
-    a:[405,82], b:[402,108], c:[375,112], d:[355,88], e:[384,62], f:[362,42], g:[352,4], h:[338,28], i:[334,42], j:[340,110],
-    k:[294,76], l:[238,108], m:[304,116], n:[306,170], o:[292,198], y:[262,150],
-    p:[180,114], q:[112,106], r:[84,118], s:[70,150], t:[76,192], u:[122,200], v:[190,212], w:[262,206], x:[190,160], z:[118,152],
-    M1:[328,30], M2:[278,66], M3:[248,96],
-    T1:[56,138], T2:[40,204], T3:[58,222], T4:[66,172]
+  /* ---------- Le cheval, de profil, tête à droite, sabots à y = 0 ---------- */
+  // Chaque forme existe en version poulain et adulte ; on interpole selon l'âge.
+  const SH = {
+    body: {
+      foal:  [[128,-178],[128,-208],[98,-216],[66,-214],[16,-206],[-46,-208],[-92,-212],[-124,-208],[-132,-176],[-116,-158],[-86,-148],[-26,-150],[24,-152],[84,-154],[124,-158],[128,-178]],
+      adult: [[150,-170],[152,-214],[112,-226],[70,-224],[10,-214],[-60,-216],[-110,-220],[-152,-214],[-162,-168],[-140,-142],[-108,-128],[-40,-132],[20,-134],[84,-136],[142,-136],[150,-170]]
+    },
+    neck: {
+      foal:  [[62,-208],[86,-246],[112,-272],[134,-284],[160,-262],[148,-238],[138,-206],[126,-178]],
+      adult: [[58,-218],[94,-262],[128,-296],[160,-308],[188,-270],[172,-232],[162,-200],[150,-170]]
+    },
+    head: {
+      foal:  [[126,-288],[146,-302],[172,-296],[188,-280],[208,-258],[220,-238],[220,-224],[206,-220],[188,-228],[168,-244],[152,-260],[134,-270]],
+      adult: [[154,-312],[176,-324],[202,-316],[218,-300],[242,-280],[262,-250],[264,-234],[250,-226],[232,-230],[210,-244],[190,-260],[172,-272]]
+    },
+    ear:   { foal: [[136,-292],[140,-322],[152,-296]], adult: [[164,-316],[172,-348],[184,-316]] },
+    eye:   { foal: [176,-268], adult: [205,-290] },
+    nose:  { foal: [213,-232], adult: [254,-240] },
+    brain: { foal: [158,-278], adult: [186,-296] },
+    tailA: { foal: [-120,-204], adult: [-148,-206] },
+    legs: { // point d'attache, longueur haut, bas, épaisseur haut, bas
+      foal:  { nf: [104,-164], ff: [86,-166], nh: [-92,-168], fh: [-74,-170], l1: 84, l2: 86, w1: 15, w2: 10 },
+      adult: { nf: [118,-150], ff: [98,-152], nh: [-114,-158], fh: [-92,-160], l1: 78, l2: 82, w1: 26, w2: 15 }
+    }
   };
-  const BODY = [
-    ['a','b','c'],['a','c','e'],['e','c','d'],['e','d','f'],['f','d','i'],['f','g','h'],['f','h','i'],['d','j','i'],['d','c','j'],
-    ['i','j','m'],['i','m','k'],['k','m','l'],['m','j','n'],['m','n','y'],['m','y','l'],['n','o','y'],['o','w','y'],
-    ['l','y','x'],['l','x','p'],['y','w','x'],['w','v','x'],['p','x','z'],['p','z','q'],['x','v','u'],['x','u','z'],['q','z','r'],['r','z','s'],['s','z','t'],['z','u','t']
-  ];
-  const MANE = [['i','M1','k'],['M1','M2','k'],['M2','M3','k'],['M3','l','k']];
-  const TAIL = [['r','T1','s'],['T1','T4','s'],['T1','T2','T4'],['T2','T3','T4']];
-  // Une jambe : 8 points (haut avant/arrière, genou, boulet, sabot), pivot en haut.
-  const leg = (pts, piv) => ({ pts, piv, tris: [[0,1,2],[1,3,2],[2,3,4],[3,5,4]], hoof: [4,5,7,6] });
-  const LEGS = {
-    farFront: leg([[258,204],[238,206],[256,252],[240,252],[254,286],[238,286],[258,300],[234,300]], [248,200]),
-    farHind:  leg([[150,204],[126,202],[146,252],[130,250],[146,286],[130,286],[150,300],[126,300]], [138,198]),
-    front:    leg([[294,196],[266,206],[290,252],[272,252],[290,286],[272,286],[296,300],[268,300]], [280,196]),
-    hind:     leg([[124,198],[78,190],[110,250],[92,246],[112,286],[96,286],[118,300],[92,300]], [100,190])
+  const lerpPts = (A, B, t) => A.map((p, i) => L2(p, B[i], t));
+  // Un contour lissé (Catmull-Rom → Bézier), fermé.
+  function smooth(P, closed = true) {
+    const n = P.length, g = i => P[(i + n) % n];
+    let d = `M ${f1(P[0][0])} ${f1(P[0][1])}`;
+    const last = closed ? n : n - 1;
+    for (let i = 0; i < last; i++) {
+      const p0 = g(i - 1), p1 = g(i), p2 = g(i + 1), p3 = g(i + 2);
+      d += ` C ${f1(p1[0] + (p2[0] - p0[0]) / 6)} ${f1(p1[1] + (p2[1] - p0[1]) / 6)}, ${f1(p2[0] - (p3[0] - p1[0]) / 6)} ${f1(p2[1] - (p3[1] - p1[1]) / 6)}, ${f1(p2[0])} ${f1(p2[1])}`;
+    }
+    return d + (closed ? ' Z' : '');
+  }
+  const COATS = {
+    chestnut: { hi: '#D99A5E', mid: '#B8743F', lo: '#8A5128', mane: '#4E2E19', leg: '#9E6133', legFar: '#6E401F', muzzle: '#E3B48A' },
+    grey:     { hi: '#E4E6EE', mid: '#C3C7D4', lo: '#9CA1B3', mane: '#6B7085', leg: '#AEB2C2', legFar: '#8A8FA2', muzzle: '#EEF0F5' },
+    black:    { hi: '#5B5F72', mid: '#3B3F51', lo: '#25283A', mane: '#14151F', leg: '#34374A', legFar: '#22243A', muzzle: '#6D7186' },
+    bay:      { hi: '#B97F52', mid: '#94603A', lo: '#6A4126', mane: '#24170F', leg: '#3A2618', legFar: '#2A1B11', muzzle: '#C99C78' }
   };
-
-  const PAL = { base: [232, 72, 62], mane: [244, 45, 24], hoof: [240, 30, 16] }; // h, s, l : indigo de la marque
-  const hsl = (h, s, l) => `hsl(${f1(h)},${f1(s)}%,${f1(l)}%)`;
-  const cen = tri => [(tri[0][0] + tri[1][0] + tri[2][0]) / 3, (tri[0][1] + tri[1][1] + tri[2][1]) / 3];
-
-  /* Construit un cheval dans un groupe ; renvoie de quoi le peindre et l'animer à chaque image. */
-  function horse(parent, x0, y0, sc, seed) {
-    const g = document.createElementNS(NS, 'g'); parent.appendChild(g);
-    const facets = [], legsG = {}, wire = [];
-    const add = (par, pts, kind, k) => {
-      const el = document.createElementNS(NS, 'polygon');
-      el.setAttribute('points', pts.map(p => f1(p[0]) + ',' + f1(p[1])).join(' '));
-      el.setAttribute('stroke-linejoin', 'round');
-      par.appendChild(el);
-      const c = cen(pts), r = rnd(seed * 31 + k * 7.3);
-      facets.push({ el, kind, r, shade: (1 - c[1] / 300) * 14 + (r - .5) * 12 + (kind === 'far' ? -12 : 0), pts });
+  let gradN = 0;
+  /* Dessine le cheval. o.age : 0 poulain → 1 adulte. o.legs(n) → [angle haut, angle bas] en radians (0 = vertical). */
+  function horseSVG(o) {
+    const a = o.age, c = COATS[o.coat || 'chestnut'], id = 'hg' + (++gradN);
+    const pick = k => Array.isArray(SH[k].foal[0]) ? lerpPts(SH[k].foal, SH[k].adult, a) : L2(SH[k].foal, SH[k].adult, a);
+    const LG = SH.legs, lg = k => L2(LG.foal[k], LG.adult[k], a), ln = k => lerp(LG.foal[k], LG.adult[k], a);
+    const l1 = ln('l1'), l2 = ln('l2'), w1 = ln('w1'), w2 = ln('w2');
+    let s = `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="-330" x2="0" y2="-120"><stop offset="0" stop-color="${c.hi}"/><stop offset=".55" stop-color="${c.mid}"/><stop offset="1" stop-color="${c.lo}"/></linearGradient>`
+      + `<radialGradient id="${id}s" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
+    const leg = (k, far) => {
+      const A = lg(k), [t1, t2] = o.legs ? o.legs(k) : [0, 0];
+      const K = [A[0] + Math.sin(t1) * l1, A[1] + Math.cos(t1) * l1], F = [K[0] + Math.sin(t2) * l2, K[1] + Math.cos(t2) * l2];
+      const col = far ? c.legFar : c.leg;
+      // Une jambe effilée : large en haut, fine au boulet, avec un genou marqué.
+      const side = (P, Q, w) => { const dx = Q[0] - P[0], dy = Q[1] - P[1], n = Math.hypot(dx, dy) || 1; return [-dy / n * w / 2, dx / n * w / 2]; };
+      const s1 = side(A, K, w1), s2 = side(K, F, w2), wk = (w1 * .55 + w2 * .45);
+      const sk = side(A, F, wk);
+      const pts = [[A[0] + s1[0], A[1] + s1[1] - 10], [K[0] + sk[0], K[1] + sk[1]], [F[0] + s2[0] * .9, F[1] + s2[1] * .9 - 10],
+        [F[0] - s2[0] * .9, F[1] - s2[1] * .9 - 10], [K[0] - sk[0], K[1] - sk[1]], [A[0] - s1[0], A[1] - s1[1] - 10]];
+      const d = `M ${f1(pts[0][0])} ${f1(pts[0][1])} Q ${f1(pts[1][0])} ${f1(pts[1][1])} ${f1((pts[1][0] + pts[2][0]) / 2)} ${f1((pts[1][1] + pts[2][1]) / 2)} L ${f1(pts[2][0])} ${f1(pts[2][1])} L ${f1(pts[3][0])} ${f1(pts[3][1])} L ${f1((pts[4][0] + pts[3][0]) / 2)} ${f1((pts[4][1] + pts[3][1]) / 2)} Q ${f1(pts[4][0])} ${f1(pts[4][1])} ${f1(pts[5][0])} ${f1(pts[5][1])} Z`;
+      const hw = w2 * .8;
+      return `<path d="${d}" fill="${col}"/>`
+        + `<path d="M ${f1(F[0] - hw)} ${f1(F[1])} L ${f1(F[0] - hw * .8)} ${f1(F[1] - 12)} L ${f1(F[0] + hw * .8)} ${f1(F[1] - 12)} L ${f1(F[0] + hw * 1.15)} ${f1(F[1])} Z" fill="#2B2B33"/>`;
     };
-    let k = 0;
-    const mkLeg = (name, far) => {
-      const L = LEGS[name], lg = document.createElementNS(NS, 'g'); g.appendChild(lg); legsG[name] = { el: lg, piv: L.piv };
-      L.tris.forEach(t => add(lg, t.map(i => L.pts[i]), far ? 'far' : 'body', k++));
-      add(lg, L.hoof.map(i => L.pts[i]), 'hoof', k++);
-    };
-    mkLeg('farFront', true); mkLeg('farHind', true);
-    TAIL.forEach(t => add(g, t.map(n => P[n]), 'mane', k++));
-    BODY.forEach(t => add(g, t.map(n => P[n]), 'body', k++));
-    MANE.forEach(t => add(g, t.map(n => P[n]), 'mane', k++));
-    mkLeg('front', false); mkLeg('hind', false);
-    // Le réseau : toutes les arêtes du corps, et un point à chaque sommet.
-    const net = document.createElementNS(NS, 'g'); net.setAttribute('class', 'lp-net'); g.appendChild(net);
-    const seen = new Set();
-    BODY.concat(MANE).forEach(t => [[0,1],[1,2],[2,0]].forEach(([u, v]) => {
-      const key = [t[u], t[v]].sort().join('-'); if (seen.has(key)) return; seen.add(key);
-      const ln = document.createElementNS(NS, 'line'), A = P[t[u]], B = P[t[v]];
-      ln.setAttribute('x1', A[0]); ln.setAttribute('y1', A[1]); ln.setAttribute('x2', B[0]); ln.setAttribute('y2', B[1]);
-      net.appendChild(ln); wire.push({ el: ln, r: rnd(seen.size * 3.1 + seed) });
-    }));
-    Object.keys(P).forEach(n => { if (/^[MT]/.test(n)) return; const c = document.createElementNS(NS, 'circle'); c.setAttribute('cx', P[n][0]); c.setAttribute('cy', P[n][1]); c.setAttribute('r', 2.6); net.appendChild(c); });
-    const H = {
-      g, facets, wire, net, x: x0, y: y0, sc,
-      place(x, y, s, rot) { g.setAttribute('transform', `translate(${f1(x)} ${f1(y)}) scale(${s}) translate(-200 -300)${rot ? ` rotate(${f1(rot)} 200 300)` : ''}`); },
-      legs(fn) { Object.keys(legsG).forEach(n => { const L = legsG[n]; L.el.setAttribute('transform', `rotate(${f1(fn(n))} ${L.piv[0]} ${L.piv[1]})`); }); },
-      // mix : 0 = couleurs au hasard (poids au hasard), 1 = la robe apprise.
-      paint(t, mix, flicker, sat) {
-        facets.forEach(F => {
-          const pal = F.kind === 'mane' ? PAL.mane : F.kind === 'hoof' ? PAL.hoof : PAL.base;
-          const rh = (F.r * 360 + t * flicker * (40 + F.r * 80)) % 360;
-          const h = lerp(rh, pal[0] + (F.r - .5) * 14, mix), s = lerp(62, pal[1] * (sat || 1), mix);
-          const l = lerp(62 + (F.r - .5) * 18, pal[2] + F.shade, mix);
-          F.el.setAttribute('fill', hsl(h, s, l)); F.el.setAttribute('stroke', hsl(h, s, l));
-        });
-      },
-      gray(l0) { facets.forEach(F => { const l = l0 + F.shade * .8 + (F.kind === 'mane' ? -18 : F.kind === 'hoof' ? -26 : 0); F.el.setAttribute('fill', hsl(230, 8, l)); F.el.setAttribute('stroke', hsl(230, 8, l)); }); }
-    };
-    H.place(x0, y0, sc); H.net.style.opacity = 0;
-    return H;
+    s += `<g fill="none">${leg('ff', 1)}${leg('fh', 1)}</g>`;
+    // queue
+    const TA = pick('tailA'), sw = o.tail || 0;
+    s += `<path d="M ${f1(TA[0])} ${f1(TA[1])} C ${f1(TA[0] - 40)} ${f1(TA[1] + 20)}, ${f1(TA[0] - 46 + sw * 20)} ${f1(TA[1] + 80)}, ${f1(TA[0] - 30 + sw * 30)} ${f1(TA[1] + lerp(95, 125, a))}" stroke="${c.mane}" stroke-width="${f1(lerp(12, 20, a))}" stroke-linecap="round" fill="none"/>`;
+    // cou, corps, tête
+    s += `<path d="${smooth(pick('neck'))}" fill="url(#${id})"/>`;
+    s += `<path d="${smooth(pick('body'))}" fill="url(#${id})"/><path d="${smooth(pick('body'))}" fill="url(#${id}s)"/>`;
+    const lgN = k => lg(k);
+    const SHd = lgN('nf'), HPd = lgN('nh');
+    s += `<ellipse cx="${f1(HPd[0] + 4)}" cy="${f1(HPd[1] - lerp(22, 36, a))}" rx="${f1(lerp(34, 52, a))}" ry="${f1(lerp(30, 46, a))}" fill="url(#${id})"/>`;
+    s += `<ellipse cx="${f1(SHd[0] - 2)}" cy="${f1(SHd[1] - lerp(20, 32, a))}" rx="${f1(lerp(26, 40, a))}" ry="${f1(lerp(28, 42, a))}" fill="url(#${id})"/>`;
+    s += `<ellipse cx="${f1(lerp(HPd[0], SHd[0], .5))}" cy="${f1(SHd[1] - 4)}" rx="${f1(lerp(70, 100, a))}" ry="${f1(lerp(8, 12, a))}" fill="${c.lo}" opacity=".35"/>`;
+    const H = pick('head');
+    s += `<path d="${smooth(H)}" fill="url(#${id})"/>`;
+    // museau plus clair
+    const N = pick('nose');
+    s += `<ellipse cx="${f1(N[0] - 4)}" cy="${f1(N[1] + 4)}" rx="${f1(lerp(14, 18, a))}" ry="${f1(lerp(10, 13, a))}" fill="${c.muzzle}" opacity=".8"/><ellipse cx="${f1(N[0])}" cy="${f1(N[1])}" rx="3" ry="2.2" fill="#3A2A20"/>`;
+    // crinière
+    const NK = pick('neck');
+    s += `<path d="M ${f1(NK[3][0] + 2)} ${f1(NK[3][1] - 6)} C ${f1(NK[2][0] - 4)} ${f1(NK[2][1] - 10)}, ${f1(NK[1][0] - 8)} ${f1(NK[1][1] - 8)}, ${f1(NK[0][0] - 6)} ${f1(NK[0][1] - 2)}" stroke="${c.mane}" stroke-width="${f1(lerp(9, 14, a))}" stroke-linecap="round" fill="none"/>`;
+    const E = pick('ear');
+    s += `<path d="M ${E.map(p => f1(p[0]) + ' ' + f1(p[1])).join(' L ')} Z" fill="${c.lo}"/>`;
+    const Y = pick('eye');
+    s += `<circle cx="${f1(Y[0])}" cy="${f1(Y[1])}" r="${f1(lerp(6.5, 5, a))}" fill="#1E1A24"/><circle cx="${f1(Y[0] + 1.8)}" cy="${f1(Y[1] - 1.8)}" r="1.8" fill="#fff"/>`;
+    s += `<g fill="none">${leg('nh')}${leg('nf')}</g>`;
+    return s;
   }
 
-  const chip = (x, y, txt, cls, op) => {
-    const w = 22 + txt.length * 13.2;
-    return `<g opacity="${f1(op == null ? 1 : op)}" transform="translate(${f1(x)} ${f1(y)})"><rect x="${f1(-w / 2)}" y="-24" width="${f1(w)}" height="48" rx="24" class="lp-chip ${cls || ''}"/><text x="0" y="8" text-anchor="middle" class="lp-chiptxt ${cls || ''}">${txt}</text></g>`;
-  };
-  const shadow = (x, y, w) => `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="${f1(w)}" ry="${f1(w * .09)}" class="lp-shadow"/>`;
+  /* ---------- Le cerveau : un réseau dont chaque trait est un paramètre ---------- */
+  const BN = [], BE = [];
+  for (let i = 0; i < 26; i++) { const r = Math.sqrt(rnd(i * 2.3)) * 1, th = rnd(i * 5.1) * Math.PI * 2; BN.push([Math.cos(th) * r * 24, Math.sin(th) * r * 15]); }
+  for (let i = 0; i < BN.length; i++) for (let j = i + 1; j < BN.length; j++) { const dx = BN[i][0] - BN[j][0], dy = BN[i][1] - BN[j][1]; if (dx * dx + dy * dy < 150) BE.push([i, j, rnd(i * 31 + j)]); }
+  // mode : 'random' (poids au hasard), 'learn' (mix 0→1), 'reward', 'frozen', 'dark'
+  function brainSVG(C, op, t, mode, mix) {
+    if (op <= 0) return '';
+    let s = `<g transform="translate(${f1(C[0])} ${f1(C[1])})" opacity="${f1(op)}">`;
+    s += `<ellipse rx="31" ry="21" fill="#14142a" opacity=".86"/><ellipse rx="31" ry="21" fill="none" stroke="#9AA8FF" stroke-width=".8" opacity=".7"/>`;
+    BE.forEach(([i, j, r], k) => {
+      let col, w = .5 + r * 1.3, o2 = .85;
+      const hue = (r * 360 + t * (mode === 'chaos' ? 260 : 40) * (r + .3)) % 360;
+      const learned = r > .45 ? '#5B6CFF' : '#2EE6C5';
+      if (mode === 'random' || mode === 'chaos') col = `hsl(${f1(hue)},85%,62%)`;
+      else if (mode === 'learn') { col = mix > r ? learned : `hsl(${f1(hue)},85%,62%)`; w = mix > r ? .5 + r * 1.6 : .4 + r * .8; }
+      else if (mode === 'reward') col = r > .3 ? '#C8F542' : learned;
+      else if (mode === 'frozen') { col = learned; o2 = .7; }
+      else col = '#3A3F5C';
+      s += `<line x1="${f1(BN[i][0])}" y1="${f1(BN[i][1])}" x2="${f1(BN[j][0])}" y2="${f1(BN[j][1])}" stroke="${col}" stroke-width="${f1(w)}" opacity="${f1(o2)}" stroke-linecap="round"/>`;
+    });
+    BN.forEach((p, i) => { const pul = mode === 'chaos' ? .5 + .5 * Math.sin(t * 20 + i) : 1; s += `<circle cx="${f1(p[0])}" cy="${f1(p[1])}" r="${f1(1.3 * pul + .3)}" fill="#fff"/>`; });
+    return s + '</g>';
+  }
 
+  /* ---------- La caméra, partagée par toutes les slides ---------- */
+  const SX = 1150, SY = 560;                       // où tombe le point visé, à l'écran
+  const cam = { x: 0, y: -170, z: .6, init: false };
+  let lastT = 0;
+  function stepCam(target, t, snap) {
+    const dt = Math.min(.05, Math.max(0, t - lastT)); lastT = t;
+    if (!cam.init || snap) { Object.assign(cam, target, { init: true }); return; }
+    const k = 1 - Math.exp(-dt * 2.6);
+    cam.x += (target.x - cam.x) * k; cam.y += (target.y - cam.y) * k;
+    cam.z *= Math.pow(target.z / cam.z, k);
+  }
+  const camT = () => `translate(${SX} ${SY}) scale(${cam.z.toFixed(4)}) translate(${f1(-cam.x)} ${f1(-cam.y)})`;
+  const ground = (acc) => `<ellipse cx="0" cy="40" rx="2600" ry="180" fill="url(#hzGround)"/><ellipse cx="0" cy="2" rx="190" ry="14" fill="#1E1A30" opacity=".14"/>`;
+  const DEFS = `<defs><radialGradient id="hzGround" cx="0" cy="40" r="1400" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#C9D7A8" stop-opacity=".55"/><stop offset="1" stop-color="#C9D7A8" stop-opacity="0"/></radialGradient>
+    <radialGradient id="hzGlow"><stop offset="0" stop-color="#8b9cff" stop-opacity=".30"/><stop offset=".5" stop-color="#8b9cff" stop-opacity=".08"/><stop offset="1" stop-color="#8b9cff" stop-opacity="0"/></radialGradient></defs>`;
+  const chip = (x, y, txt, cls, op) => { const w = 26 + txt.length * 12.6; return `<g opacity="${f1(op == null ? 1 : op)}" transform="translate(${f1(x)} ${f1(y)})"><rect x="${f1(-w / 2)}" y="-24" width="${f1(w)}" height="48" rx="24" class="lp-chip ${cls || ''}"/><text x="0" y="8" text-anchor="middle" class="lp-chiptxt">${txt}</text></g>`; };
+  const BRAIN_Z = 5.2;
+  const standing = (t, w) => k => { const s = Math.sin(t * 3 + k.length) * (w || 0); return k[1] === 'f' ? [.04 + s, -.03 - s] : [-.16 + s, .14 - s * .5]; };
+  const gallop = ph => k => {
+    const off = k[0] === 'f' ? .45 : 0;
+    if (k[1] === 'f') { const p = ph + off, a1 = .55 * Math.sin(p); return [a1, a1 - .9 * Math.max(0, Math.cos(p))]; }
+    const p = ph + 1.4 + off, a1 = -.5 * Math.sin(p) - .1; return [a1, a1 + .8 * Math.max(0, Math.cos(p))];
+  };
+
+  /* ---------- Les scènes : la cible caméra par clic, et ce qu'on dessine ---------- */
   const SCENES = {
-    /* 01 · Le poulain : couleurs au hasard. Clic 1 : le réseau. Clic 2 : combien de paramètres. Clic 3 : du bruit. */
-    foal(root, ov) {
-      const bg = document.createElementNS(NS, 'g'); root.appendChild(bg);
-      const F = horse(root, 1180, 700, 1.25, 1);
-      return (t, at, ts) => {
-        const wob = Math.sin(t * 3.1) * 2.2;
-        F.place(1180, 700 + Math.abs(Math.sin(t * 1.6)) * -4, 1.25, Math.sin(t * 1.3) * .8);
-        F.legs(n => (n.includes('ront') ? 1 : -1) * wob + Math.sin(t * 5 + n.length) * (at >= 3 ? 3 : 1));
-        F.paint(t, 0, at >= 3 ? 1.8 : .25);
-        F.net.style.opacity = at >= 1 ? eOC((at === 1 ? ts : 9) / .8) : 0;
-        F.wire.forEach(w => { w.el.style.opacity = at >= 1 ? (.35 + .65 * (.5 + .5 * Math.sin(t * 2 + w.r * 30))) : 0; w.el.style.strokeWidth = 1 + w.r * 3; });
-        let o = shadow(1180, 702, 230);
-        if (at >= 1) o += chip(1180, 300, '1 trait = 1 connexion = 1 paramètre', '', eOC((at === 1 ? ts : 9) / .6));
-        if (at >= 2) {
-          const p = at === 2 ? eOC(ts / 2.2) : 1, nb = Math.round(405 * p);
-          o += `<g opacity="${f1(eOC((at === 2 ? ts : 9) / .5))}"><text x="1180" y="200" text-anchor="middle" class="lp-big">${nb} milliards</text><text x="1180" y="240" text-anchor="middle" class="lp-cap">de paramètres pour le plus gros Llama 3</text></g>`;
-        }
-        if (at >= 3) {
-          const g = 'kzrf ≈ trö blup ##q mzz ✕ prrt';
-          o += `<g opacity="${f1(eOC(ts / .4))}"><rect x="1240" y="330" width="320" height="86" rx="22" class="lp-bubble"/><text x="1400" y="382" text-anchor="middle" class="lp-noise">${g.split('').map((c, i) => rnd(i + Math.floor(t * 12)) > .5 ? c : '▒').join('').slice(0, 18)}</text></g>`;
-        }
-        ov.innerHTML = o;
-      };
-    },
-    /* 02 · Le troupeau : il imite des milliers de milliards de mots ; ses couleurs se stabilisent. */
-    herd(root, ov) {
-      const herd = [[1000, 610, .78, 11], [1180, 590, .7, 12], [1380, 610, .8, 13]].map(([x, y, s, sd]) => ({ x, y, s, H: horse(root, x, y, s, sd) }));
-      const F = horse(root, 1200, 760, .95, 1);
+    intro: { cams: [{ x: 0, y: -200, z: .62 }], draw(t, at, ts, tin) {
+      const born = eOC(tin / 1.6);
+      return { world: `<g opacity="${f1(born)}" transform="translate(0 ${f1((1 - born) * 30)})">${horseSVG({ age: 0, legs: standing(t, .02), tail: Math.sin(t * 1.5) })}</g>` };
+    } },
+    foal: { cams: [{ x: 20, y: -190, z: 1.25 }, { x: 158, y: -278, z: BRAIN_Z }, { x: 158, y: -278, z: BRAIN_Z }, { x: 120, y: -250, z: 2.4 }], draw(t, at, ts) {
+      const B = SH.brain.foal, op = at >= 1 ? eOC((at === 1 ? ts : 9) / 1.2) : 0;
+      let w = horseSVG({ age: 0, legs: standing(t, at >= 3 ? .06 : .025), tail: Math.sin(t * 1.5) }) + brainSVG(B, op, t, at >= 3 ? 'chaos' : 'random');
+      let o = '';
+      if (at >= 1 && at < 3) o += chip(1150, 250, '1 trait = 1 connexion = 1 paramètre', '', eOC((at === 1 ? ts : 9) / .8));
+      if (at === 2) { const nb = Math.round(405 * eOC(ts / 2.2)); o += `<g opacity="${f1(eOC(ts / .5))}"><text x="1150" y="820" text-anchor="middle" class="lp-big">${nb} milliards</text><text x="1150" y="860" text-anchor="middle" class="lp-cap">de paramètres dans le plus gros Llama 3</text></g>`; }
+      if (at >= 3) { const g = 'kzrf ≈ trö blup ##q mzz ✕ prrt'; o += `<g opacity="${f1(eOC(ts / .4))}"><rect x="1270" y="250" width="320" height="86" rx="22" class="lp-bubble"/><text x="1430" y="302" text-anchor="middle" class="lp-noise">${g.split('').map((ch, i) => rnd(i + Math.floor(t * 12)) > .5 ? ch : '▒').join('').slice(0, 18)}</text></g>`; }
+      return { world: w, over: o };
+    } },
+    herd: { cams: [{ x: 0, y: -210, z: .78 }, { x: 0, y: -210, z: .82 }, { x: 158, y: -278, z: BRAIN_Z }, { x: 0, y: -210, z: .8 }], draw(t, at, ts) {
+      const H = [[-250, -70, 'grey', .62, 0], [40, -95, 'black', .56, 1.3], [330, -75, 'bay', .6, 2.1]];
+      let w = H.map(([x, y, coat, s, ph]) => `<g transform="translate(${x} ${y}) scale(${s})" opacity=".75">${horseSVG({ age: 1, coat, legs: gallop(t * 1.4 + ph), tail: Math.sin(t * 2 + ph) })}</g>`).join('');
+      w += horseSVG({ age: .12, legs: standing(t, .02), tail: Math.sin(t * 1.5) });
+      const mix = at >= 2 ? eOC((at === 2 ? ts : 9) / 4.5) : 0;
+      w += brainSVG(SH.brain.foal, at === 2 ? eOC(ts / 1) : 0, t, 'learn', mix);
       const WORDS = ['dimanche', 'matin', 'la', 'playlist', 'est', 'douce', 'le', 'chat', 'dort', 'sur', 'le', 'tapis', 'il', 'pleut', 'ce', 'soir'];
-      return (t, at, ts) => {
-        herd.forEach((h, i) => { h.H.place(h.x, h.y + Math.sin(t * 2 + i) * 3, h.s); h.H.gray(78); h.H.legs(n => Math.sin(t * 2.4 + i + (n.includes('ront') ? 0 : Math.PI)) * 7); });
-        F.place(1200, 760 + Math.sin(t * 2.2) * 2, .95);
-        F.legs(n => Math.sin(t * 2.4 + (n.includes('ront') ? Math.PI : 0)) * 5);
-        const mix = at >= 2 ? eOC((at === 2 ? ts : 9) / 4) : 0;
-        F.paint(t, mix, .3 * (1 - mix));
-        let o = shadow(1200, 762, 190);
-        if (at >= 1) {
-          WORDS.forEach((w, i) => {
-            const q = ((t * .35 + i / WORDS.length) % 1), x = lerp(900 + (i % 4) * 160, 1230, q), y = lerp(430 + (i % 3) * 30, 620, q * q);
-            o += `<text x="${f1(x)}" y="${f1(y)}" class="lp-word" font-size="${f1(30 - q * 12)}" opacity="${f1(Math.sin(q * Math.PI))}">${w}</text>`;
-          });
-        }
-        if (at >= 3) ['grammaire', 'des faits', 'des styles'].forEach((w, i) => { o += chip(1500, 640 + i * 64, w, 'ok', eOC((ts - i * .25) / .5)); });
-        ov.innerHTML = o;
-      };
-    },
-    /* 03 · Le dressage : des humains comparent deux réponses ; la meilleure est récompensée. */
-    train(root, ov) {
-      const H = horse(root, 1240, 730, 1.1, 1);
-      return (t, at, ts) => {
-        H.place(1240, 730 + Math.sin(t * 2) * 2, 1.1);
-        H.legs(n => Math.sin(t * 2 + (n.includes('ront') ? 0 : Math.PI)) * 3);
-        const boost = at >= 2 ? eOC((at === 2 ? ts : 9) / 1.5) : 0;
-        H.paint(t, 1, 0, 1 + boost * .25);
-        let o = shadow(1240, 732, 230);
-        if (at >= 1) {
-          const a = eOC((at === 1 ? ts : 9) / .6), pulse = (t % 1.6) / 1.6;
-          o += `<g opacity="${f1(a)}"><rect x="900" y="240" width="300" height="120" rx="22" class="lp-card"/><text x="930" y="288" class="lp-cardk">Réponse A</text><text x="930" y="330" class="lp-cardt">Douce et lumineuse.</text>`
-            + `<rect x="1240" y="240" width="300" height="120" rx="22" class="lp-card dim"/><text x="1270" y="288" class="lp-cardk">Réponse B</text><text x="1270" y="330" class="lp-cardt">Le frigo est plein.</text>`
-            + `<circle cx="1190" cy="250" r="26" class="lp-ok"/><text x="1190" y="260" text-anchor="middle" class="lp-oktxt">✓</text>`
-            + `<circle cx="1445" cy="470" r="${f1(30 + pulse * 90)}" class="lp-ring" opacity="${f1(1 - pulse)}"/></g>`;
-        }
-        if (at >= 2) o += chip(1040, 470, 'Il suit la consigne', 'ok', boost);
-        ov.innerHTML = o;
-      };
-    },
-    /* 04 · Le cheval de course : il galope ; ses poids sont figés ; personne ne sait lire sa tête. */
-    race(root, ov) {
-      const H = horse(root, 1200, 720, 1.25, 1);
-      return (t, at, ts) => {
-        const ph = t * 7;
-        H.place(1200, 720 - Math.abs(Math.sin(ph)) * 18, 1.25, Math.sin(ph) * 3);
-        H.legs(n => ({ front: Math.sin(ph) * 32, farFront: Math.sin(ph + .5) * 32, hind: -Math.sin(ph + .3) * 30, farHind: -Math.sin(ph + .8) * 30 })[n]);
-        H.paint(t, 1, 0, 1.15);
-        let o = shadow(1200, 722, 230 - Math.abs(Math.sin(ph)) * 30);
-        for (let i = 0; i < 14; i++) { const x = 1600 - ((t * 900 + i * 140) % 1700), y = 560 + rnd(i) * 200; if (x < 840) continue; o += `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x + 90 + rnd(i + 3) * 120)}" y2="${f1(y)}" class="lp-speed"/>`; }
-        for (let i = 0; i < 8; i++) { const q = ((t * 1.4 + i / 8) % 1), x = 960 - q * 260, y = 722 - q * 40 - rnd(i) * 30; o += `<circle cx="${f1(x)}" cy="${f1(y)}" r="${f1(6 + q * 14)}" class="lp-dust" opacity="${f1(.5 * (1 - q))}"/>`; }
-        if (at >= 1) o += `<g opacity="${f1(eOC((at === 1 ? ts : 9) / .5))}">${chip(1200, 250, '🔒  Poids figés : il n’apprend plus en courant', '')}</g>`;
-        if (at >= 2) { const a = eOC(ts / .5); o += `<g opacity="${f1(a)}"><circle cx="1470" cy="330" r="44" class="lp-q"/><text x="1470" y="348" text-anchor="middle" class="lp-qtxt">?</text></g>`; }
-        ov.innerHTML = o;
-      };
-    }
+      if (at >= 1 && at !== 2) WORDS.forEach((wd, i) => {
+        const q = ((t * .32 + i / WORDS.length) % 1), x = lerp(-330 + (i % 4) * 220, 158, q), y = lerp(-310 - (i % 3) * 30, -280, q);
+        w += `<text x="${f1(x)}" y="${f1(y)}" class="lp-word" font-size="${f1(26 - q * 10)}" opacity="${f1(Math.sin(q * Math.PI))}">${wd}</text>`;
+      });
+      let o = '';
+      if (at === 2) o += chip(1150, 250, 'Chaque erreur ajuste les connexions', '', eOC(ts / .8));
+      if (at >= 3) ['grammaire', 'des faits', 'des styles'].forEach((wd, i) => { o += chip(930 + i * 220, 820, wd, 'ok', eOC((ts - i * .25) / .5)); });
+      return { world: w, over: o };
+    } },
+    train: { cams: [{ x: 30, y: -205, z: 1.1 }, { x: 30, y: -205, z: 1.1 }, { x: 186, y: -296, z: 4.2 }], draw(t, at, ts, tin) {
+      const age = eOC(tin / 2.2);
+      const B = L2(SH.brain.foal, SH.brain.adult, age);
+      let w = horseSVG({ age, legs: standing(t, .015), tail: Math.sin(t * 1.5) });
+      if (at >= 1) { const p = (t % 1.6) / 1.6; w += `<circle cx="${f1(B[0])}" cy="${f1(B[1])}" r="${f1(20 + p * 60)}" fill="none" stroke="#C8F542" stroke-width="3" opacity="${f1(1 - p)}"/>`; }
+      w += brainSVG(B, at >= 2 ? eOC(ts / 1) : 0, t, 'reward');
+      let o = '';
+      if (at === 1) {
+        const a = eOC(ts / .6);
+        o += `<g opacity="${f1(a)}"><rect x="830" y="190" width="300" height="120" rx="22" class="lp-card"/><text x="860" y="238" class="lp-cardk">Réponse A</text><text x="860" y="280" class="lp-cardt">Douce et lumineuse.</text>`
+          + `<rect x="1170" y="190" width="300" height="120" rx="22" class="lp-card dim"/><text x="1200" y="238" class="lp-cardk">Réponse B</text><text x="1200" y="280" class="lp-cardt">Le frigo est plein.</text>`
+          + `<circle cx="1120" cy="200" r="26" class="lp-ok"/><text x="1120" y="210" text-anchor="middle" class="lp-oktxt">✓</text></g>`;
+      }
+      if (at >= 2) o += chip(1150, 250, 'Il suit la consigne', 'ok', eOC(ts / .6));
+      return { world: w, over: o };
+    } },
+    race: { cams: [{ x: 40, y: -200, z: 1.05 }, { x: 40, y: -200, z: 1.05 }, { x: 186, y: -296, z: 4.2 }], draw(t, at, ts) {
+      const ph = t * 7.5, bob = -Math.abs(Math.sin(ph)) * 16;
+      let w = '';
+      for (let i = 0; i < 16; i++) { const x = 700 - ((t * 900 + i * 160) % 1700), y = -10 - rnd(i) * 260; w += `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x + 80 + rnd(i + 3) * 120)}" y2="${f1(y)}" class="lp-speed"/>`; }
+      for (let i = 0; i < 8; i++) { const q = ((t * 1.4 + i / 8) % 1); w += `<circle cx="${f1(-170 - q * 260)}" cy="${f1(-6 - q * 40 - rnd(i) * 30)}" r="${f1(6 + q * 14)}" class="lp-dust" opacity="${f1(.5 * (1 - q))}"/>`; }
+      w += `<g transform="translate(0 ${f1(bob)}) rotate(${f1(Math.sin(ph) * 2.5)} 0 -170)">${horseSVG({ age: 1, legs: gallop(ph), tail: Math.sin(ph) * .8 + .8 })}`;
+      w += brainSVG(SH.brain.adult, at >= 1 ? eOC((at === 1 ? ts : 9) / 1) : 0, t, at >= 2 ? 'dark' : 'frozen') + '</g>';
+      let o = '';
+      if (at >= 1) o += chip(1150, 250, '🔒  Poids figés : il n’apprend plus en courant', '', eOC((at === 1 ? ts : 9) / .5));
+      if (at >= 2) o += `<g opacity="${f1(eOC(ts / .5))}"><circle cx="1150" cy="760" r="46" class="lp-q"/><text x="1150" y="778" text-anchor="middle" class="lp-qtxt">?</text></g>`;
+      return { world: w, over: o };
+    } }
   };
 
   scenes.forEach(slide => {
-    const svg = slide.querySelector('.hz-svg'), make = SCENES[slide.dataset.scene];
-    if (!svg || !make) return;
-    const root = document.createElementNS(NS, 'g'), ov = document.createElementNS(NS, 'g');
-    svg.appendChild(root); svg.appendChild(ov);
-    const draw = make(root, ov);
-    let raf = null, tStep = 0, at = -1;
+    const svg = slide.querySelector('.hz-svg'), S = SCENES[slide.dataset.scene];
+    if (!svg || !S) return;
+    svg.innerHTML = DEFS + `<circle cx="${SX}" cy="${SY}" r="620" fill="url(#hzGlow)"/><g class="hz-world"></g><g class="hz-over"></g>`;
+    const world = svg.querySelector('.hz-world'), over = svg.querySelector('.hz-over');
+    let raf = null, tStep = 0, tIn = 0, at = -1, fresh = true;
     function frame(now) {
       raf = null;
       if (!slide.classList.contains('active')) return;
-      const t = now / 1000;
-      draw(reduce ? 30 : t, at, reduce ? 30 : t - tStep);
+      const t = now / 1000, target = S.cams[Math.min(Math.max(at, 0), S.cams.length - 1)];
+      stepCam(target, t, reduce || fresh); fresh = false;
+      const r = S.draw(reduce ? 30 : t, at, reduce ? 30 : t - tStep, reduce ? 30 : t - tIn);
+      world.setAttribute('transform', camT());
+      world.innerHTML = ground() + r.world;
+      over.innerHTML = r.over || '';
       if (!reduce) raf = requestAnimationFrame(frame);
     }
     function sync() {
       const n = parseInt(slide.dataset.at || '0', 10) || 0, now = performance.now() / 1000;
       if (slide.classList.contains('active')) {
+        if (at === -1) { tIn = now; lastT = now; fresh = !cam.init || !slide.previousElementSibling?.classList.contains('hz-scene') && !slide.nextElementSibling?.classList.contains('hz-scene'); }
         if (n !== at) { at = n; tStep = now; }
         if (!raf) raf = requestAnimationFrame(frame);
       } else { at = -1; }
     }
     new MutationObserver(sync).observe(slide, { attributes: true, attributeFilter: ['class', 'data-at'] });
-    sync(); draw(0, 0, 0);
+    sync();
   });
 })();
 </script>
