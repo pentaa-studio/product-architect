@@ -9,7 +9,7 @@ const VOTE = "https://music-moods-vote.vercel.app";
 const nextConfig: NextConfig = {
   async rewrites() {
     return [
-      { source: "/:room(s1|s2|s3)", destination: `${VOTE}/:room` },
+      { source: "/:room(s1|s2|s3|session)", destination: `${VOTE}/:room` },
       { source: "/presentateur", destination: `${VOTE}/presentateur` },
       { source: "/animateur", destination: `${VOTE}/animateur` },
       { source: "/accueil", destination: `${VOTE}/accueil` },
