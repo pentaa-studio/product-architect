@@ -2,9 +2,14 @@
    [durée prévue en minutes, consigne, consigne, …]
    Le nombre de clics de chaque slide est lu dans le deck : inutile de le noter ici. */
 window.NOTES = {
+  bienvenue: [
+    [0.5, "Accueil. Laisse le titre le temps que tout le monde arrive."],
+    [2, "Une minute de présentation, pas plus.", "Le QR code mène à ton site : laisse-le 10 secondes à l'écran."],
+    [3, "Un clic par carte : le direct, les séances, le code.", "Clic 4 : fais-les ouvrir leur espace maintenant, avec le code reçu. Attends que chacun soit entré."],
+    [2, "Un clic par séance.", "Clic 4 : le lien du téléphone. Vérifie que chacun l'a ouvert."],
+  ],
   s1: [
     [1, "Accueille pendant que les gens arrivent.", "Demande de couper les micros et d'ouvrir benjamin.arthuys.com/session sur leur ordinateur."],
-    [2, "Une minute de présentation, pas plus.", "Le QR code mène à ton site : laisse-le 10 secondes à l'écran."],
     [2, "Vote : ouvre « D'où partez-vous ? » dans le panneau Vote.", "Laisse 90 secondes, puis commente les résultats sur l'écran animateur.", "Ferme le vote avant de passer."],
     [2, "Vote : ouvre le nuage « En un mot… ».", "90 secondes, commente deux ou trois mots, puis ferme."],
     [4, "Laisse l'animation dérouler : 80 ans d'interfaces, de la carte perforée à la conversation.", "Le message : avant on apprenait la langue des machines, maintenant elles apprennent la nôtre."],
