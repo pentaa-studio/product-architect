@@ -3,138 +3,217 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Music Moods · Accueil formateur</title>
+<title>Accueil formateur · Benjamin Arthuys</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abel&family=Anonymous+Pro:wght@400;700&family=Figtree:wght@400;500;600;700;800&display=swap">
-<link rel="stylesheet" href="/style.css">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap">
 <style>
+/* Le style du site : un carnet. Papier blanc cassé, encre douce, un seul accent. */
+:root{--bone:#fafaf7;--paper:#f3f2ee;--line:#e4e2dc;--ink:#1c1c1a;--mist:#74726c;--morpho:#3e4c8a;--warn:#a2352f}
+*{box-sizing:border-box}
 [hidden]{display:none!important}
-body{min-height:100vh}
-.wrap{position:relative;z-index:1;max-width:1180px;margin:0 auto;padding:40px 28px 80px;display:grid;gap:44px}
-header{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap}
-header .grow{flex:1}
-h1{font-size:clamp(38px,5vw,60px);line-height:1;margin:6px 0 0;font-weight:800;letter-spacing:-.02em}
-h2{font-size:26px;margin:0;font-weight:800}
-.lbl{font-family:"Anonymous Pro",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
-.btn{display:inline-flex;align-items:center;gap:8px;padding:9px 16px;border-radius:99px;border:1px solid var(--line);background:var(--night2);font-weight:700;font-size:14px;color:var(--bone);text-decoration:none;white-space:nowrap}
-.btn:hover{border-color:var(--mist)}
-.btn.pri{background:var(--imago);border-color:var(--imago);color:var(--night)}
-.btn.sm{padding:6px 12px;font-size:12px}
-.btn.warn{color:#ff8a8a}
-.sec{display:grid;gap:18px}
-.sec-h{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
-.sec-h p{margin:0;color:var(--mist)}
-.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:18px}
-.card{border:1px solid var(--line);border-radius:20px;background:var(--night2);padding:20px;display:grid;gap:14px;align-content:start}
-.ses .pic{margin:-20px -20px 0;aspect-ratio:16/8;overflow:hidden;border-radius:20px 20px 0 0;background:#f7f1e8}
-.ses .pic img{width:100%;height:100%;object-fit:cover;display:block}
-.ses h3{margin:0;font-size:20px;line-height:1.2}
-.kpis{display:flex;gap:18px;flex-wrap:wrap}
-.kpi b{display:block;font-size:26px;font-weight:800}
-.kpi span{font-size:12px;color:var(--mist)}
-.acts{display:flex;gap:8px;flex-wrap:wrap}
-.toggle{display:flex;align-items:center;gap:10px;font-size:14px;font-weight:600;cursor:pointer;user-select:none}
-.toggle input{appearance:none;width:42px;height:24px;border-radius:99px;background:var(--line);position:relative;cursor:pointer;transition:background .2s;margin:0;flex:none}
-.toggle input:after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:var(--bone);transition:transform .2s}
-.toggle input:checked{background:var(--imago)}
-.toggle input:checked:after{transform:translateX(18px);background:var(--night)}
-details{border-top:1px solid var(--line);padding-top:12px}
-summary{cursor:pointer;font-weight:700;font-size:14px;color:var(--imago)}
-.res{display:grid;gap:18px;margin-top:14px}
-.act h4{margin:0 0 8px;font-size:14px}
-.act .meta{font-size:12px;color:var(--mist);font-weight:500}
-.q{font-size:13px;color:var(--mist);margin:8px 0 4px}
-.bar{display:grid;grid-template-columns:120px 1fr 30px;gap:8px;align-items:center;font-size:12px;margin:3px 0}
-.bar i{height:8px;border-radius:4px;background:var(--line);overflow:hidden;display:block}
-.bar i b{display:block;height:100%;background:var(--iri)}
-.chips{display:flex;flex-wrap:wrap;gap:6px}
-.chip{font-size:12px;padding:4px 10px;border-radius:99px;background:var(--night);border:1px solid var(--line)}
-.chip em{font-style:normal;color:var(--imago);margin-left:4px}
-.empty{font-size:13px;color:var(--mist)}
+html{background:var(--bone);color:var(--ink);-webkit-text-size-adjust:100%}
+body{margin:0;font-family:Inter,system-ui,sans-serif;font-feature-settings:"ss01","cv11";-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+::selection{background:color-mix(in oklab,var(--morpho) 18%,transparent)}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer;background:none;border:0;padding:0}
+button:disabled{opacity:.3;cursor:default}
+.wrap{max-width:1040px;margin:0 auto;padding:0 24px}
+@media (min-width:640px){.wrap{padding:0 40px}}
+.label{font-size:.8125rem;letter-spacing:.01em;color:var(--mist);margin:0;font-weight:400}
+.mist{color:var(--mist)}
+.link{text-decoration:underline;text-decoration-color:color-mix(in oklab,currentColor 25%,transparent);text-decoration-thickness:1px;text-underline-offset:.22em;transition:text-decoration-color .3s,color .3s}
+.link:hover{color:var(--morpho);text-decoration-color:currentColor}
+.pill{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:9px 18px;font-size:.9375rem;transition:background .2s,color .2s;white-space:nowrap}
+.pill:hover{background:var(--ink);color:var(--bone)}
+.pill.full{background:var(--ink);color:var(--bone)}
+.pill.full:hover{background:var(--morpho);border-color:var(--morpho)}
+
+header.site{display:flex;flex-direction:column;gap:12px;padding-top:32px;padding-bottom:16px}
+header.site nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.9375rem;color:var(--mist)}
+header.site nav a,header.site nav button{transition:color .2s;color:var(--mist);font-size:.9375rem}
+header.site nav a:hover,header.site nav button:hover{color:var(--ink)}
+@media (min-width:640px){header.site{flex-direction:row;align-items:baseline;justify-content:space-between;padding-top:40px}}
+.brand{font-weight:500;letter-spacing:-.01em}
+
+.hero{padding:64px 0 72px}
+@media (min-width:768px){.hero{padding:104px 0 96px}}
+.grid{display:grid;gap:24px}
+@media (min-width:768px){.grid{grid-template-columns:180px 1fr;gap:48px}}
+h1{font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.25;font-weight:300;letter-spacing:-.02em;margin:0;max-width:680px}
+.lede{margin:24px 0 0;font-size:1.125rem;line-height:1.65;color:var(--mist);max-width:640px}
+section.sec{border-top:1px solid var(--line);padding:64px 0}
+@media (min-width:768px){section.sec{padding:88px 0}}
+.col{max-width:720px}
+.big{font-size:1.25rem;line-height:1.6;letter-spacing:-.01em;margin:0}
+.sub{margin:12px 0 0;line-height:1.65;color:var(--mist)}
+
+/* Séances */
+.ses{border-top:1px solid var(--line);padding:32px 0;display:grid;grid-template-columns:128px 1fr;gap:24px}
+.ses:first-of-type{margin-top:36px}
+.ses:last-of-type{border-bottom:1px solid var(--line)}
+.ses .pic{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--paper)}
+.ses .pic img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.75)}
+.ses h3{margin:6px 0 0;font-size:1.25rem;font-weight:400;line-height:1.35;letter-spacing:-.01em}
+.nums{margin:10px 0 0;font-size:.9375rem;color:var(--mist);font-variant-numeric:tabular-nums}
+.nums b{color:var(--ink);font-weight:500}
+.acts{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:.9375rem}
+@media (max-width:640px){.ses{grid-template-columns:1fr}.ses .pic{max-width:200px}}
+
+.toggle{display:inline-flex;align-items:center;gap:10px;font-size:.9375rem;cursor:pointer;user-select:none;margin-top:18px}
+.toggle input{appearance:none;width:34px;height:20px;border-radius:99px;border:1px solid var(--line);background:var(--paper);position:relative;cursor:pointer;transition:background .2s,border-color .2s;margin:0;flex:none}
+.toggle input:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--mist);transition:transform .2s,background .2s}
+.toggle input:checked{background:var(--morpho);border-color:var(--morpho)}
+.toggle input:checked:after{transform:translateX(14px);background:var(--bone)}
+
+details{margin-top:18px}
+summary{cursor:pointer;font-size:.9375rem;color:var(--mist);list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:before{content:"+ ";}
+details[open] summary:before{content:"− "}
+summary:hover{color:var(--ink)}
+.res{display:grid;gap:28px;margin-top:22px;padding-left:20px;border-left:1px solid var(--line)}
+.act h4{margin:0;font-size:1rem;font-weight:500}
+.act .meta{color:var(--mist);font-weight:400}
+.q{font-size:.875rem;color:var(--mist);margin:12px 0 6px}
+.q b{color:var(--ink);font-weight:500}
+.bar{display:grid;grid-template-columns:150px 1fr 40px;gap:12px;align-items:center;font-size:.875rem;margin:4px 0;font-variant-numeric:tabular-nums}
+.bar i{height:4px;border-radius:2px;background:var(--line);overflow:hidden;display:block}
+.bar i b{display:block;height:100%;background:var(--morpho)}
+.bar span:last-child{text-align:right;color:var(--mist)}
+.chips{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9375rem;margin-top:8px}
+.chip em{font-style:normal;color:var(--mist);margin-left:4px;font-size:.8125rem}
+.empty{color:var(--mist);font-style:italic;margin:8px 0 0}
+.names{line-height:1.7;margin:8px 0 0}
+@media (max-width:640px){.bar{grid-template-columns:90px 1fr 36px}}
+
+/* Espace apprenants */
+.cols2{display:grid;gap:40px;margin-top:36px}
+@media (min-width:900px){.cols2{grid-template-columns:1fr 1fr}}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-input[type=text],input[type=url],input[type=password],textarea,select{background:var(--night);border:1px solid var(--line);color:var(--bone);border-radius:12px;padding:10px 14px;font:inherit;font-size:15px;min-width:0}
-textarea{resize:vertical;min-height:70px}
-input:focus,textarea:focus,select:focus{outline:2px solid var(--violet);outline-offset:1px}
-.code{font-family:"Anonymous Pro",monospace;font-size:28px;font-weight:700;letter-spacing:.12em;width:230px;text-transform:uppercase}
-.share{font-family:"Anonymous Pro",monospace;font-size:13px;background:var(--night);border:1px dashed var(--line);border-radius:12px;padding:12px 14px;white-space:pre-wrap;color:var(--bone)}
-.rs{display:grid;gap:10px}
-.r{display:grid;grid-template-columns:1fr auto;gap:12px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--night)}
-.r.off{opacity:.55}
-.r b{font-size:15px}
-.r p{margin:4px 0 0;font-size:13px;color:var(--mist)}
-.r a{color:var(--jazz);font-size:12px;word-break:break-all}
-.tag{font-family:"Anonymous Pro",monospace;font-size:11px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:99px;border:1px solid var(--line);color:var(--mist);margin-left:8px}
-form.add{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.code{background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 2px;font-size:1.5rem;font-weight:300;letter-spacing:.12em;text-transform:uppercase;width:240px;border-radius:0}
+.code:focus{outline:none;border-bottom-color:var(--morpho)}
+.share{margin:12px 0 0;font-size:.9375rem;line-height:1.65;white-space:pre-wrap;background:var(--paper);border-radius:6px;padding:18px 20px}
+
+/* Contenus */
+.rs{margin-top:36px;border-top:1px solid var(--line)}
+.r{display:grid;grid-template-columns:1fr auto;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
+.r.off{opacity:.45}
+.r h3{margin:6px 0 0;font-size:1.125rem;font-weight:400;line-height:1.4}
+.r p{margin:6px 0 0;color:var(--mist);line-height:1.6}
+.r a.u{display:inline-block;margin-top:6px;font-size:.8125rem;color:var(--morpho);word-break:break-all}
+.ctl{display:flex;align-items:center;gap:14px;font-size:.875rem;color:var(--mist)}
+.ctl .toggle{margin:0}
+.ctl button{color:var(--mist);transition:color .2s}
+.ctl button:hover:not(:disabled){color:var(--ink)}
+.ctl button.warn:hover{color:var(--warn)}
+form.add{margin-top:40px;display:grid;gap:18px;grid-template-columns:1fr 1fr}
 form.add .full{grid-column:1/-1}
-.login{max-width:420px;margin:12vh auto 0;display:grid;gap:14px}
-.login input{font-size:18px;padding:14px 16px}
-.err{color:#ff8a8a;font-size:14px;min-height:1em;margin:0}
-.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--imago);color:var(--night);font-weight:800;padding:10px 18px;border-radius:99px;z-index:9;opacity:0;transition:opacity .3s;pointer-events:none}
+form.add input,form.add textarea,form.add select{background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 2px;font-size:1rem;border-radius:0;min-width:0}
+form.add select{cursor:pointer}
+form.add textarea{resize:vertical;min-height:64px}
+form.add input:focus,form.add textarea:focus,form.add select:focus{outline:none;border-bottom-color:var(--ink)}
+@media (max-width:640px){form.add{grid-template-columns:1fr}}
+
+.login{margin-top:40px;display:flex;gap:12px;flex-wrap:wrap;max-width:440px}
+.login input{flex:1;min-width:200px;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:10px 2px;font-size:1.125rem;border-radius:0}
+.login input:focus{outline:none;border-bottom-color:var(--morpho)}
+.err{margin:14px 0 0;font-size:.9375rem;color:var(--warn);min-height:1.2em}
+
+footer.site{margin-top:64px}
+footer.site .in{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding:40px 0;font-size:.875rem;color:var(--mist)}
+footer.site .in div{display:flex;gap:20px}
+footer.site a:hover{color:var(--ink)}
+@media (min-width:640px){footer.site .in{flex-direction:row;justify-content:space-between}}
+.toast{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);background:var(--ink);color:var(--bone);font-size:.9375rem;padding:10px 18px;border-radius:99px;z-index:9;opacity:0;transition:opacity .3s;pointer-events:none}
 .toast.on{opacity:1}
-.names{font-size:13px;color:var(--mist);line-height:1.6}
-@media (max-width:640px){form.add{grid-template-columns:1fr}.bar{grid-template-columns:90px 1fr 26px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div class="grain"></div>
 
-<form class="login card" id="login" hidden>
-  <span class="lbl">Music Moods · Formateur</span>
-  <h1 style="font-size:40px">Bonjour Benjamin</h1>
-  <input type="password" id="pass" placeholder="Mot de passe" autocomplete="current-password" required>
-  <button class="btn pri" type="submit" style="justify-content:center">Entrer</button>
-  <p class="err" id="lerr"></p>
-</form>
+<header class="site wrap">
+  <a class="brand" href="/">Benjamin Arthuys</a>
+  <nav><a href="/espace" target="_blank">Espace apprenants ↗</a><a href="/session" target="_blank">Le direct ↗</a><button id="out" hidden>Se déconnecter</button></nav>
+</header>
 
-<main class="wrap" id="app" hidden>
-  <header>
-    <div class="grow">
-      <span class="lbl">Music Moods · Copiloter un produit IA</span>
-      <h1>Ton <span class="iri">accueil</span></h1>
-    </div>
-    <a class="btn" href="/espace" target="_blank">Voir l'espace apprenants ↗</a>
-    <button class="btn" id="out">Se déconnecter</button>
-  </header>
-
-  <section class="sec">
-    <div class="sec-h"><h2>Les séances</h2><p>Présenter, animer, revoir les résultats. L'interrupteur publie la séance dans l'espace apprenants.</p></div>
-    <div class="grid3" id="sessions"></div>
-  </section>
-
-  <section class="sec">
-    <div class="sec-h"><h2>L'espace apprenants</h2><p>Un code commun pour toute la promo.</p></div>
-    <div class="grid3">
-      <div class="card">
-        <span class="lbl">Code d'accès</span>
-        <div class="row"><input type="text" class="code" id="code" maxlength="24" spellcheck="false"><button class="btn pri" id="saveCode">Enregistrer</button></div>
-        <p class="empty" style="margin:0">Changer le code déconnecte tout le monde : chacun devra saisir le nouveau.</p>
-      </div>
-      <div class="card">
-        <span class="lbl">Message à envoyer</span>
-        <div class="share" id="share"></div>
-        <div><button class="btn" id="copy">Copier le message</button></div>
+<main class="wrap">
+  <section class="hero">
+    <div class="grid">
+      <p class="label" style="padding-top:6px">Formateur</p>
+      <div>
+        <h1 id="hello">Bonjour Benjamin.</h1>
+        <p class="lede">Copiloter un produit IA. Tes séances, leurs résultats, l'espace de la promo et les contenus que tu leur partages.</p>
+        <form class="login" id="login" hidden>
+          <input type="password" id="pass" placeholder="Mot de passe" autocomplete="current-password" required aria-label="Mot de passe">
+          <button class="pill" type="submit">Entrer</button>
+        </form>
+        <p class="err" id="lerr"></p>
       </div>
     </div>
   </section>
 
-  <section class="sec">
-    <div class="sec-h"><h2>Les contenus bonus</h2><p>Articles, vidéos, outils, templates : ce que tu ajoutes ici apparaît chez eux.</p></div>
-    <div class="grid3" style="grid-template-columns:1.3fr 1fr">
-      <div class="card"><span class="lbl">En ligne</span><div class="rs" id="rs"></div></div>
-      <form class="card add" id="add">
-        <span class="lbl full">Ajouter un contenu</span>
-        <input class="full" type="text" name="title" placeholder="Titre" required maxlength="120">
-        <textarea class="full" name="desc" placeholder="Pourquoi le lire, en une ou deux phrases" maxlength="400"></textarea>
-        <input class="full" type="url" name="url" placeholder="https://…" required>
-        <select name="kind"><option>Article</option><option>Vidéo</option><option>Outil</option><option>Template</option><option>Podcast</option><option>Livre</option></select>
-        <select name="session"><option value="">Toutes les séances</option><option value="s1">Séance 1</option><option value="s2">Séance 2</option><option value="s3">Séance 3</option></select>
-        <button class="btn pri full" type="submit" style="justify-content:center">Publier pour les apprenants</button>
-        <p class="err full" id="aerr"></p>
-      </form>
-    </div>
-  </section>
+  <div id="app" hidden>
+    <section class="sec">
+      <div class="grid">
+        <h2 class="label" style="padding-top:4px">Les séances</h2>
+        <div class="col">
+          <p class="big">Présenter, animer, relire.</p>
+          <p class="sub">L'interrupteur rend les slides d'une séance visibles dans l'espace apprenants.</p>
+          <div id="sessions"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="grid">
+        <h2 class="label" style="padding-top:4px">L'espace apprenants</h2>
+        <div class="col">
+          <p class="big">Un code commun pour toute la promo.</p>
+          <p class="sub">Changer le code déconnecte tout le monde : chacun devra saisir le nouveau.</p>
+          <div class="cols2">
+            <div>
+              <p class="label">Code d'accès</p>
+              <div class="row" style="margin-top:8px"><input type="text" class="code" id="code" maxlength="24" spellcheck="false" aria-label="Code d'accès"><button class="pill" id="saveCode">Enregistrer</button></div>
+            </div>
+            <div>
+              <p class="label">Message à envoyer</p>
+              <div class="share" id="share"></div>
+              <p style="margin:12px 0 0"><button class="link" id="copy">Copier le message</button></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="grid">
+        <h2 class="label" style="padding-top:4px">Les contenus bonus</h2>
+        <div class="col">
+          <p class="big">Ce que tu leur partages.</p>
+          <p class="sub">Articles, vidéos, outils, modèles : ils apparaissent dans leur espace, dans cet ordre.</p>
+          <div class="rs" id="rs"></div>
+          <form class="add" id="add">
+            <p class="label full">Ajouter un contenu</p>
+            <input class="full" type="text" name="title" placeholder="Titre" required maxlength="120">
+            <textarea class="full" name="desc" placeholder="Pourquoi le lire, en une ou deux phrases" maxlength="400"></textarea>
+            <input class="full" type="url" name="url" placeholder="https://…" required>
+            <select name="kind" aria-label="Type"><option>Article</option><option>Vidéo</option><option>Outil</option><option>Template</option><option>Podcast</option><option>Livre</option></select>
+            <select name="session" aria-label="Séance"><option value="">Toutes les séances</option><option value="s1">Séance 1</option><option value="s2">Séance 2</option><option value="s3">Séance 3</option></select>
+            <div class="full"><button class="pill full" type="submit">Publier pour les apprenants</button></div>
+            <p class="err full" id="aerr"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </div>
 </main>
+
+<footer class="site wrap">
+  <div class="in"><p style="margin:0">Benjamin Arthuys · Pays Basque · Formation Maestro PM × IA</p><div><a href="/">Le site</a><a href="/espace" target="_blank">L'espace apprenants</a></div></div>
+</footer>
 <div class="toast" id="toast"></div>
 
 <script>
@@ -142,6 +221,7 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PICS={s1:'contexte',s2:'chaine',s3:'promesse'};
 const KINDS={poll:'Sondage',word:'Nuage de mots',quiz:'QCM'};
+{const h=new Date().getHours();document.getElementById('hello').textContent=(h<5||h>=18?'Bonsoir':'Bonjour')+' Benjamin.'}
 let D=null;
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
 const when=t=>t?new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'pas encore';
@@ -154,49 +234,49 @@ function actHtml(a){
   if(!a.n) b='<p class="empty">Aucune réponse.</p>';
   else if(a.kind==='poll') b=a.questions.map(q=>{const t=q.counts.reduce((x,y)=>x+y,0)||1;return `<p class="q">${esc(q.q)}</p>`+q.o.map((o,i)=>`<div class="bar"><span>${esc(o)}</span><i><b style="width:${Math.round(q.counts[i]/t*100)}%"></b></i><span>${q.counts[i]}</span></div>`).join('')}).join('');
   else if(a.kind==='word') b=`<div class="chips">${a.words.map(w=>`<span class="chip">${esc(w.w)}<em>${w.n}</em></span>`).join('')}</div>`;
-  else if(a.kind==='quiz') b=`<p class="q">Moyenne : <b style="color:var(--bone)">${a.avg==null?'–':a.avg.toFixed(1)} / ${a.total}</b> · ${a.done} copies complètes</p>
+  else if(a.kind==='quiz') b=`<p class="q">Moyenne : <b>${a.avg==null?'–':a.avg.toFixed(1)} / ${a.total}</b> · ${a.done} copies complètes</p>
     <div class="chips">${a.top.map((p,i)=>`<span class="chip">${i+1}. ${esc(p.name)}<em>${p.score}</em></span>`).join('')}</div>
     <p class="q">Taux de bonnes réponses par question</p>${a.perQ.map((p,i)=>`<div class="bar" title="${esc(p.q)}"><span>Q${i+1}</span><i><b style="width:${p.rate==null?0:Math.round(p.rate*100)}%"></b></i><span>${p.rate==null?'–':Math.round(p.rate*100)+'%'}</span></div>`).join('')}`;
   return `<div class="act"><h4>${esc(a.title)} <span class="meta">· ${KINDS[a.kind]} · ${a.n} réponse${a.n>1?'s':''}</span></h4>${b}</div>`;
 }
 function render(){
   const c=D.config;
-  $('#sessions').innerHTML=D.sessions.map(s=>`<article class="card ses">
+  $('#sessions').innerHTML=D.sessions.map(s=>{const q=s.acts.find(a=>a.kind==='quiz');const n=s.acts.reduce((x,a)=>x+a.n,0);return `<article class="ses">
     <div class="pic"><img src="/deck/img/${PICS[s.id]||'promesse'}.jpg" alt=""></div>
-    <span class="lbl">${s.id.toUpperCase()} · dernière activité : ${when(s.last||s.lastSlide)}</span>
-    <h3>${esc(s.title)}</h3>
-    <div class="kpis"><div class="kpi"><b>${s.names.length}</b><span>participants</span></div>
-      <div class="kpi"><b>${s.acts.reduce((x,a)=>x+a.n,0)}</b><span>réponses</span></div>
-      ${(q=>q&&q.avg!=null?`<div class="kpi"><b>${q.avg.toFixed(1)}<small style="font-size:14px;color:var(--mist)">/${q.total}</small></b><span>au QCM</span></div>`:'')(s.acts.find(a=>a.kind==='quiz'))}</div>
-    <div class="acts">
-      <a class="btn sm pri" href="/presentateur?r=${s.id}" target="_blank">Présenter</a>
-      <a class="btn sm" href="/animateur?r=${s.id}" target="_blank">Animer les votes</a>
-      <a class="btn sm" href="/deck/${s.id}.html" target="_blank">Le deck</a>
-      <a class="btn sm" href="/${s.id}" target="_blank">Vue apprenant</a>
+    <div>
+      <p class="label">Séance ${s.id.slice(1)} · dernière activité : ${when(s.last||s.lastSlide)}</p>
+      <h3>${esc(s.title.split(' · ').slice(1).join(' · ')||s.title)}</h3>
+      <p class="nums"><b>${s.names.length}</b> participant${s.names.length>1?'s':''} · <b>${n}</b> réponse${n>1?'s':''}${q&&q.avg!=null?` · <b>${q.avg.toFixed(1).replace('.',',')}</b>/${q.total} au QCM`:''}</p>
+      <div class="acts">
+        <a class="pill" href="/presentateur?r=${s.id}" target="_blank">Présenter</a>
+        <a class="link" href="/animateur?r=${s.id}" target="_blank">Animer les votes</a>
+        <a class="link" href="/deck/${s.id}.html" target="_blank">Le deck</a>
+        <a class="link" href="/${s.id}" target="_blank">Vue apprenant</a>
+      </div>
+      <label class="toggle"><input type="checkbox" data-pub="${s.id}" ${c.published[s.id]?'checked':''}> Visible dans l'espace apprenants</label>
+      <details><summary>Résultats et participants</summary><div class="res">
+        ${s.acts.map(actHtml).join('')}
+        <div class="act"><h4>Participants</h4><p class="names">${s.names.length?s.names.map(esc).join(', '):'<span class="mist">Personne encore.</span>'}</p></div>
+      </div></details>
     </div>
-    <label class="toggle"><input type="checkbox" data-pub="${s.id}" ${c.published[s.id]?'checked':''}> Slides visibles dans l'espace apprenants</label>
-    <details><summary>Résultats et participants</summary><div class="res">
-      ${s.acts.map(actHtml).join('')}
-      <div class="act"><h4>Participants</h4><p class="names">${s.names.length?s.names.map(esc).join(', '):'Personne encore.'}</p></div>
-    </div></details>
-  </article>`).join('');
+  </article>`}).join('');
   if(document.activeElement!==$('#code')) $('#code').value=c.code;
   $('#share').textContent=`Bonjour à tous,\n\nVotre espace Music Moods est ouvert : vous y retrouvez les slides des séances et des contenus pour aller plus loin.\n\n${location.origin}/espace\nCode d'accès : ${c.code}\n\nPendant les séances, une seule adresse pour suivre et voter :\n${location.origin}/session\n\nBenjamin`;
   const rs=c.resources||[];
   $('#rs').innerHTML=rs.length?rs.map((r,i)=>`<div class="r ${r.published===false?'off':''}">
-    <div><b>${esc(r.title)}</b><span class="tag">${esc(r.kind)}</span>${r.session?`<span class="tag">${r.session.toUpperCase()}</span>`:''}
-      ${r.desc?`<p>${esc(r.desc)}</p>`:''}<a href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></div>
-    <div class="row" style="gap:6px">
-      <label class="toggle" title="Visible par les apprenants"><input type="checkbox" data-rpub="${r.id}" ${r.published!==false?'checked':''}></label>
-      <button class="btn sm" data-mv="${r.id}" data-d="-1" ${i?'':'disabled'} aria-label="Monter">↑</button>
-      <button class="btn sm" data-mv="${r.id}" data-d="1" ${i<rs.length-1?'':'disabled'} aria-label="Descendre">↓</button>
-      <button class="btn sm warn" data-del="${r.id}">Retirer</button>
-    </div></div>`).join(''):'<p class="empty">Rien pour l\'instant. Ajoute ton premier contenu à droite.</p>';
+    <div><p class="label">${esc(r.kind)}${r.session?' · Séance '+r.session.slice(1):''}</p><h3>${esc(r.title)}</h3>
+      ${r.desc?`<p>${esc(r.desc)}</p>`:''}<a class="u" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></div>
+    <div class="ctl">
+      <label class="toggle" title="Visible par les apprenants"><input type="checkbox" data-rpub="${r.id}" ${r.published!==false?'checked':''} aria-label="Visible par les apprenants"></label>
+      <button data-mv="${r.id}" data-d="-1" ${i?'':'disabled'} aria-label="Monter">↑</button>
+      <button data-mv="${r.id}" data-d="1" ${i<rs.length-1?'':'disabled'} aria-label="Descendre">↓</button>
+      <button class="warn" data-del="${r.id}">Retirer</button>
+    </div></div>`).join(''):'<p class="empty" style="padding:22px 0">Rien pour l\'instant. Ajoute ton premier contenu ci-dessous.</p>';
 }
 async function load(){
   const r=await fetch('/api/admin',{cache:'no-store'});
-  if(r.status===401){$('#login').hidden=false;$('#app').hidden=true;$('#pass').focus();return}
-  D=await r.json();$('#login').hidden=true;$('#app').hidden=false;render();
+  if(r.status===401){$('#login').hidden=false;$('#app').hidden=true;$('#out').hidden=true;$('#pass').focus();return}
+  D=await r.json();$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;render();
 }
 $('#login').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';
   const r=await fetch('/api/auth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({role:'host',pass:$('#pass').value})});
