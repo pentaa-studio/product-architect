@@ -1388,6 +1388,23 @@ template.cc { display: none; }
 .pl3-gauge i { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #4d7c0f, #3b5bff, #6d3ff0); }
 .pl3-ask { margin: auto 0 0; padding: 16px 26px; border-radius: 20px; background: #c8f542; color: #14121c; font-family: var(--f-display); font-weight: 800; font-size: 32px; line-height: 1.15; }
 .pl3-ask small { display: block; font-family: var(--f-mono); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+
+/* Brique 4 · Quiz : classez-les */
+.pq-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; margin-bottom: 26px; }
+.pq-head h2 { margin: 0; white-space: nowrap; font-size: 64px; }
+.pq-chat { margin: 0; flex: none; padding: 14px 22px; border-radius: 18px; background: #c8f542; font-size: 20px; color: #14121c; }
+.pq-chat small { display: block; font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
+.pq-chat b { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 8px; background: #14121c; color: #c8f542; font-size: 15px; margin-right: 4px; }
+.pq-list { display: grid; gap: 14px; }
+.pq-row { display: grid; grid-template-columns: 58px 290px 1fr 320px; align-items: center; gap: 22px; padding: 22px 26px; border-radius: 22px; background: #fff; box-shadow: 0 14px 40px -30px rgba(40,40,90,.4); }
+.pq-ic { width: 58px; height: 58px; padding: 14px; border-radius: 16px; background: #eef1ff; fill: none; stroke: #3b5bff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pq-n b { display: block; font-family: var(--f-display); font-weight: 800; font-size: 26px; line-height: 1.1; }
+.pq-n span { font-size: 17px; color: var(--muted); }
+.pq-ps { display: flex; gap: 10px; }
+.pq-p { padding: 9px 16px; border-radius: 999px; border: 2px solid #e4e0d6; font-size: 17px; font-weight: 600; color: #8a857a; transition: opacity .5s, background .5s, color .5s, border-color .5s; }
+.pq-row:has(.pq-why.on) .pq-ok { background: var(--c); border-color: var(--c); color: #fff; }
+.pq-row:has(.pq-why.on) .pq-p:not(.pq-ok) { opacity: .3; }
+.pq-why { margin: 0; font-size: 18px; line-height: 1.35; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -1874,14 +1891,34 @@ Puis enregistre ce catalogue dans docs/catalogue.md : c'est le catalogue de test
   <p class="pl3-ask" data-step="4"><small>La question à se poser</small>L'utilisateur doit-il savoir qu'il utilise de l'IA&nbsp;?</p>
 </section>
 
-<section class="slide" data-tag="Brique 4 · Quiz">
+<section class="slide pq" data-tag="Brique 4 · Quiz">
   <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · La place de l'IA · Quiz · Classez-les<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  <h2>Invisible, visible ou cœur du produit&nbsp;?</h2>
-  <div class="match">
-    <div class="mrow"><span>La suppression du bruit dans Google Meet</span><span class="arrow">→</span><span class="chip c-teal" data-step="1">Invisible</span></div>
-    <div class="mrow"><span>Le bouton IA dans Notion</span><span class="arrow">→</span><span class="chip c-sky" data-step="2">Fonction visible</span></div>
-    <div class="mrow"><span>Le DJ IA de Spotify</span><span class="arrow">→</span><span class="chip c-sky" data-step="3">Fonction visible</span></div>
-    <div class="mrow"><span>Midjourney</span><span class="arrow">→</span><span class="chip c-amber" data-step="4">Cœur du produit</span></div>
+  <div class="pq-head"><h2>Invisible, visible ou cœur du produit&nbsp;?</h2><p class="pq-chat"><small>Répondez dans le chat</small><b>1</b> invisible · <b>2</b> visible · <b>3</b> cœur</p></div>
+  <div class="pq-list">
+    <div class="pq-row">
+      <svg class="pq-ic" viewBox="0 0 24 24"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg>
+      <div class="pq-n"><b>La suppression du bruit</b><span>Google Meet</span></div>
+      <div class="pq-ps"><span class="pq-p pq-ok" style="--c:#4d7c0f">Invisible</span><span class="pq-p" style="--c:#3b5bff">Fonction visible</span><span class="pq-p" style="--c:#6d3ff0">Cœur du produit</span></div>
+      <p class="pq-why" data-step="1">Elle travaille sans qu'on la voie.</p>
+    </div>
+    <div class="pq-row">
+      <svg class="pq-ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h5"/></svg>
+      <div class="pq-n"><b>Le bouton IA</b><span>Notion</span></div>
+      <div class="pq-ps"><span class="pq-p" style="--c:#4d7c0f">Invisible</span><span class="pq-p pq-ok" style="--c:#3b5bff">Fonction visible</span><span class="pq-p" style="--c:#6d3ff0">Cœur du produit</span></div>
+      <p class="pq-why" data-step="2">Un bouton parmi les autres.</p>
+    </div>
+    <div class="pq-row">
+      <svg class="pq-ic" viewBox="0 0 24 24"><path d="M4 15v-3a8 8 0 0 1 16 0v3"/><rect x="3" y="14" width="5" height="7" rx="2"/><rect x="16" y="14" width="5" height="7" rx="2"/></svg>
+      <div class="pq-n"><b>Le DJ IA</b><span>Spotify</span></div>
+      <div class="pq-ps"><span class="pq-p" style="--c:#4d7c0f">Invisible</span><span class="pq-p pq-ok" style="--c:#3b5bff">Fonction visible</span><span class="pq-p" style="--c:#6d3ff0">Cœur du produit</span></div>
+      <p class="pq-why" data-step="3">Spotify marche très bien sans lui.</p>
+    </div>
+    <div class="pq-row">
+      <svg class="pq-ic" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="2"/><path d="m4 19 6-6 4 4 3-3 3 3"/></svg>
+      <div class="pq-n"><b>Midjourney</b><span>Génération d’images</span></div>
+      <div class="pq-ps"><span class="pq-p" style="--c:#4d7c0f">Invisible</span><span class="pq-p" style="--c:#3b5bff">Fonction visible</span><span class="pq-p pq-ok" style="--c:#6d3ff0">Cœur du produit</span></div>
+      <p class="pq-why" data-step="4">Sans IA, il n'y a pas de produit.</p>
+    </div>
   </div>
 </section>
 
