@@ -41,7 +41,7 @@ window.NOTES = {
     [3, "Ils répondent dans le chat avec 1, 2 ou 3 pour chaque ligne. Laisse le chat se remplir, puis révèle ligne par ligne.", "Clic 1 : Meet, invisible. Le bruit disparaît, personne ne clique sur rien.", "Clic 2 : Notion, fonction visible. Un bouton IA au milieu du reste.", "Clic 3 : le DJ de Spotify, le piège. Fonction visible : Spotify marche très bien sans lui. Laisse débattre ceux qui ont dit cœur.", "Clic 4 : Midjourney, cœur du produit. Sans IA, il n'y a rien à vendre."],
     [2, "Le vote s'ouvre tout seul sur la page de la séance. Une minute, regarde les résultats dans la vue présentateur.", "Clic : la réponse, une fonction visible. Insiste sur le « pas encore » : si l'app devient un DJ à qui on parle, ça bascule au cœur. Et visible veut dire qu'on verra ses erreurs."],
     [0.5, "Laisse l'image 5 secondes sans parler, puis lis la phrase. Clic : le lien avec la notion qui suit."],
-    [2, "Main levée sur les deux questions, puis la phrase clé."],
+    [2, "Main levée dans la visio (le bouton, pas la caméra). Compte à voix haute les mains, puis demande de les baisser.", "Clic 1 : la deuxième question. Il y aura beaucoup moins de mains : c'est tout l'écart que la brique va combler.", "Clic 2 : la phrase clé. Un levier, ça se pose là où ça soulève quelque chose. Et tout ne mérite pas un levier : c'est ce qu'on va trier."],
     [4, "Lis la citation, puis un fait par clic.", "La morale : la recherche marchait, l'IA a ajouté de la friction."],
     [0.5, "Laisse l'image 5 secondes sans parler, puis lis la phrase. Clic : le lien avec la notion qui suit."],
     [4, "Demande une capture d'écran de la grille."],
