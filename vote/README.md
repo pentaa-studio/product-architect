@@ -39,3 +39,7 @@ Tout est dans `api/_q.js`. Une séance = une clé (`s1`, `s2`…), une liste d'a
 - **Apprenants** : `/espace`. Code commun, réglé depuis l'accueil (`config.json` dans le Blob). On y voit les séances publiées et les contenus bonus.
 - Les decks (`/deck/s1.html`…) restent publics, car le direct en a besoin : l'espace protège la liste et les contenus bonus, pas les fichiers eux-mêmes.
 - Sans `HOST_PASS` (en local), tout est ouvert. Pour tester l'accès : `HOST_PASS=test PORT=3312 node dev.mjs`.
+
+## Déploiement
+
+Le projet Vercel `music-moods-vote` (équipe pentaa) est relié à ce dépôt, avec `vote` comme dossier racine. Chaque push sur `main` déploie l'app en production ; les autres branches ont un aperçu sur une adresse à part. Le site benjamin.arthuys.com relaie ses chemins vers l'app (voir `site/next.config.ts`).
