@@ -1037,6 +1037,23 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 .ways .tile p { font-size: 28px; line-height: 1.35; }
 .ways .tile .label { font-size: 17px; }
 .ways .tile .ex { margin-top: 22px; font-size: 23px; color: var(--muted); font-style: italic; }
+
+/* Accueil : ce que vous confiez à l'IA, ce que vous gardez */
+.deal { gap: 28px; }
+.deal .iri { background-image: linear-gradient(100deg, #3b5bff, #8b5cf6 55%, #7fb51f); }
+.deal h2 { font-size: 76px; line-height: 1.02; }
+.deal-grid { display: grid; grid-template-columns: 1.35fr 1fr; gap: 32px; margin-top: 8px; }
+.deal-grid > div { border-radius: 24px; padding: 34px 40px; }
+.deal-give { background: var(--paper2, rgba(0,0,0,.04)); }
+.deal-keep { background: #c8f542; color: #111; }
+.deal-k { font-family: var(--f-mono); font-size: 18px; letter-spacing: .2em; text-transform: uppercase; margin: 0 0 18px; opacity: .7; }
+.deal ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+.deal li { font-size: 30px; line-height: 1.2; display: flex; gap: 16px; align-items: baseline; }
+.deal-give li::before { content: "→"; color: #5b6cff; font-weight: 700; }
+.deal-keep li { font-weight: 700; }
+.deal-keep li::before { content: "●"; font-size: 18px; }
+.deal-end { font-family: var(--f-display); font-weight: 800; font-size: 50px; line-height: 1.1; letter-spacing: -.02em; margin: auto 0 0; }
+.deal-end b { color: #5b6cff; }
 /* Accueil : le titre de la formation, seul, au centre */
 .title-slide.welcome { align-items: center; text-align: center; gap: 40px; padding-bottom: 170px; }
 .title-slide.welcome h1 { max-width: none; font-size: 210px; line-height: .86; }
@@ -1216,15 +1233,41 @@ html.light .grain-layer { opacity: .04; }
   <span data-step="12" hidden></span>
 </section>
 
+<section class="slide deal" data-tag="Et pour vous">
+  <div class="eyebrow"><span class="dot"></span>Et pour vous, PM&nbsp;?</div>
+  <h2>La machine parle votre langue.<br><span class="iri">Que pouvez-vous lui confier&nbsp;?</span></h2>
+  <div class="deal-grid">
+    <div class="deal-give">
+      <p class="deal-k">Vous lui confiez</p>
+      <ul>
+        <li>Rédiger une spec, des user stories</li>
+        <li>Synthétiser vingt entretiens</li>
+        <li>Analyser les retours et les données</li>
+        <li>Préparer un benchmark, un compte rendu</li>
+        <li>Prototyper une idée en une heure</li>
+      </ul>
+    </div>
+    <div class="deal-keep">
+      <p class="deal-k">Vous gardez</p>
+      <ul>
+        <li>Comprendre l'utilisateur</li>
+        <li>Choisir le bon problème</li>
+        <li>Décider ce qui crée de la valeur</li>
+      </ul>
+    </div>
+  </div>
+  <p class="deal-end" data-step="1">L'IA devient <b>votre assistant pour tout</b>. Vous, vous vous consacrez <b>à la valeur</b>.</p>
+</section>
+
 <section class="slide" data-tag="Le programme">
   <div class="eyebrow"><span class="dot"></span>Le programme</div>
-  <h2>Trois séances, <em>un produit</em></h2>
+  <h2>C'est ce qu'on va explorer, <em>en trois séances</em></h2>
   <div class="tiles g3" style="margin-top:14px">
-    <div class="tile" data-step="1"><span class="label">Séance 1</span><h3>Comprendre, qualifier, choisir</h3><p>Ce qu'un LLM fait vraiment, et où il sert dans Music Moods.</p></div>
-    <div class="tile" data-step="2"><span class="label">Séance 2</span><h3>Cadrer la valeur</h3><p>Prouver ce que l'IA rapporte, chiffrer ce qu'elle coûte.</p></div>
-    <div class="tile hl" data-step="3"><span class="label">Séance 3</span><h3>Prototyper et pitcher</h3><p>Votre prototype, mis à l'épreuve, puis défendu en une minute.</p></div>
+    <div class="tile"><span class="label">Séance 1</span><h3>Comprendre et qualifier</h3><p>Ce que l'IA sait vraiment faire, et où elle sert dans un produit.</p></div>
+    <div class="tile"><span class="label">Séance 2</span><h3>Cadrer la valeur</h3><p>Prouver ce que l'IA rapporte, chiffrer ce qu'elle coûte.</p></div>
+    <div class="tile hl"><span class="label">Séance 3</span><h3>Prototyper et pitcher</h3><p>Construire avec l'IA, tester, puis défendre son produit en une minute.</p></div>
   </div>
-  <p class="lead" data-step="4" style="margin-top:auto">Pendant les séances, gardez votre téléphone&nbsp;: <strong>benjamin.arthuys.com/session</strong> pour les sondages, les votes et les QCM.</p>
+  <p class="lead" style="margin-top:auto">Le fil rouge&nbsp;: <strong>Music Moods</strong>, un produit que vous allez cadrer, prototyper et pitcher avec l'IA.</p>
 </section>
 
 <!-- ============ OVERLAYS ============ -->

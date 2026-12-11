@@ -7,7 +7,8 @@ window.NOTES = {
     [2, "Une minute de présentation, pas plus.", "Pentaa Studio : ton studio, www.pentaa.studio."],
     [3, "Colle le lien dans le chat aussi, pour ceux qui ne voient pas l'écran.", "Tout s'affiche d'un coup. Le sondage apparaît tout seul dans leur espace.", "Attends que chacun soit entré et ait répondu. Les réponses arrivent dans tes résultats de la séance 1."],
     [4, "Laisse l'animation dérouler : 80 ans d'interfaces, de la carte perforée à la conversation.", "Le message : avant on apprenait la langue des machines, maintenant elles apprennent la nôtre."],
-    [2, "Un clic par séance.", "Clic 4 : le lien du téléphone. Vérifie que chacun l'a ouvert."],
+    [3, "Le lien avec l'animation : la machine parle maintenant notre langue. Alors, en tant que PM, qu'est-ce qu'on peut lui confier ?", "Lis la colonne de gauche : tout ce qui vous prend du temps chaque semaine. À droite, ce qui reste à vous.", "Clic : le déclic. L'IA devient votre assistant pour tout, vous vous consacrez à la valeur."],
+    [2, "« C'est exactement ce qu'on va explorer. » Une phrase par séance.", "Le fil rouge : Music Moods, de la séance 1 à la séance 3."],
   ],
   s1: [
     [1, "Accueille pendant que les gens arrivent.", "Demande de couper les micros et d'ouvrir benjamin.arthuys.com/session sur leur ordinateur."],
