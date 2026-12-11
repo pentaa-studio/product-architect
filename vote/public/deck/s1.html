@@ -1477,6 +1477,29 @@ template.cc { display: none; }
 .lr-tag { justify-self: start; }
 .lr-tag:empty { display: none; }
 .lr .cmp-leg { margin-top: 4px; }
+
+/* Brique 5 : contre-exemple Meta AI */
+.mt h2 { margin-bottom: 22px; }
+.mt-grid { display: grid; grid-template-columns: 360px 1fr; gap: 44px; align-items: start; }
+.mt-phone { padding: 18px; border-radius: 34px; background: #14121c; box-shadow: 0 30px 60px -30px rgba(20,18,28,.6); }
+.mt-search { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-radius: 14px; background: #2a2740; color: #fff; font-size: 18px; }
+.mt-spark { color: #8b5cf6; font-size: 18px; }
+.mt-lbl { margin: 14px 2px 8px; font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: #8d88a6; }
+.mt-wall { display: grid; gap: 7px; padding: 14px; border-radius: 14px; background: #1f1d2c; }
+.mt-ai { color: #b9a6ff; font-size: 14px; font-weight: 600; margin-bottom: 4px; }
+.mt-wall i { display: block; height: 8px; border-radius: 4px; background: #3a3654; }
+.mt-reels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.mt-reels i { display: block; aspect-ratio: 1; border-radius: 10px; border: 2px dashed #4a4566; background: repeating-linear-gradient(135deg, transparent 0 8px, rgba(255,255,255,.03) 8px 16px); }
+.mt-q { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 34px; line-height: 1.22; }
+.mt-q cite { display: block; margin-top: 12px; font-family: var(--f-mono); font-style: normal; font-weight: 500; font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.mt-facts { display: grid; gap: 12px; margin-top: 26px; }
+.mt-f { display: grid; grid-template-columns: 130px 1fr; gap: 18px; align-items: center; padding: 14px 22px; border-radius: 20px; background: #fff; box-shadow: 0 14px 40px -30px rgba(40,40,90,.4); }
+.mt-f b { font-family: var(--f-display); font-weight: 800; font-size: 36px; color: #6d3ff0; }
+.mt-f p { margin: 0; font-size: 22px; line-height: 1.35; }
+.mt-key { margin-top: auto; margin-bottom: 4px; display: flex; align-items: baseline; justify-content: space-between; gap: 20px; padding: 20px 30px; border-radius: 22px; background: #14121c; color: #fff; }
+.mt-key p { margin: 0; font-size: 32px; font-family: var(--f-display); font-weight: 800; }
+.mt-key strong { color: #c8f542; }
+.mt-key span { flex: none; font-family: var(--f-mono); font-size: 13px; color: #8d88a6; }
 </style>
 </head>
 <body>
@@ -2035,22 +2058,27 @@ Puis enregistre ce catalogue dans docs/catalogue.md : c'est le catalogue de test
   </div>
 </section>
 
-<section class="slide" data-tag="Brique 5 · Théorie">
+<section class="slide mt" data-tag="Brique 5 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · Contre-exemple · Avril 2024<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Meta AI dans la barre de recherche</h2>
-  <div class="case">
-    <div>
-      <p class="bq">Si je vais sur Instagram pour des recettes de banana bread, je cherche un reel, pas un mur de texte.</p>
-      <p class="who">UN UTILISATEUR D'INSTAGRAM, CITÉ PAR NBC NEWS</p>
+  <div class="mt-grid">
+    <div class="mt-phone">
+      <div class="mt-search"><span class="mt-spark">✦</span><span>banana bread</span></div>
+      <p class="mt-lbl">Ce qu'il a reçu</p>
+      <div class="mt-wall"><div class="mt-ai">✦ Réponse de l'IA</div><i style="width:96%"></i><i style="width:88%"></i><i style="width:93%"></i><i style="width:70%"></i><i style="width:95%"></i><i style="width:84%"></i><i style="width:90%"></i><i style="width:62%"></i></div>
+      <p class="mt-lbl">Ce qu'il cherchait</p>
+      <div class="mt-reels"><i></i><i></i><i></i></div>
     </div>
-    <div class="facts">
-      <div class="fact" data-step="1"><span class="k">IA</span><span class="v">Meta AI ajouté dans la recherche d'Instagram, de Facebook et de WhatsApp.</span></div>
-      <div class="fact" data-step="2"><span class="k">13 000</span><span class="v">réactions en une journée à un post Facebook : « rendez-moi ma barre de recherche ».</span></div>
-      <div class="fact" data-step="3"><span class="k">?</span><span class="v">La recherche classique était toujours là. Beaucoup ont cru qu'elle avait disparu.</span></div>
+    <div class="mt-right">
+      <blockquote class="mt-q">«&nbsp;Si je vais sur Instagram pour des recettes de banana bread, je cherche un reel, pas un mur de texte.&nbsp;»<cite>Un utilisateur d'Instagram, cité par NBC News</cite></blockquote>
+      <div class="mt-facts">
+        <div class="mt-f" data-step="1"><b>✦</b><p>Meta AI ajouté dans la recherche d'Instagram, de Facebook et de WhatsApp.</p></div>
+        <div class="mt-f" data-step="2"><b>13&nbsp;000</b><p>réactions en une journée à un post Facebook&nbsp;: «&nbsp;rendez-moi ma barre de recherche&nbsp;».</p></div>
+        <div class="mt-f" data-step="3"><b>?</b><p>La recherche classique était toujours là. Beaucoup ont cru qu'elle avait disparu.</p></div>
+      </div>
     </div>
   </div>
-  <p class="lead" data-step="4">La recherche marchait. <strong>L'IA a surtout ajouté de la friction.</strong></p>
-  <p class="src">Source : NBC News, avril 2024</p>
+  <div class="mt-key" data-step="4"><p>La recherche marchait. <strong>L'IA a surtout ajouté de la friction.</strong></p><span>Source&nbsp;: NBC News, avril 2024</span></div>
 </section>
 
 <section class="slide pic" data-tag="Brique 5 · Image">
