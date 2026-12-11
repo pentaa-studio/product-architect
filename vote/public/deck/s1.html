@@ -1262,6 +1262,29 @@ template.cc { display: none; }
 .atl-side { display: grid; gap: 28px; justify-items: center; }
 .atl-q { width: 100%; background: #c8f542; color: #14121c; border-radius: 20px; padding: 18px 24px; font-family: var(--f-display); font-size: 30px; font-weight: 800; line-height: 1.15; }
 .atl-q small { display: block; font-family: var(--f-mono); font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
+
+/* Brique 2 : les tokens */
+.tkz h2 { margin-bottom: 18px; }
+.tk-panel { display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: center; padding: 22px 32px; border-radius: 26px; background: #fff; box-shadow: 0 18px 50px -30px rgba(40,40,90,.35); }
+.tk-rows { display: grid; gap: 14px; }
+.tk-row small { display: block; font-family: var(--f-mono); font-size: 15px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 10px; }
+.tk-plain { font-family: var(--f-display); font-weight: 700; font-size: 32px; margin: 0; line-height: 1.25; }
+.tkz .tok { position: relative; font-size: 23px; padding: 4px 7px 13px; }
+.tkz .toks { gap: 6px; }
+.tkz .tok i { position: absolute; left: 0; right: 0; bottom: 1px; text-align: center; font-style: normal; font-size: 11px; color: var(--muted); }
+.tk-count { display: grid; grid-template-columns: auto auto; column-gap: 14px; align-items: baseline; padding-left: 36px; border-left: 2px solid #eee9dd; }
+.tk-count b { font-family: var(--f-display); font-weight: 800; font-size: 60px; line-height: 1; text-align: right; }
+.tk-count b.hl { color: #3b5bff; }
+.tk-count span { font-size: 24px; color: var(--muted); }
+.tk-count em { grid-column: 1 / -1; font-style: normal; font-size: 30px; color: #c9c2b2; text-align: center; line-height: 1.2; }
+.tk-src { margin: 12px 0 0 6px; font-family: var(--f-mono); font-size: 15px; letter-spacing: .06em; color: var(--muted); }
+.tk-why { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin-top: auto; }
+.tk-why .why-c { padding: 20px 24px; gap: 8px; flex-direction: row; flex-wrap: wrap; align-items: center; column-gap: 16px; }
+.tk-why .why-c p { flex-basis: 100%; }
+.tk-why .why-i { width: 52px; height: 52px; border-radius: 14px; }
+.tk-why .why-i svg { width: 30px; height: 30px; }
+.tk-why .why-n { font-size: 30px; }
+.tk-why .why-c p { font-size: 20px; }
 </style>
 </head>
 <body>
@@ -1567,20 +1590,23 @@ US8 · En tant qu'auditeur, je veux que l'app prépare seule ma musique de la se
 Continue en un seul mot, sans rien ajouter.</template>
 </section>
 
-<section class="slide" data-tag="Brique 2 · Théorie">
+<section class="slide tkz" data-tag="Brique 2 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 2 / 8 · Les tokens · Le LLM utile au PM<span class="bk"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Il ne lit pas des mots, il lit des <em>tokens</em></h2>
-  <p class="plain">En tant qu'utilisateur, je veux une playlist selon mon humeur</p>
-  <div data-step="1" style="display:flex;flex-direction:column;gap:14px">
-    <div class="toks">
-      <span class="tok" style="--i:0">En</span><span class="tok" style="--i:1"> tant</span><span class="tok" style="--i:2"> qu</span><span class="tok" style="--i:3">'utilisateur</span><span class="tok" style="--i:4">,</span><span class="tok" style="--i:5"> je</span><span class="tok" style="--i:6"> veux</span><span class="tok" style="--i:7"> une</span><span class="tok" style="--i:8"> playlist</span><span class="tok" style="--i:9"> selon</span><span class="tok" style="--i:10"> mon</span><span class="tok" style="--i:11"> humeur</span>
+  <div class="tk-panel">
+    <div class="tk-rows">
+      <div class="tk-row"><small>Ce que vous écrivez</small><p class="tk-plain">En tant qu'utilisateur, je veux une playlist selon mon humeur</p></div>
+      <div class="tk-row" data-step="1"><small>Ce que lit le modèle</small><div class="toks">
+      <span class="tok" style="--i:0">En<i>1</i></span><span class="tok" style="--i:1"> tant<i>2</i></span><span class="tok" style="--i:2"> qu<i>3</i></span><span class="tok" style="--i:3">'utilisateur<i>4</i></span><span class="tok" style="--i:4">,<i>5</i></span><span class="tok" style="--i:5"> je<i>6</i></span><span class="tok" style="--i:6"> veux<i>7</i></span><span class="tok" style="--i:7"> une<i>8</i></span><span class="tok" style="--i:8"> playlist<i>9</i></span><span class="tok" style="--i:9"> selon<i>10</i></span><span class="tok" style="--i:10"> mon<i>11</i></span><span class="tok" style="--i:11"> humeur<i>12</i></span>
+    </div></div>
     </div>
-    <span class="tcount">12 TOKENS · COMPTÉS AVEC LE TOKENIZER D'OPENAI (GPT-4o)</span>
+    <div class="tk-count" data-step="1"><b>10</b><span>mots</span><em>→</em><b class="hl">12</b><span>tokens</span></div>
   </div>
-  <div class="reasons">
-    <div class="tile" data-step="2"><h3 class="c-amber">Le coût</h3><p>Via une API, comme dans un produit, on paie au token. On s'en sert en séance 2.</p></div>
-    <div class="tile" data-step="3"><h3 class="c-teal">La limite</h3><p>Le modèle lit un nombre maximum de tokens à la fois : sa fenêtre de contexte.</p></div>
-    <div class="tile" data-step="4"><h3 class="c-rose">Certaines erreurs</h3><p>Compter les lettres d'un mot, par exemple : il ne voit pas les lettres, il voit des morceaux.</p></div>
+  <p class="tk-src" data-step="1">Compté avec le tokenizer d'OpenAI (GPT-4o). Chaque modèle a le sien.</p>
+  <div class="tk-why">
+    <div class="why-c" data-step="2"><div class="why-i"><svg viewBox="0 0 48 48"><ellipse cx="24" cy="14" rx="14" ry="6"/><path d="M10 14v10c0 3.3 6.3 6 14 6s14-2.7 14-6V14"/><path d="M10 24v10c0 3.3 6.3 6 14 6s14-2.7 14-6V24"/></svg></div><div class="why-n">Le coût</div><p>Via une API, comme dans un produit, on paie au token, en entrée et en sortie. On chiffre ça en séance 2.</p></div>
+    <div class="why-c" data-step="3"><div class="why-i"><svg viewBox="0 0 48 48"><rect x="6" y="10" width="36" height="28" rx="4"/><path d="M6 18h36"/><path d="M14 26h14M14 31h9"/></svg></div><div class="why-n">La limite</div><p>Il lit un nombre maximum de tokens à la fois&nbsp;: sa fenêtre de contexte. Au-delà, il faut couper ou résumer.</p></div>
+    <div class="why-c" data-step="4"><div class="why-i"><svg viewBox="0 0 48 48"><circle cx="21" cy="21" r="12"/><path d="M30 30l10 10"/><path d="M16 21h10"/></svg></div><div class="why-n">Certaines erreurs</div><p>Compter les lettres d'un mot, par exemple&nbsp;: il ne voit pas les lettres, il voit des morceaux.</p></div>
   </div>
 </section>
 
