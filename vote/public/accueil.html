@@ -26,90 +26,117 @@ button:disabled{opacity:.3;cursor:default}
 .mist{color:var(--mist)}
 .link{text-decoration:underline;text-decoration-color:color-mix(in oklab,currentColor 25%,transparent);text-decoration-thickness:1px;text-underline-offset:.22em;transition:text-decoration-color .3s,color .3s}
 .link:hover{color:var(--morpho);text-decoration-color:currentColor}
-.pill{display:inline-block;border:1px solid var(--ink);border-radius:99px;padding:9px 18px;font-size:.9375rem;transition:background .2s,color .2s;white-space:nowrap}
+.pill{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--ink);border-radius:99px;padding:9px 18px;font-size:.9375rem;transition:background .2s,color .2s,border-color .2s;white-space:nowrap}
 .pill:hover{background:var(--ink);color:var(--bone)}
 .pill.full{background:var(--ink);color:var(--bone)}
 .pill.full:hover{background:var(--morpho);border-color:var(--morpho)}
+.pill.big{padding:14px 26px;font-size:1.0625rem}
 
-header.site{display:flex;flex-direction:column;gap:12px;padding-top:32px;padding-bottom:16px}
-header.site nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.9375rem;color:var(--mist)}
+header.site{display:flex;flex-direction:column;gap:12px;padding-top:32px;padding-bottom:8px}
+header.site nav{display:flex;flex-wrap:wrap;gap:4px 20px;font-size:.9375rem}
 header.site nav a,header.site nav button{transition:color .2s;color:var(--mist);font-size:.9375rem}
 header.site nav a:hover,header.site nav button:hover{color:var(--ink)}
 @media (min-width:640px){header.site{flex-direction:row;align-items:baseline;justify-content:space-between;padding-top:40px}}
 .brand{font-weight:500;letter-spacing:-.01em}
 
-.hero{padding:64px 0 72px}
-@media (min-width:768px){.hero{padding:104px 0 96px}}
-.grid{display:grid;gap:24px}
-@media (min-width:768px){.grid{grid-template-columns:180px 1fr;gap:48px}}
-h1{font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.25;font-weight:300;letter-spacing:-.02em;margin:0;max-width:680px}
-.lede{margin:24px 0 0;font-size:1.125rem;line-height:1.65;color:var(--mist);max-width:640px}
-section.sec{border-top:1px solid var(--line);padding:64px 0}
-@media (min-width:768px){section.sec{padding:88px 0}}
-.col{max-width:720px}
-.big{font-size:1.25rem;line-height:1.6;letter-spacing:-.01em;margin:0}
-.sub{margin:12px 0 0;line-height:1.65;color:var(--mist)}
+/* Onglets */
+.tabs{display:flex;gap:28px;border-bottom:1px solid var(--line);margin-top:40px;overflow-x:auto}
+.tabs a{padding:12px 0;font-size:.9375rem;color:var(--mist);border-bottom:1px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:color .2s}
+.tabs a:hover{color:var(--ink)}
+.tabs a.on{color:var(--ink);border-bottom-color:var(--ink)}
+.tabs a .n{font-size:.8125rem;color:var(--mist);margin-left:4px}
+.view{padding:48px 0 0}
+.view h2{font-size:1.5rem;font-weight:400;letter-spacing:-.015em;margin:0}
+.lead{margin:10px 0 0;color:var(--mist);line-height:1.65;max-width:620px}
 
-/* Séances */
-.ses{border-top:1px solid var(--line);padding:32px 0;display:grid;grid-template-columns:128px 1fr;gap:24px}
-.ses:first-of-type{margin-top:36px}
-.ses:last-of-type{border-bottom:1px solid var(--line)}
-.ses .pic{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--paper)}
-.ses .pic img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.75)}
-.ses h3{margin:6px 0 0;font-size:1.25rem;font-weight:400;line-height:1.35;letter-spacing:-.01em}
-.nums{margin:10px 0 0;font-size:.9375rem;color:var(--mist);font-variant-numeric:tabular-nums}
-.nums b{color:var(--ink);font-weight:500}
-.acts{margin:18px 0 0;display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;font-size:.9375rem}
-@media (max-width:640px){.ses{grid-template-columns:1fr}.ses .pic{max-width:200px}}
+/* Prochaine séance */
+.next{display:grid;gap:32px;align-items:center;padding:8px 0 48px;border-bottom:1px solid var(--line)}
+@media (min-width:820px){.next{grid-template-columns:1fr 360px}}
+@media (max-width:819px){.next .pic{display:none}}
+.next .pic{aspect-ratio:4/3;border-radius:8px;overflow:hidden;background:var(--paper)}
+.next .pic img{width:100%;height:100%;object-fit:cover;display:block}
+.next h1{font-size:clamp(1.9rem,3.6vw,2.75rem);line-height:1.2;font-weight:300;letter-spacing:-.02em;margin:10px 0 0}
+.next .meta{margin:14px 0 0;color:var(--mist);line-height:1.6}
+.next .go{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 24px}
+.next .also{margin-top:22px;display:flex;flex-wrap:wrap;gap:6px 20px;font-size:.9375rem;color:var(--mist)}
 
-.toggle{display:inline-flex;align-items:center;gap:10px;font-size:.9375rem;cursor:pointer;user-select:none;margin-top:18px}
+/* Séances (liste) */
+.list{margin:20px 0 0;padding:0;list-style:none}
+.list li{display:grid;grid-template-columns:96px 1fr auto;gap:20px;align-items:center;padding:20px 0;border-bottom:1px solid var(--line)}
+.list .pic{aspect-ratio:4/3;border-radius:6px;overflow:hidden;background:var(--paper)}
+.list .pic img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.75)}
+.list h3{margin:4px 0 0;font-size:1.125rem;font-weight:400;line-height:1.35}
+.list .nums{margin:6px 0 0;font-size:.875rem;color:var(--mist);font-variant-numeric:tabular-nums}
+.list .nums b{color:var(--ink);font-weight:500}
+.list .side{display:flex;flex-direction:column;align-items:flex-end;gap:10px;font-size:.9375rem}
+.list .tiny{display:flex;gap:14px;font-size:.8125rem;color:var(--mist)}
+.list .tiny a:hover{color:var(--ink)}
+@media (max-width:700px){.list li{grid-template-columns:72px 1fr}.list .side{grid-column:1/-1;align-items:flex-start}}
+
+.toggle{display:inline-flex;align-items:center;gap:10px;font-size:.875rem;cursor:pointer;user-select:none;color:var(--mist)}
 .toggle input{appearance:none;width:34px;height:20px;border-radius:99px;border:1px solid var(--line);background:var(--paper);position:relative;cursor:pointer;transition:background .2s,border-color .2s;margin:0;flex:none}
 .toggle input:after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--mist);transition:transform .2s,background .2s}
 .toggle input:checked{background:var(--morpho);border-color:var(--morpho)}
 .toggle input:checked:after{transform:translateX(14px);background:var(--bone)}
+.toggle input:checked + span{color:var(--ink)}
 
-details{margin-top:18px}
-summary{cursor:pointer;font-size:.9375rem;color:var(--mist);list-style:none}
-summary::-webkit-details-marker{display:none}
-summary:before{content:"+ ";}
-details[open] summary:before{content:"− "}
-summary:hover{color:var(--ink)}
-.res{display:grid;gap:28px;margin-top:22px;padding-left:20px;border-left:1px solid var(--line)}
-.act h4{margin:0;font-size:1rem;font-weight:500}
-.act .meta{color:var(--mist);font-weight:400}
-.q{font-size:.875rem;color:var(--mist);margin:12px 0 6px}
-.q b{color:var(--ink);font-weight:500}
-.bar{display:grid;grid-template-columns:150px 1fr 40px;gap:12px;align-items:center;font-size:.875rem;margin:4px 0;font-variant-numeric:tabular-nums}
-.bar i{height:4px;border-radius:2px;background:var(--line);overflow:hidden;display:block}
+/* Résultats */
+.back{font-size:.9375rem;color:var(--mist)}
+.back:hover{color:var(--ink)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-top:32px}
+.kpi{background:var(--bone);padding:22px 24px}
+.kpi b{display:block;font-size:2.25rem;font-weight:300;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.kpi span{font-size:.875rem;color:var(--mist)}
+.blocks{display:grid;gap:20px;margin-top:32px}
+@media (min-width:900px){.blocks{grid-template-columns:1fr 1fr}.blocks .wide{grid-column:1/-1}}
+.block{border:1px solid var(--line);border-radius:8px;padding:24px 26px}
+.block h3{margin:4px 0 0;font-size:1.125rem;font-weight:400;line-height:1.35}
+.block .q{margin:18px 0 8px;font-size:.9375rem}
+.bar{display:grid;grid-template-columns:minmax(110px,38%) 1fr 72px;gap:14px;align-items:center;font-size:.9375rem;margin:6px 0;font-variant-numeric:tabular-nums}
+.bar i{height:6px;border-radius:3px;background:var(--paper);overflow:hidden;display:block}
 .bar i b{display:block;height:100%;background:var(--morpho)}
-.bar span:last-child{text-align:right;color:var(--mist)}
-.chips{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.9375rem;margin-top:8px}
-.chip em{font-style:normal;color:var(--mist);margin-left:4px;font-size:.8125rem}
-.empty{color:var(--mist);font-style:italic;margin:8px 0 0}
-.names{line-height:1.7;margin:8px 0 0}
-@media (max-width:640px){.bar{grid-template-columns:90px 1fr 36px}}
+.bar .v{text-align:right;color:var(--mist);font-size:.875rem}
+.words{display:flex;flex-wrap:wrap;gap:6px 18px;align-items:baseline;margin-top:16px}
+.words span{line-height:1.3}
+.words em{font-style:normal;color:var(--mist);font-size:.8125rem;margin-left:3px;font-weight:400}
+.rank{width:100%;border-collapse:collapse;margin-top:16px;font-size:.9375rem;font-variant-numeric:tabular-nums}
+.rank td{padding:8px 0;border-bottom:1px solid var(--line)}
+.rank td:first-child{width:36px;color:var(--mist)}
+.rank td:last-child{text-align:right}
+.qlist{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:14px}
+.qlist .qt{font-size:.9375rem;line-height:1.45}
+.qlist .qr{display:grid;grid-template-columns:1fr 52px;gap:14px;align-items:center;margin-top:6px}
+.qlist .qr i{height:6px;border-radius:3px;background:var(--paper);overflow:hidden;display:block}
+.qlist .qr i b{display:block;height:100%;background:var(--morpho)}
+.qlist .qr span{text-align:right;font-size:.875rem;font-variant-numeric:tabular-nums}
+.qlist .lo .qr i b{background:var(--warn)}
+.qlist .lo .qr span{color:var(--warn)}
+.empty{color:var(--mist);font-style:italic;margin:14px 0 0}
+.names{line-height:1.8;margin:14px 0 0}
 
-/* Espace apprenants */
-.cols2{display:grid;gap:40px;margin-top:36px}
+/* Apprenants */
+.cols2{display:grid;gap:40px;margin-top:32px}
 @media (min-width:900px){.cols2{grid-template-columns:1fr 1fr}}
 .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
 .code{background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 2px;font-size:1.5rem;font-weight:300;letter-spacing:.12em;text-transform:uppercase;width:240px;border-radius:0}
 .code:focus{outline:none;border-bottom-color:var(--morpho)}
-.share{margin:12px 0 0;font-size:.9375rem;line-height:1.65;white-space:pre-wrap;background:var(--paper);border-radius:6px;padding:18px 20px}
+.share{margin:12px 0 0;font-size:.9375rem;line-height:1.65;white-space:pre-wrap;background:var(--paper);border-radius:8px;padding:18px 20px}
+.urls{margin:28px 0 0;display:grid;font-size:.9375rem;border-top:1px solid var(--line)}
+.urls div{display:flex;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:12px 0;border-bottom:1px solid var(--line)}
 
 /* Contenus */
-.rs{margin-top:36px;border-top:1px solid var(--line)}
+.head{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.rs{margin-top:28px;border-top:1px solid var(--line)}
 .r{display:grid;grid-template-columns:1fr auto;gap:20px;padding:22px 0;border-bottom:1px solid var(--line);align-items:start}
 .r.off{opacity:.45}
 .r h3{margin:6px 0 0;font-size:1.125rem;font-weight:400;line-height:1.4}
 .r p{margin:6px 0 0;color:var(--mist);line-height:1.6}
 .r a.u{display:inline-block;margin-top:6px;font-size:.8125rem;color:var(--morpho);word-break:break-all}
 .ctl{display:flex;align-items:center;gap:14px;font-size:.875rem;color:var(--mist)}
-.ctl .toggle{margin:0}
 .ctl button{color:var(--mist);transition:color .2s}
 .ctl button:hover:not(:disabled){color:var(--ink)}
 .ctl button.warn:hover{color:var(--warn)}
-form.add{margin-top:40px;display:grid;gap:18px;grid-template-columns:1fr 1fr}
+form.add{margin-top:28px;display:grid;gap:18px;grid-template-columns:1fr 1fr;padding:24px 26px;border:1px solid var(--line);border-radius:8px}
 form.add .full{grid-column:1/-1}
 form.add input,form.add textarea,form.add select{background:transparent;border:0;border-bottom:1px solid var(--line);padding:10px 2px;font-size:1rem;border-radius:0;min-width:0}
 form.add select{cursor:pointer}
@@ -121,8 +148,10 @@ form.add input:focus,form.add textarea:focus,form.add select:focus{outline:none;
 .login input{flex:1;min-width:200px;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:10px 2px;font-size:1.125rem;border-radius:0}
 .login input:focus{outline:none;border-bottom-color:var(--morpho)}
 .err{margin:14px 0 0;font-size:.9375rem;color:var(--warn);min-height:1.2em}
+.gate{padding:96px 0 40px}
+.gate h1{font-size:clamp(1.75rem,3.4vw,2.6rem);line-height:1.25;font-weight:300;letter-spacing:-.02em;margin:0}
 
-footer.site{margin-top:64px}
+footer.site{margin-top:96px}
 footer.site .in{display:flex;flex-direction:column;gap:12px;border-top:1px solid var(--line);padding:40px 0;font-size:.875rem;color:var(--mist)}
 footer.site .in div{display:flex;gap:20px}
 footer.site a:hover{color:var(--ink)}
@@ -136,83 +165,69 @@ footer.site a:hover{color:var(--ink)}
 
 <header class="site wrap">
   <a class="brand" href="/">Benjamin Arthuys</a>
-  <nav><a href="/espace" target="_blank">Espace apprenants ↗</a><a href="/session" target="_blank">Le direct ↗</a><button id="out" hidden>Se déconnecter</button></nav>
+  <nav><a href="/espace" target="_blank">Espace apprenants ↗</a><button id="out" hidden>Se déconnecter</button></nav>
 </header>
 
 <main class="wrap">
-  <section class="hero">
-    <div class="grid">
-      <p class="label" style="padding-top:6px">Formateur</p>
-      <div>
-        <h1 id="hello">Bonjour Benjamin.</h1>
-        <p class="lede">Copiloter un produit IA. Tes séances, leurs résultats, l'espace de la promo et les contenus que tu leur partages.</p>
-        <form class="login" id="login" hidden>
-          <input type="password" id="pass" placeholder="Mot de passe" autocomplete="current-password" required aria-label="Mot de passe">
-          <button class="pill" type="submit">Entrer</button>
-        </form>
-        <p class="err" id="lerr"></p>
-      </div>
-    </div>
+  <section class="gate" id="login" hidden>
+    <p class="label">Formateur</p>
+    <h1 style="margin-top:10px">Bonjour Benjamin.</h1>
+    <form class="login" id="loginf">
+      <input type="password" id="pass" placeholder="Mot de passe" autocomplete="current-password" required aria-label="Mot de passe">
+      <button class="pill" type="submit">Entrer</button>
+    </form>
+    <p class="err" id="lerr"></p>
   </section>
 
   <div id="app" hidden>
-    <section class="sec">
-      <div class="grid">
-        <h2 class="label" style="padding-top:4px">Les séances</h2>
-        <div class="col">
-          <p class="big">Présenter, animer, relire.</p>
-          <p class="sub">L'interrupteur rend les slides d'une séance visibles dans l'espace apprenants.</p>
-          <div id="sessions"></div>
+    <nav class="tabs" aria-label="Sections">
+      <a href="#seances" data-tab="seances">Séances</a>
+      <a href="#apprenants" data-tab="apprenants">Apprenants</a>
+      <a href="#contenus" data-tab="contenus">Contenus<span class="n" id="ncont"></span></a>
+    </nav>
+
+    <section class="view" id="v-seances"></section>
+    <section class="view" id="v-resultats" hidden></section>
+
+    <section class="view" id="v-apprenants" hidden>
+      <h2>L'espace apprenants</h2>
+      <p class="lead">Un code commun pour toute la promo. Changer le code déconnecte tout le monde : chacun devra saisir le nouveau.</p>
+      <div class="cols2">
+        <div>
+          <p class="label">Code d'accès</p>
+          <div class="row" style="margin-top:8px"><input type="text" class="code" id="code" maxlength="24" spellcheck="false" aria-label="Code d'accès"><button class="pill" id="saveCode">Enregistrer</button></div>
+          <div class="urls" id="urls"></div>
+        </div>
+        <div>
+          <p class="label">Message à envoyer</p>
+          <div class="share" id="share"></div>
+          <p style="margin:14px 0 0"><button class="pill" id="copy">Copier le message</button></p>
         </div>
       </div>
     </section>
 
-    <section class="sec">
-      <div class="grid">
-        <h2 class="label" style="padding-top:4px">L'espace apprenants</h2>
-        <div class="col">
-          <p class="big">Un code commun pour toute la promo.</p>
-          <p class="sub">Changer le code déconnecte tout le monde : chacun devra saisir le nouveau.</p>
-          <div class="cols2">
-            <div>
-              <p class="label">Code d'accès</p>
-              <div class="row" style="margin-top:8px"><input type="text" class="code" id="code" maxlength="24" spellcheck="false" aria-label="Code d'accès"><button class="pill" id="saveCode">Enregistrer</button></div>
-            </div>
-            <div>
-              <p class="label">Message à envoyer</p>
-              <div class="share" id="share"></div>
-              <p style="margin:12px 0 0"><button class="link" id="copy">Copier le message</button></p>
-            </div>
-          </div>
-        </div>
+    <section class="view" id="v-contenus" hidden>
+      <div class="head">
+        <div><h2>Les contenus bonus</h2><p class="lead">Ils apparaissent dans l'espace apprenants, dans cet ordre.</p></div>
+        <button class="pill full" id="openAdd">+ Ajouter un contenu</button>
       </div>
-    </section>
-
-    <section class="sec">
-      <div class="grid">
-        <h2 class="label" style="padding-top:4px">Les contenus bonus</h2>
-        <div class="col">
-          <p class="big">Ce que tu leur partages.</p>
-          <p class="sub">Articles, vidéos, outils, modèles : ils apparaissent dans leur espace, dans cet ordre.</p>
-          <div class="rs" id="rs"></div>
-          <form class="add" id="add">
-            <p class="label full">Ajouter un contenu</p>
-            <input class="full" type="text" name="title" placeholder="Titre" required maxlength="120">
-            <textarea class="full" name="desc" placeholder="Pourquoi le lire, en une ou deux phrases" maxlength="400"></textarea>
-            <input class="full" type="url" name="url" placeholder="https://…" required>
-            <select name="kind" aria-label="Type"><option>Article</option><option>Vidéo</option><option>Outil</option><option>Template</option><option>Podcast</option><option>Livre</option></select>
-            <select name="session" aria-label="Séance"><option value="">Toutes les séances</option><option value="s1">Séance 1</option><option value="s2">Séance 2</option><option value="s3">Séance 3</option></select>
-            <div class="full"><button class="pill full" type="submit">Publier pour les apprenants</button></div>
-            <p class="err full" id="aerr"></p>
-          </form>
-        </div>
-      </div>
+      <form class="add" id="add" hidden>
+        <p class="label full">Nouveau contenu</p>
+        <input class="full" type="text" name="title" placeholder="Titre" required maxlength="120">
+        <textarea class="full" name="desc" placeholder="Pourquoi le lire, en une ou deux phrases" maxlength="400"></textarea>
+        <input class="full" type="url" name="url" placeholder="https://…" required>
+        <select name="kind" aria-label="Type"><option>Article</option><option>Vidéo</option><option>Outil</option><option>Template</option><option>Podcast</option><option>Livre</option></select>
+        <select name="session" aria-label="Séance"><option value="">Toutes les séances</option><option value="s1">Séance 1</option><option value="s2">Séance 2</option><option value="s3">Séance 3</option></select>
+        <div class="full row"><button class="pill full" type="submit">Publier</button><button class="link mist" type="button" id="cancelAdd">Annuler</button></div>
+        <p class="err full" id="aerr"></p>
+      </form>
+      <div class="rs" id="rs"></div>
     </section>
   </div>
 </main>
 
 <footer class="site wrap">
-  <div class="in"><p style="margin:0">Benjamin Arthuys · Pays Basque · Formation Maestro PM × IA</p><div><a href="/">Le site</a><a href="/espace" target="_blank">L'espace apprenants</a></div></div>
+  <div class="in"><p style="margin:0">Benjamin Arthuys · Formation Maestro PM × IA</p><div><a href="/">Le site</a><a href="/espace" target="_blank">L'espace apprenants</a></div></div>
 </footer>
 <div class="toast" id="toast"></div>
 
@@ -221,83 +236,149 @@ const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const PICS={s1:'contexte',s2:'chaine',s3:'promesse'};
 const KINDS={poll:'Sondage',word:'Nuage de mots',quiz:'QCM'};
-{const h=new Date().getHours();document.getElementById('hello').textContent=(h<5||h>=18?'Bonsoir':'Bonjour')+' Benjamin.'}
 let D=null;
 const toast=t=>{const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),1800)};
-const when=t=>t?new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):'pas encore';
+const when=t=>t?new Date(t).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}):null;
+const num=n=>String(n).replace('.',',');
+const plural=(n,w)=>`${n} ${w}${n>1?'s':''}`;
+const short=s=>s.title.split(' · ').slice(1).join(' · ')||s.title;
+const nresp=s=>s.acts.reduce((x,a)=>x+a.n,0);
+const quiz=s=>s.acts.find(a=>a.kind==='quiz');
+const lastOf=s=>s.last||s.lastSlide;
 async function post(body){
   const r=await fetch('/api/admin',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
   const j=await r.json(); if(!r.ok) throw new Error(j.error||'Erreur'); D.config=j.config; return j;
 }
-function actHtml(a){
-  let b='';
-  if(!a.n) b='<p class="empty">Aucune réponse.</p>';
-  else if(a.kind==='poll') b=a.questions.map(q=>{const t=q.counts.reduce((x,y)=>x+y,0)||1;return `<p class="q">${esc(q.q)}</p>`+q.o.map((o,i)=>`<div class="bar"><span>${esc(o)}</span><i><b style="width:${Math.round(q.counts[i]/t*100)}%"></b></i><span>${q.counts[i]}</span></div>`).join('')}).join('');
-  else if(a.kind==='word') b=`<div class="chips">${a.words.map(w=>`<span class="chip">${esc(w.w)}<em>${w.n}</em></span>`).join('')}</div>`;
-  else if(a.kind==='quiz') b=`<p class="q">Moyenne : <b>${a.avg==null?'–':a.avg.toFixed(1)} / ${a.total}</b> · ${a.done} copies complètes</p>
-    <div class="chips">${a.top.map((p,i)=>`<span class="chip">${i+1}. ${esc(p.name)}<em>${p.score}</em></span>`).join('')}</div>
-    <p class="q">Taux de bonnes réponses par question</p>${a.perQ.map((p,i)=>`<div class="bar" title="${esc(p.q)}"><span>Q${i+1}</span><i><b style="width:${p.rate==null?0:Math.round(p.rate*100)}%"></b></i><span>${p.rate==null?'–':Math.round(p.rate*100)+'%'}</span></div>`).join('')}`;
-  return `<div class="act"><h4>${esc(a.title)} <span class="meta">· ${KINDS[a.kind]} · ${a.n} réponse${a.n>1?'s':''}</span></h4>${b}</div>`;
-}
-function render(){
-  const c=D.config;
-  $('#sessions').innerHTML=D.sessions.map(s=>{const q=s.acts.find(a=>a.kind==='quiz');const n=s.acts.reduce((x,a)=>x+a.n,0);return `<article class="ses">
-    <div class="pic"><img src="/deck/img/${PICS[s.id]||'promesse'}.jpg" alt=""></div>
+
+/* La prochaine séance : la première dont les slides ne sont pas encore partagées. */
+function nextSession(){return D.sessions.find(s=>!D.config.published[s.id])||D.sessions[D.sessions.length-1]}
+
+function viewSeances(){
+  const c=D.config, nx=nextSession();
+  const h=new Date().getHours(), hello=(h<5||h>=18?'Bonsoir':'Bonjour');
+  return `
+  <div class="next">
     <div>
-      <p class="label">Séance ${s.id.slice(1)} · dernière activité : ${when(s.last||s.lastSlide)}</p>
-      <h3>${esc(s.title.split(' · ').slice(1).join(' · ')||s.title)}</h3>
-      <p class="nums"><b>${s.names.length}</b> participant${s.names.length>1?'s':''} · <b>${n}</b> réponse${n>1?'s':''}${q&&q.avg!=null?` · <b>${q.avg.toFixed(1).replace('.',',')}</b>/${q.total} au QCM`:''}</p>
-      <div class="acts">
-        <a class="pill" href="/presentateur?r=${s.id}" target="_blank">Présenter</a>
-        <a class="link" href="/animateur?r=${s.id}" target="_blank">Animer les votes</a>
-        <a class="link" href="/deck/${s.id}.html" target="_blank">Le deck</a>
-        <a class="link" href="/${s.id}" target="_blank">Vue apprenant</a>
+      <p class="label">${hello} Benjamin · prochaine séance</p>
+      <h1>Séance ${nx.id.slice(1)} · ${esc(short(nx))}</h1>
+      <p class="meta">${lastOf(nx)?`Dernière activité ${when(lastOf(nx))}.`:'Pas encore commencée.'} Les apprenants rejoignent sur <a class="link" href="/session" target="_blank">${location.host}/session</a>.</p>
+      <div class="go">
+        <a class="pill full big" href="/presentateur?r=${nx.id}" target="_blank">Lancer la séance →</a>
+        <label class="toggle"><input type="checkbox" data-pub="${nx.id}" ${c.published[nx.id]?'checked':''}><span>Partager les slides après la séance</span></label>
       </div>
-      <label class="toggle"><input type="checkbox" data-pub="${s.id}" ${c.published[s.id]?'checked':''}> Visible dans l'espace apprenants</label>
-      <details><summary>Résultats et participants</summary><div class="res">
-        ${s.acts.map(actHtml).join('')}
-        <div class="act"><h4>Participants</h4><p class="names">${s.names.length?s.names.map(esc).join(', '):'<span class="mist">Personne encore.</span>'}</p></div>
-      </div></details>
+      <div class="also"><a class="link" href="/animateur?r=${nx.id}" target="_blank">Écran des votes seul</a><a class="link" href="/deck/${nx.id}.html" target="_blank">Relire le deck</a>${nresp(nx)?`<a class="link" href="#resultats/${nx.id}">Résultats</a>`:''}</div>
     </div>
-  </article>`}).join('');
+    <div class="pic"><img src="/deck/img/${PICS[nx.id]||'promesse'}.jpg" alt=""></div>
+  </div>
+  <div style="padding-top:40px">
+    <h2>Toutes les séances</h2>
+    <ul class="list">${D.sessions.map(s=>{const q=quiz(s);return `<li>
+      <div class="pic"><img src="/deck/img/${PICS[s.id]||'promesse'}.jpg" alt=""></div>
+      <div>
+        <p class="label">Séance ${s.id.slice(1)}${lastOf(s)?' · '+when(lastOf(s)):''}${s===nx?' · <span style="color:var(--morpho)">la prochaine</span>':''}</p>
+        <h3>${esc(short(s))}</h3>
+        <p class="nums">${nresp(s)?`<b>${s.names.length}</b> participant${s.names.length>1?'s':''} · <b>${nresp(s)}</b> réponses${q&&q.avg!=null?` · QCM <b>${num(q.avg.toFixed(1))}</b>/${q.total}`:''}`:'Aucune réponse pour l\'instant'}</p>
+      </div>
+      <div class="side">
+        ${nresp(s)?`<a class="pill" href="#resultats/${s.id}">Voir les résultats</a>`:`<a class="pill" href="/presentateur?r=${s.id}" target="_blank">Présenter</a>`}
+        <label class="toggle"><input type="checkbox" data-pub="${s.id}" ${c.published[s.id]?'checked':''}><span>Slides partagées</span></label>
+        <div class="tiny">${nresp(s)?`<a href="/presentateur?r=${s.id}" target="_blank">Présenter</a>`:''}<a href="/deck/${s.id}.html" target="_blank">Deck</a><a href="/${s.id}" target="_blank">Vue apprenant</a></div>
+      </div>
+    </li>`}).join('')}</ul>
+  </div>`;
+}
+
+function block(a){
+  let b='', wide=false;
+  if(!a.n) b='<p class="empty">Aucune réponse.</p>';
+  else if(a.kind==='poll') b=a.questions.map(q=>{const t=q.counts.reduce((x,y)=>x+y,0)||1;return `${a.questions.length>1?`<p class="q">${esc(q.q)}</p>`:''}`+q.o.map((o,i)=>`<div class="bar"><span>${esc(o)}</span><i><b style="width:${Math.round(q.counts[i]/t*100)}%"></b></i><span class="v">${Math.round(q.counts[i]/t*100)} % · ${q.counts[i]}</span></div>`).join('')}).join('');
+  else if(a.kind==='word'){const m=Math.max(...a.words.map(w=>w.n),1);b=`<div class="words">${a.words.map(w=>`<span style="font-size:${(.95+w.n/m*.9).toFixed(2)}rem;font-weight:${w.n===m?500:300}">${esc(w.w)}<em>${w.n}</em></span>`).join('')}</div>`}
+  else if(a.kind==='quiz'){wide=true;b=`<div class="cols2" style="margin-top:8px">
+      <div><p class="label">Classement · moyenne ${a.avg==null?'–':num(a.avg.toFixed(1))}/${a.total} sur ${plural(a.done,'copie')} complète${a.done>1?'s':''}</p>
+        <table class="rank">${a.top.map((p,i)=>`<tr><td>${i+1}</td><td>${esc(p.name)}</td><td>${p.score}/${a.total}</td></tr>`).join('')}</table></div>
+      <div><p class="label">Réussite par question · en rouge, ce qui est à reprendre</p>
+        <ol class="qlist">${a.perQ.map((p,i)=>{const r=p.rate==null?null:Math.round(p.rate*100);return `<li class="${r!=null&&r<50?'lo':''}"><div class="qt"><span class="mist">${i+1}.</span> ${esc(p.q)}</div><div class="qr"><i><b style="width:${r||0}%"></b></i><span>${r==null?'–':r+' %'}</span></div></li>`}).join('')}</ol></div>
+    </div>`}
+  return `<div class="block${wide?' wide':''}"><p class="label">${KINDS[a.kind]} · ${plural(a.n,'réponse')}</p><h3>${esc(a.title)}</h3>${b}</div>`;
+}
+function viewResultats(id){
+  const s=D.sessions.find(x=>x.id===id); if(!s) return '<a class="back" href="#seances">← Toutes les séances</a><p class="empty">Séance introuvable.</p>';
+  const q=quiz(s), acts=[...s.acts].sort((a,b)=>(b.kind==='quiz')-(a.kind==='quiz'));
+  return `<a class="back" href="#seances">← Toutes les séances</a>
+    <h2 style="margin-top:20px;font-size:clamp(1.6rem,3vw,2.2rem);font-weight:300;letter-spacing:-.02em">Séance ${s.id.slice(1)} · ${esc(short(s))}</h2>
+    <p class="lead">${lastOf(s)?'Dernière activité '+when(lastOf(s))+'.':'Pas encore commencée.'}</p>
+    <div class="kpis">
+      <div class="kpi"><b>${s.names.length}</b><span>participants</span></div>
+      <div class="kpi"><b>${nresp(s)}</b><span>réponses</span></div>
+      <div class="kpi"><b>${q&&q.avg!=null?num(q.avg.toFixed(1))+'<span style="font-size:1rem">/'+q.total+'</span>':'–'}</b><span>moyenne au QCM</span></div>
+      <div class="kpi"><b>${s.acts.filter(a=>a.n).length}/${s.acts.length}</b><span>activités jouées</span></div>
+    </div>
+    <div class="blocks">${acts.filter(a=>a.n).map(block).join('')||'<div class="block wide"><p class="empty" style="margin:0">Aucune réponse pour l\'instant.</p></div>'}
+      ${acts.some(a=>!a.n)?`<div class="block wide"><p class="label">Pas encore jouées</p><p class="names">${acts.filter(a=>!a.n).map(a=>esc(a.title)).join(' · ')}</p></div>`:''}
+      <div class="block wide"><p class="label">Participants</p><h3>${plural(s.names.length,'personne')}</h3><p class="names">${s.names.length?s.names.map(esc).join(', '):'<span class="mist">Personne encore.</span>'}</p></div>
+    </div>`;
+}
+
+function renderApprenants(){
+  const c=D.config;
   if(document.activeElement!==$('#code')) $('#code').value=c.code;
-  $('#share').textContent=`Bonjour à tous,\n\nVotre espace Music Moods est ouvert : vous y retrouvez les slides des séances et des contenus pour aller plus loin.\n\n${location.origin}/espace\nCode d'accès : ${c.code}\n\nPendant les séances, une seule adresse pour suivre et voter :\n${location.origin}/session\n\nBenjamin`;
-  const rs=c.resources||[];
+  $('#urls').innerHTML=`<div><span>Espace apprenants</span><a class="link" href="/espace" target="_blank">${location.host}/espace</a></div><div><span>Le direct, pendant les séances</span><a class="link" href="/session" target="_blank">${location.host}/session</a></div>`;
+  $('#share').textContent=`Bonjour à tous,\n\nVotre espace de formation est ouvert : vous y retrouvez les slides des séances et des contenus pour aller plus loin.\n\n${location.origin}/espace\nCode d'accès : ${c.code}\n\nPendant les séances, une seule adresse pour suivre et voter :\n${location.origin}/session\n\nBenjamin`;
+}
+function renderContenus(){
+  const rs=D.config.resources||[];
+  $('#ncont').textContent=rs.length?rs.length:'';
   $('#rs').innerHTML=rs.length?rs.map((r,i)=>`<div class="r ${r.published===false?'off':''}">
-    <div><p class="label">${esc(r.kind)}${r.session?' · Séance '+r.session.slice(1):''}</p><h3>${esc(r.title)}</h3>
+    <div><p class="label">${esc(r.kind)}${r.session?' · Séance '+r.session.slice(1):''}${r.published===false?' · masqué':''}</p><h3>${esc(r.title)}</h3>
       ${r.desc?`<p>${esc(r.desc)}</p>`:''}<a class="u" href="${esc(r.url)}" target="_blank" rel="noopener">${esc(r.url)}</a></div>
     <div class="ctl">
       <label class="toggle" title="Visible par les apprenants"><input type="checkbox" data-rpub="${r.id}" ${r.published!==false?'checked':''} aria-label="Visible par les apprenants"></label>
       <button data-mv="${r.id}" data-d="-1" ${i?'':'disabled'} aria-label="Monter">↑</button>
       <button data-mv="${r.id}" data-d="1" ${i<rs.length-1?'':'disabled'} aria-label="Descendre">↓</button>
       <button class="warn" data-del="${r.id}">Retirer</button>
-    </div></div>`).join(''):'<p class="empty" style="padding:22px 0">Rien pour l\'instant. Ajoute ton premier contenu ci-dessous.</p>';
+    </div></div>`).join(''):'<p class="empty" style="padding:22px 0">Rien pour l\'instant. « Ajouter un contenu » le publie dans leur espace.</p>';
 }
+
+function route(){
+  if(!D) return;
+  const h=location.hash.slice(1)||'seances', [tab,arg]=h.split('/');
+  const t=tab==='resultats'?'seances':(['seances','apprenants','contenus'].includes(tab)?tab:'seances');
+  document.querySelectorAll('.tabs a').forEach(a=>a.classList.toggle('on',a.dataset.tab===t));
+  ['seances','resultats','apprenants','contenus'].forEach(v=>$('#v-'+v).hidden=true);
+  if(tab==='resultats'){$('#v-resultats').innerHTML=viewResultats(arg);$('#v-resultats').hidden=false;scrollTo(0,0)}
+  else if(t==='seances'){$('#v-seances').innerHTML=viewSeances();$('#v-seances').hidden=false}
+  else {$('#v-'+t).hidden=false}
+  renderApprenants(); renderContenus();
+}
+addEventListener('hashchange',route);
+
 async function load(){
   const r=await fetch('/api/admin',{cache:'no-store'});
   if(r.status===401){$('#login').hidden=false;$('#app').hidden=true;$('#out').hidden=true;$('#pass').focus();return}
-  D=await r.json();$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;render();
+  D=await r.json();$('#login').hidden=true;$('#app').hidden=false;$('#out').hidden=false;route();
 }
-$('#login').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';
+$('#loginf').onsubmit=async e=>{e.preventDefault();$('#lerr').textContent='';
   const r=await fetch('/api/auth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({role:'host',pass:$('#pass').value})});
   if(!r.ok){$('#lerr').textContent=(await r.json()).error;return}
   const next=new URLSearchParams(location.search).get('next'); if(next&&next.startsWith('/')) location.href=next; else load()};
 $('#out').onclick=async()=>{await fetch('/api/auth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({logout:'host'})});location.reload()};
 document.addEventListener('change',async e=>{const t=e.target;
   try{
-    if(t.dataset.pub){await post({publish:{id:t.dataset.pub,on:t.checked}});toast(t.checked?'Séance publiée':'Séance masquée')}
-    if(t.dataset.rpub){await post({updateResource:{id:t.dataset.rpub,published:t.checked}});render();toast(t.checked?'Contenu visible':'Contenu masqué')}
+    if(t.dataset.pub){await post({publish:{id:t.dataset.pub,on:t.checked}});route();toast(t.checked?'Slides partagées avec les apprenants':'Slides retirées de leur espace')}
+    if(t.dataset.rpub){await post({updateResource:{id:t.dataset.rpub,published:t.checked}});renderContenus();toast(t.checked?'Contenu visible':'Contenu masqué')}
   }catch(err){toast(err.message);t.checked=!t.checked}});
 document.addEventListener('click',async e=>{const t=e.target.closest('button');if(!t)return;
   try{
-    if(t.dataset.mv){await post({moveResource:{id:t.dataset.mv,dir:+t.dataset.d}});render()}
-    if(t.dataset.del&&confirm('Retirer ce contenu de l\'espace apprenants ?')){await post({deleteResource:t.dataset.del});render();toast('Contenu retiré')}
+    if(t.dataset.mv){await post({moveResource:{id:t.dataset.mv,dir:+t.dataset.d}});renderContenus()}
+    if(t.dataset.del&&confirm('Retirer ce contenu de l\'espace apprenants ?')){await post({deleteResource:t.dataset.del});renderContenus();toast('Contenu retiré')}
   }catch(err){toast(err.message)}});
-$('#saveCode').onclick=async()=>{try{await post({code:$('#code').value});render();toast('Code enregistré')}catch(err){toast(err.message)}};
+$('#saveCode').onclick=async()=>{try{await post({code:$('#code').value});renderApprenants();toast('Code enregistré')}catch(err){toast(err.message)}};
 $('#copy').onclick=async()=>{await navigator.clipboard.writeText($('#share').textContent);toast('Message copié')};
+$('#openAdd').onclick=()=>{$('#add').hidden=false;$('#openAdd').hidden=true;$('#add [name=title]').focus()};
+$('#cancelAdd').onclick=()=>{$('#add').reset();$('#add').hidden=true;$('#openAdd').hidden=false};
 $('#add').onsubmit=async e=>{e.preventDefault();$('#aerr').textContent='';
   const f=Object.fromEntries(new FormData(e.target));
-  try{await post({addResource:f});e.target.reset();render();toast('Contenu publié')}catch(err){$('#aerr').textContent=err.message}};
+  try{await post({addResource:f});e.target.reset();e.target.hidden=true;$('#openAdd').hidden=false;renderContenus();toast('Contenu publié')}catch(err){$('#aerr').textContent=err.message}};
 load();
 </script>
 </body>
