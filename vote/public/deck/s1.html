@@ -1632,6 +1632,27 @@ template.cc { display: none; }
 .cq-tag { display: inline-block; margin-right: 10px; padding: 3px 10px; border-radius: 8px; font-size: 15px; font-weight: 700; color: #fff; }
 .cq-ta { background: #4d7c0f; }
 .cq-tw { background: #3b5bff; }
+
+/* Brique 7 : l'assistant, ses instructions */
+.ast-grid { display: grid; grid-template-columns: 1fr 560px; gap: 26px; margin-top: 22px; }
+.ast-sys { border-radius: 24px; background: #14121c; color: #e9e6f5; overflow: hidden; box-shadow: 0 20px 50px -30px rgba(20,18,28,.6); }
+.ast-bar { display: flex; align-items: center; gap: 8px; padding: 14px 20px; background: #24212f; }
+.ast-bar i { width: 12px; height: 12px; border-radius: 50%; background: #4a4560; }
+.ast-bar em { margin-left: 10px; font-style: normal; font-family: var(--f-mono); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: #a9a4c0; }
+.ast-sys ol { list-style: none; margin: 0; padding: 12px 24px 22px; }
+.ast-sys li { display: grid; grid-template-columns: 150px 1fr; gap: 18px; align-items: baseline; padding: 16px 0; border-bottom: 1px dashed #3a3650; }
+.ast-sys li:last-child { border-bottom: 0; }
+.ast-sys li b { font-family: var(--f-mono); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: #c8f542; }
+.ast-sys li span { font-family: var(--f-mono); font-size: 22px; line-height: 1.4; }
+.ast-side { display: flex; flex-direction: column; gap: 18px; }
+.ast-plus { padding: 24px 26px; border-radius: 24px; background: #fff; border: 2px solid #c8f542; box-shadow: 0 14px 40px -30px rgba(40,40,90,.4); }
+.ast-file { display: inline-block; padding: 8px 14px; border-radius: 10px; background: #14121c; color: #c8f542; font-family: var(--f-mono); font-size: 18px; margin-bottom: 12px; }
+.ast-plus p { margin: 0; font-size: 21px; line-height: 1.4; }
+.ast-rag { margin-top: 12px !important; padding-top: 12px; border-top: 1px dashed #e4e0d6; color: var(--muted); }
+.ast-rag b { color: #14121c; }
+.ast-hz { margin: auto 0 0; padding: 16px 20px; border-radius: 18px; background: #f4ecdc; font-style: italic; font-size: 19px; line-height: 1.4; }
+.ast-hz span { display: block; font-style: normal; font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #b06a00; margin-bottom: 4px; }
+.ast-key { margin: 20px 0 0; padding: 16px 24px; border-radius: 20px; background: #c8f542; color: #14121c; font-size: 22px; }
 </style>
 </head>
 <body>
@@ -2424,21 +2445,24 @@ Enregistre ensuite le tri final dans docs/tri.md, avec une phrase de justificati
   </div>
 </section>
 
-<section class="slide b2" data-tag="Brique 7 · Théorie">
+<section class="slide b2 ast" data-tag="Brique 7 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 7 / 8 · L'assistant · Les briques<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
   <h2><span class="c-amber">L'assistant</span> : l'utilisateur demande, l'IA répond</h2>
-  <p class="hz"><span>Côté écurie</span>Le cheval monté : le cavalier demande, le cheval répond. Un ordre, un mouvement.</p>
-  <div class="stack">
-    <div class="tile" data-step="1"><h3>Rôle</h3><p>Tu es un expert en recommandation musicale.</p></div>
-    <div class="tile" data-step="2"><h3>Tâche</h3><p>Tu proposes 10 titres selon l'humeur décrite.</p></div>
-    <div class="tile" data-step="3"><h3>Contexte</h3><p>Pour les abonnés de Music Moods, en français.</p></div>
-    <div class="tile" data-step="4"><h3>Format</h3><p>Une liste : titre, artiste, une phrase sur le choix.</p></div>
+  <div class="ast-grid">
+    <div class="ast-sys">
+      <div class="ast-bar"><i></i><i></i><i></i><em>Les instructions de l'assistant</em></div>
+      <ol><li data-step="1"><b>Rôle</b><span>Tu es un expert en recommandation musicale.</span></li><li data-step="2"><b>Tâche</b><span>Tu proposes 10 titres selon l'humeur décrite.</span></li><li data-step="3"><b>Contexte</b><span>Pour les abonnés de Music Moods, en français.</span></li><li data-step="4"><b>Format</b><span>Une liste : titre, artiste, une phrase sur le choix.</span></li></ol>
+    </div>
+    <div class="ast-side">
+      <div class="ast-plus" data-step="5">
+        <span class="ast-file">+ catalogue.md</span>
+        <p><b>Le catalogue dans son contexte</b>, pour qu'il ne propose que des titres disponibles.</p>
+        <p class="ast-rag">Petit&nbsp;? On le colle tel quel. Trop gros&nbsp;? On va chercher les bons passages&nbsp;: <b>c'est le RAG.</b></p>
+      </div>
+      <p class="ast-hz"><span>Côté écurie</span>Le cheval monté&nbsp;: le cavalier demande, le cheval répond. Un ordre, un mouvement.</p>
+    </div>
   </div>
-  <div class="plus" data-step="5">
-    <span class="big">+</span>
-    <p><b>Le catalogue dans son contexte</b>, pour qu'il ne propose que des titres disponibles. Un petit catalogue se colle tel quel. <b>Trop gros&nbsp;? On va chercher les bons passages : c'est le RAG.</b></p>
-  </div>
-  <p class="aside" data-step="6">Dans Claude, un <b>projet</b> fait exactement ça : des instructions et des fichiers. On le construira en séance 3.</p>
+  <p class="ast-key" data-step="6">Dans Claude, un <b>projet</b> fait exactement ça&nbsp;: des instructions et des fichiers. On le construira en séance 3.</p>
 </section>
 
 <section class="slide skin-bone" data-tag="Brique 7 · À vous" data-mode="salle" data-note="10 min">
