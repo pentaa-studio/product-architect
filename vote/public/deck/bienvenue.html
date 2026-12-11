@@ -1197,7 +1197,7 @@ html.light .grain-layer { opacity: .04; }
 
 <section class="slide ihm" data-tag="Ouverture">
   <svg class="ihm-svg" viewBox="0 0 1600 900" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"></svg>
-  <div class="eyebrow"><span class="dot"></span>L'évolution des interfaces homme-machine · 1945 → 2025</div>
+  <div class="eyebrow"><span class="dot"></span>Histoire des interfaces</div>
   <div class="ihm-txt" aria-live="polite"></div>
   <div class="ihm-year" aria-hidden="true"></div>
   <div class="ihm-end" aria-hidden="true">
@@ -2094,9 +2094,9 @@ function defs(acc){return `<defs>
   }
   function textFor(st) {
     const k = i => ' style="--k:' + i + '"';
-    if (st.kind === 'intro') return '<span class="k"' + k(0) + '>80 ans d\'histoire en ' + NS + ' étapes</span>' +
-      '<p class="big"' + k(1) + '>De la carte perforée<br><span class="iri">à l\'agent IA</span></p>' +
-      '<p class="d"' + k(2) + '>Comment nous parlons aux machines.</p>';
+    if (st.kind === 'intro') return '<span class="k"' + k(0) + '>De 1945 à aujourd\'hui</span>' +
+      '<p class="big"' + k(1) + '>L\'évolution des interfaces<br><span class="iri">homme-machine</span></p>' +
+      '<p class="d"' + k(2) + '>80 ans, ' + NS + ' étapes&nbsp;: comment nous parlons aux machines.</p>';
     if (st.kind === 'brain') return '<span class="k"' + k(0) + '>Et demain&nbsp;?</span>' +
       '<p class="big"' + k(1) + '>Les interfaces<br><span style="color:#9AA8FF">cerveau-machine</span></p>' +
       '<p class="d"' + k(2) + '>Penser suffira peut-être à commander.</p>';
