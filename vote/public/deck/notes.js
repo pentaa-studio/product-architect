@@ -54,7 +54,7 @@ window.NOTES = {
     [15, "Lance le minuteur de 15 minutes."],
     [0.5, "Partie 2 : 60 minutes, briques 6 à 8."],
     [0.5, "Laisse l'image 5 secondes sans parler, puis lis la phrase. Clic : le lien avec la notion qui suit."],
-    [3, "Les deux briques à chemin fixe : sans IA, puis avec un avis de l'IA.", "Jonathan a cité n8n et les tâches planifiées : les quatre briques servent à ranger ce qu'il a montré.", "Côté écurie : l'automatisation, c'est le cheval de bois du manège. Le workflow, un attelage sur un parcours balisé."],
+    [3, "Les deux briques à chemin fixe. D'abord l'automatisation : si X alors Y, pas d'IA. Côté écurie, le cheval de bois du manège.", "Clic 1 : le workflow IA. Mêmes étapes fixes, mais l'une d'elles est confiée à l'IA (le classement des avis). Côté écurie, l'attelage sur un parcours balisé.", "Jonathan a cité n8n et les tâches planifiées : ces deux briques servent à ranger ce qu'il a montré.", "Clic 2 : le point commun. C'est vous qui écrivez le chemin, l'IA ne fait qu'une étape."],
     [3, "Chat : une US par personne. Lis-en trois et valide la brique à voix haute."],
     [0.5, "Laisse l'image 5 secondes sans parler, puis lis la phrase. Clic : le lien avec la notion qui suit."],
     [4, "Rôle, tâche, contexte, format : les quatre réglages de l'assistant.", "Renvoi Jonathan : un skill ou un CLAUDE.md, c'est exactement ça.", "Côté écurie : le cheval monté. Le cavalier demande, le cheval répond."],

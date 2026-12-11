@@ -1587,6 +1587,25 @@ template.cc { display: none; }
 .sx-road { list-style: none; margin: 34px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; max-width: 1250px; position: relative; z-index: 1; }
 .sx-road li { display: flex; align-items: center; gap: 12px; padding: 10px 20px 10px 10px; border-radius: 999px; background: #fff; font-size: 22px; font-weight: 600; box-shadow: 0 10px 30px -22px rgba(40,40,90,.5); }
 .sx-road b { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #14121c; color: #c8f542; font-family: var(--f-display); font-size: 18px; }
+
+/* Brique 6 : automatisation et workflow IA */
+.fx-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 18px; }
+.fx-c { --c: #4d7c0f; --t: #eef7dc; display: flex; flex-direction: column; gap: 18px; padding: 28px 30px; border-radius: 26px; background: #fff; border-top: 6px solid var(--c); box-shadow: 0 14px 40px -30px rgba(40,40,90,.4); }
+.fx-wf { --c: #3b5bff; --t: #eef1ff; }
+.fx-lab { font-family: var(--f-mono); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.fx-h h3 { margin: 6px 0 4px; font-family: var(--f-display); font-weight: 800; font-size: 44px; color: var(--c); }
+.fx-rule { margin: 0; font-size: 23px; }
+.fx-flow { display: flex; align-items: center; gap: 12px; padding: 18px; border-radius: 18px; background: #f4f1ea; }
+.fx-flow span { padding: 12px 18px; border-radius: 12px; background: #fff; border: 2px solid #e4e0d6; font-weight: 700; font-size: 20px; white-space: nowrap; }
+.fx-flow span.ai { background: var(--c); border-color: var(--c); color: #fff; }
+.fx-flow span.ai::before { content: '✦ '; }
+.fx-flow i { font-style: normal; font-size: 24px; color: var(--c); font-weight: 800; }
+.fx-ex { margin: 0; font-size: 21px; line-height: 1.4; }
+.fx-ex b { display: block; font-family: var(--f-mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--c); margin-bottom: 4px; }
+.fx-hz { margin: auto 0 0; padding: 14px 18px; border-radius: 16px; background: var(--t); font-style: italic; font-size: 19px; line-height: 1.4; }
+.fx-hz span { display: block; font-style: normal; font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--c); margin-bottom: 4px; }
+.fx-key { margin: 22px 0 0; padding: 18px 26px; border-radius: 20px; background: #14121c; color: #e9e6f5; font-size: 24px; }
+.fx-key b { color: #c8f542; }
 </style>
 </head>
 <body>
@@ -2328,27 +2347,24 @@ Enregistre ensuite le tri final dans docs/tri.md, avec une phrase de justificati
   </div>
 </section>
 
-<section class="slide b2" data-tag="Brique 6 · Théorie">
+<section class="slide b2 fx" data-tag="Brique 6 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Sans IA ou chemin fixe · Les briques<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   <h2>Des étapes écrites à l'avance</h2>
-  <div class="duo">
-    <div class="brick">
-      <span class="label">Brique 1</span>
-      <h3 class="c-teal">Automatisation</h3>
-      <span class="rule">Si X, alors Y. Pas d'IA.</span>
-      <div class="flow"><span>Playlist prête</span><i>→</i><span>Notification</span></div>
-      <p class="ex"><b>Music Moods :</b> une notification part quand la playlist est prête.</p>
-      <p class="hz"><span>Côté écurie</span>Le cheval de bois du manège : il tourne, toujours pareil. Aucun vrai cheval.</p>
+  <div class="fx-row">
+    <div class="fx-c fx-auto">
+      <div class="fx-h"><span class="fx-lab">Brique 1</span><h3>Automatisation</h3><p class="fx-rule">Si X, alors Y. <b>Pas d'IA.</b></p></div>
+      <div class="fx-flow"><span class="">Playlist prête</span><i>→</i><span class="">Notification</span></div>
+      <p class="fx-ex"><b>Dans Music Moods</b>Une notification part quand la playlist est prête.</p>
+      <p class="fx-hz"><span>Côté écurie</span>Le cheval de bois du manège&nbsp;: il tourne, toujours pareil.</p>
     </div>
-    <div class="brick" data-step="1">
-      <span class="label">Brique 2</span>
-      <h3 class="c-sky">Workflow IA</h3>
-      <span class="rule">Des étapes fixes, dont une avec de l'IA.</span>
-      <div class="flow"><span>Avis App Store</span><i>→</i><span class="ai">L'IA classe</span><i>→</i><span>Ticket Jira</span></div>
-      <p class="ex"><b>Music Moods :</b> chaque avis est classé (bug ou idée) puis envoyé au bon endroit.</p>
-      <p class="hz"><span>Côté écurie</span>L'attelage sur un parcours balisé : le trajet est écrit, le cheval fait sa part.</p>
+    <div class="fx-c fx-wf" data-step="1">
+      <div class="fx-h"><span class="fx-lab">Brique 2</span><h3>Workflow IA</h3><p class="fx-rule">Des étapes fixes, <b>dont une avec de l'IA.</b></p></div>
+      <div class="fx-flow"><span class="">Avis App Store</span><i>→</i><span class="ai">L'IA classe</span><i>→</i><span class="">Ticket Jira</span></div>
+      <p class="fx-ex"><b>Dans Music Moods</b>Chaque avis est classé (bug ou idée) puis envoyé au bon endroit.</p>
+      <p class="fx-hz"><span>Côté écurie</span>L'attelage sur un parcours balisé&nbsp;: le trajet est écrit, le cheval fait sa part.</p>
     </div>
   </div>
+  <p class="fx-key" data-step="2">Dans les deux cas, <b>c'est vous qui écrivez le chemin.</b> L'IA, s'il y en a, ne fait qu'une étape.</p>
 </section>
 
 <section class="slide" data-tag="Brique 6 · À vous" data-note="3 min · dans le chat">
