@@ -1137,6 +1137,41 @@ template.cc { display: none; }
 .hm code { font-family: var(--f-mono); font-size: 19px; font-weight: 700; color: #171717; background: #fff; border-radius: 10px; padding: 8px 12px; align-self: flex-start; }
 .hm b { font-family: var(--f-display); font-size: 28px; line-height: 1.1; }
 .hm span { font-size: 21px; line-height: 1.35; color: var(--muted); }
+
+/* Brique 1 : GPT, son histoire, et la boucle de génération */
+.acr { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; margin-top: 18px; }
+.acr-l { display: flex; flex-direction: column; gap: 12px; padding: 34px 32px; border-radius: 26px; background: rgba(0,0,0,.035); }
+.acr-l b { font-family: var(--f-display); font-weight: 800; font-size: 150px; line-height: .85; background: linear-gradient(100deg, #3b5bff, #8b5cf6); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.acr-w { font-family: var(--f-mono); font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.acr-l p { font-size: 26px; line-height: 1.38; margin: 6px 0 0; }
+.acr-l p strong { color: #3b5bff; }
+.ghist { list-style: none; margin: 26px 0 0; padding: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: 0; position: relative; }
+.ghist::before { content: ""; position: absolute; left: 0; right: 0; top: 34px; height: 3px; background: linear-gradient(90deg, #3b5bff, #8b5cf6, #7fb51f); border-radius: 3px; }
+.ghist li { position: relative; padding: 64px 22px 0 0; display: flex; flex-direction: column; gap: 10px; }
+.ghist li::before { content: ""; position: absolute; top: 24px; left: 0; width: 22px; height: 22px; border-radius: 50%; background: #fff; border: 4px solid #3b5bff; }
+.ghist li.now::before { background: #c8f542; border-color: #7fb51f; }
+.ghist .gy { position: absolute; top: -18px; left: 0; font-family: var(--f-mono); font-size: 20px; font-weight: 700; color: var(--muted); }
+.ghist h3 { font-family: var(--f-display); font-weight: 800; font-size: 40px; margin: 0; line-height: 1; }
+.ghist p { font-size: 23px; line-height: 1.35; margin: 0; color: var(--muted); }
+.ghist q { quotes: none; display: block; margin-top: 8px; font-size: 25px; line-height: 1.3; font-weight: 600; color: #3b5bff; }
+.gl-grid { display: grid; grid-template-columns: 1fr 1.05fr; gap: 44px; margin-top: 14px; flex: 1; align-items: start; }
+.gl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; }
+.gl-steps li { display: flex; gap: 20px; align-items: flex-start; }
+.gl-steps li > b { flex: none; width: 54px; height: 54px; border-radius: 50%; display: grid; place-items: center; background: #3b5bff; color: #fff; font-family: var(--f-display); font-size: 26px; }
+.gl-steps li:last-child > b { background: #7fb51f; }
+.gl-steps h3 { font-family: var(--f-display); font-weight: 800; font-size: 32px; margin: 4px 0 4px; line-height: 1.1; }
+.gl-steps p { font-size: 23px; margin: 0; color: var(--muted); line-height: 1.35; }
+.gl-demo { border-radius: 26px; padding: 34px 38px; background: #14142a; color: #fff; display: flex; flex-direction: column; gap: 20px; }
+.gl-k { font-family: var(--f-mono); font-size: 16px; letter-spacing: .2em; text-transform: uppercase; opacity: .6; }
+.gl-line { font-size: 36px; line-height: 1.4; margin: 0; }
+.gl-p { color: rgba(255,255,255,.55); }
+.gl-line i { font-style: normal; color: #c8f542; opacity: 0; }
+.gl-demo.on .gl-line i { animation: glIn .01s forwards; }
+.gl-demo.on .gl-line i:nth-of-type(1){animation-delay:.3s}.gl-demo.on .gl-line i:nth-of-type(2){animation-delay:.75s}.gl-demo.on .gl-line i:nth-of-type(3){animation-delay:1.2s}.gl-demo.on .gl-line i:nth-of-type(4){animation-delay:1.65s}.gl-demo.on .gl-line i:nth-of-type(5){animation-delay:2.1s}.gl-demo.on .gl-line i:nth-of-type(6){animation-delay:2.55s}.gl-demo.on .gl-line i:nth-of-type(7){animation-delay:3s}.gl-demo.on .gl-line i:nth-of-type(8){animation-delay:3.45s}.gl-demo.on .gl-line i:nth-of-type(9){animation-delay:3.9s}.gl-demo.on .gl-line i:nth-of-type(10){animation-delay:4.35s}
+@keyframes glIn { to { opacity: 1; } }
+.gl-caret { display: inline-block; width: 4px; height: 36px; margin-left: 6px; vertical-align: -6px; background: #c8f542; animation: glBlink 1s steps(1) infinite; }
+@keyframes glBlink { 50% { opacity: 0; } }
+.gl-n { font-size: 22px; line-height: 1.4; margin: 0; opacity: .75; }
 </style>
 </head>
 <body>
@@ -1261,6 +1296,28 @@ US8 · En tant qu'auditeur, je veux que l'app prépare seule ma musique de la se
   </div>
 </section>
 
+<section class="slide gpt-acr" data-tag="Brique 1 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · D'où ça vient<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <h2>GPT, ça veut dire quoi&nbsp;?</h2>
+  <div class="acr">
+    <div class="acr-l"><b>G</b><span class="acr-w">Generative</span><p>Il <strong>génère</strong> du texte. Il ne cherche pas une réponse rangée quelque part&nbsp;: il l'écrit, mot après mot.</p></div>
+    <div class="acr-l" data-step="1"><b>P</b><span class="acr-w">Pre-trained</span><p><strong>Pré-entraîné</strong> sur des milliards de textes, avant qu'on lui demande quoi que ce soit. Avec un seul exercice&nbsp;: deviner le mot suivant.</p></div>
+    <div class="acr-l" data-step="2"><b>T</b><span class="acr-w">Transformer</span><p>L'<strong>architecture</strong>, inventée chez Google en 2017. Pour deviner la suite, elle regarde tous les mots de la phrase à la fois, et repère ceux qui comptent.</p></div>
+  </div>
+</section>
+
+<section class="slide gpt-hist" data-tag="Brique 1 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · D'où ça vient<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <h2>Au départ, il ne savait que <em>deviner le mot suivant</em></h2>
+  <ol class="ghist">
+    <li><span class="gy">2017</span><h3>Le Transformer</h3><p>Google l'invente pour traduire.</p><q>—</q></li>
+    <li data-step="1"><span class="gy">2018</span><h3>GPT-1</h3><p>OpenAI l'entraîne à deviner le mot suivant. 117 millions de paramètres.</p><q>Des bouts de phrases.</q></li>
+    <li data-step="2"><span class="gy">2019</span><h3>GPT-2</h3><p>Dix fois plus gros&nbsp;: 1,5 milliard.</p><q>Des paragraphes qui se tiennent.</q></li>
+    <li data-step="3"><span class="gy">2020</span><h3>GPT-3</h3><p>175 milliards. Le même exercice, en beaucoup plus grand.</p><q>Il traduit, résume, code&nbsp;: personne ne le lui a appris.</q></li>
+    <li data-step="4" class="now"><span class="gy">2022</span><h3>ChatGPT</h3><p>On le dresse à suivre des consignes.</p><q>Il converse.</q></li>
+  </ol>
+</section>
+
 <section class="slide" data-tag="Brique 1 · Théorie" data-note="10 secondes">
   <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Le LLM utile au PM<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Un LLM, ça fait quoi&nbsp;?</h2>
@@ -1274,6 +1331,24 @@ US8 · En tant qu'auditeur, je veux que l'app prépare seule ma musique de la se
     <span class="bars-note">CHIFFRES ILLUSTRATIFS</span>
   </div>
   <p class="punch" data-step="2">Il a été entraîné à <em>prédire le mot suivant</em>. Puis le suivant, puis le suivant.</p>
+</section>
+
+<section class="slide gpt-loop" data-tag="Brique 1 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Quand vous promptez<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <h2>Pourquoi les mots arrivent <em>un par un</em></h2>
+  <div class="gl-grid">
+    <ol class="gl-steps">
+      <li><b>1</b><div><h3>Il lit tout le texte</h3><p>Votre prompt, plus ce qu'il a déjà écrit.</p></div></li>
+      <li data-step="1"><b>2</b><div><h3>Il calcule les suites probables</h3><p>Une probabilité pour chaque mot possible.</p></div></li>
+      <li data-step="2"><b>3</b><div><h3>Il en tire un</h3><p>Pas toujours le premier&nbsp;: c'est pour ça que la réponse change.</p></div></li>
+      <li data-step="3"><b>4</b><div><h3>Il l'ajoute, et recommence</h3><p>Jusqu'à un signal de fin.</p></div></li>
+    </ol>
+    <div class="gl-demo" data-step="4">
+      <span class="gl-k">Ce que vous voyez à l'écran</span>
+      <p class="gl-line"><span class="gl-p">Ma playlist du dimanche matin est</span> <i>douce</i> <i>et</i> <i>lumineuse</i><i>,</i> <i>comme</i> <i>un</i> <i>café</i> <i>au</i> <i>soleil</i><i>.</i><span class="gl-caret"></span></p>
+      <p class="gl-n">Un tour de boucle par mot. Chaque réponse de Claude se fabrique comme ça.</p>
+    </div>
+  </div>
 </section>
 
 <section class="slide" data-tag="Brique 1 · Théorie">
