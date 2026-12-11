@@ -43,6 +43,10 @@ export const SESSIONS = {
           { q: "US8 · Ma semaine en musique", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
         ],
       },
+      {
+        id: 'catalogue', kind: 'poll', title: 'Question flash · Le catalogue',
+        questions: [{ q: "Est-ce qu'un LLM connaît le catalogue de Music Moods ?", o: ['Oui', 'Non'] }],
+      },
       { id: 'ia', kind: 'word', title: "En un mot, c'est quoi l'IA pour vous ?", max: 3, always: true },
       {
         id: 'place1', kind: 'poll', title: "Brique 4 · La place de l'IA",

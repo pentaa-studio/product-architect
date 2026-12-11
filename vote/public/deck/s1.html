@@ -1333,6 +1333,28 @@ template.cc { display: none; }
 .amn-out li span { font-family: var(--f-body, inherit); font-weight: 400; font-size: 17px; color: #b9b4d0; }
 .amn-cap { margin: auto 0 0; font-size: 30px; line-height: 1.35; }
 .amn-cap strong { color: #3b5bff; }
+
+/* Question flash : un vrai vote à distance */
+.qf h2 { max-width: 1200px; }
+.qf-ans { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; margin-top: 34px; }
+.qf-a { display: flex; align-items: center; gap: 26px; padding: 26px 34px; border-radius: 26px; background: #fff; border: 3px solid transparent; box-shadow: 0 18px 50px -30px rgba(40,40,90,.35); transition: opacity .5s, border-color .5s, background .5s; }
+.qf-a b { width: 64px; height: 64px; border-radius: 18px; display: grid; place-items: center; background: #3b5bff; color: #fff; font-family: var(--f-display); font-size: 32px; transition: background .5s; }
+.qf-a span { font-family: var(--f-display); font-weight: 800; font-size: 60px; line-height: 1; }
+.qf-how { margin: 18px 0 0; font-family: var(--f-mono); font-size: 16px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.qf-how::before { content: ''; display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: #39d98a; margin-right: 10px; animation: blink 1.4s steps(1) infinite; }
+.qf:has(.qf-why.on) .qf-how { display: none; }
+.qf:has(.qf-why.on) .qf-no { opacity: .35; }
+.qf:has(.qf-why.on) .qf-yes { border-color: #7fb51f; background: #f4fbe4; }
+.qf:has(.qf-why.on) .qf-yes b { background: #7fb51f; }
+.qf:has(.qf-why.on) .qf-yes span::after { content: ' ✓'; color: #7fb51f; }
+.qf-why { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 22px; margin-top: auto; }
+.qf-c { border-radius: 22px; padding: 22px 26px; background: rgba(0,0,0,.035); }
+.qf-c small { display: block; font-family: var(--f-mono); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.qf-c p { margin: 0; font-size: 23px; line-height: 1.38; }
+.qf-c-no strong { color: #e0475b; }
+.qf-c-go { background: #14121c; color: #fff; }
+.qf-c-go small { color: #c8f542; }
+.qf-c-go strong { color: #c8f542; }
 </style>
 </head>
 <body>
@@ -1722,11 +1744,19 @@ Continue en un seul mot, sans rien ajouter.</template>
   <p class="amn-cap" data-step="4">Le modèle ne retient rien d'un appel à l'autre. <strong>Le contexte, c'est tout ce que vous lui donnez</strong> pour qu'il réponde juste.</p>
 </section>
 
-<section class="slide" data-tag="Brique 3 · Question flash" data-mode="vote" data-note="Pouce levé = oui, pouce baissé = non">
+<section class="slide qf" data-tag="Brique 3 · Question flash" data-mode="vote" data-note="Votez sur la page de la séance" data-act="catalogue">
   <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Le contexte · Question flash<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Est-ce qu'un LLM connaît le catalogue de Music Moods&nbsp;?</h2>
-  <div class="yn"><div class="wrong">Oui</div><div class="right">Non</div></div>
-  <p class="lead" data-step="1" style="margin-top:auto">Il connaît beaucoup de chansons, mais <strong>pas votre catalogue</strong> ni ce qui est disponible chez vous. Il peut proposer des titres absents, ou en inventer. <strong>Il faut lui donner le catalogue.</strong></p>
+  <div class="qf-ans">
+    <div class="qf-a qf-no"><b>A</b><span>Oui</span></div>
+    <div class="qf-a qf-yes"><b>B</b><span>Non</span></div>
+  </div>
+  <p class="qf-how">Votez sur la page de la séance</p>
+  <div class="qf-why" data-step="1">
+    <div class="qf-c"><small>Ce qu'il connaît</small><p>Beaucoup de chansons, vues dans ses textes d'entraînement.</p></div>
+    <div class="qf-c qf-c-no"><small>Ce qu'il ne connaît pas</small><p><strong>Votre catalogue</strong>, ni ce qui est disponible chez vous. Il peut proposer des titres absents, ou en inventer.</p></div>
+    <div class="qf-c qf-c-go"><small>Donc</small><p><strong>Il faut lui donner le catalogue</strong>, dans son contexte.</p></div>
+  </div>
 </section>
 
 <section class="slide skin-bone" data-tag="Brique 3 · À vous" data-mode="salle" data-note="5 min">
