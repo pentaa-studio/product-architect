@@ -786,6 +786,15 @@ html.light .grain-layer { opacity: .04; }
 .bk i { width: 22px; height: 6px; border-radius: 3px; background: currentColor; opacity: .2; }
 .bk i.done { opacity: .55; }
 .bk i.on { opacity: 1; background: var(--hl); }
+.slide.pic .pic-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: center; }
+.slide.pic .pic-img { margin: 0; border-radius: 24px; overflow: hidden; background: #f7f1e8; aspect-ratio: 4 / 3; max-height: 640px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.55); }
+.slide.pic .pic-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide.pic.active .pic-img img { animation: picIn 1.2s var(--ease) both; }
+@keyframes picIn { from { transform: scale(1.06); opacity: 0; } to { transform: none; opacity: 1; } }
+.slide.pic .pic-txt { display: flex; flex-direction: column; gap: 28px; }
+.slide.pic .pic-txt h2 { font-size: 64px; }
+.slide.pic .pic-txt .lead { font-size: 32px; }
+.slide.pic .pic-link { font-family: var(--f-mono); font-size: 20px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin: 0; }
 </style>
 </head>
 <body>
@@ -862,6 +871,18 @@ html.light .grain-layer { opacity: .04; }
   <p class="lead">Une IA qui marche n'est pas une IA qui rapporte. <strong>La valeur, ça se prouve.</strong></p>
 </section>
 
+<section class="slide pic" data-tag="Brique 1 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · L'enjeu · MIT, 2025<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/fusees.jpg" alt="Beaucoup de lancements, peu d'orbites" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Beaucoup de lancements, peu d'orbites</h2>
+      <p class="lead">Beaucoup de projets IA retombent après le prototype. Lesquels méritent d'être lancés ?</p>
+      <p class="pic-link" data-step="1">→ L'enjeu</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-tag="Brique 1 · Théorie" data-note="+1 au pari le plus proche">
   <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · L'enjeu · MIT, 2025<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <p class="bigq" style="font-size:64px;max-width:1300px">Quelle part des entreprises ne tire aucun gain mesurable de l'IA générative&nbsp;?</p>
@@ -871,6 +892,18 @@ html.light .grain-layer { opacity: .04; }
   </div>
   <p class="lead" data-step="2">Le frein n'est pas la qualité des modèles. Ce sont des outils <strong>mal intégrés au travail réel</strong>, qui n'apprennent pas des retours.</p>
   <p class="src" data-step="1">Source : MIT NANDA, « The GenAI Divide: State of AI in Business 2025 », juillet 2025. 153 dirigeants interrogés, plus de 300 projets analysés.</p>
+</section>
+
+<section class="slide pic" data-tag="Brique 1 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · L'enjeu · Arbitrer une opportunité IA<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/balance.jpg" alt="La balance" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>La balance</h2>
+      <p class="lead">D'un côté ce que ça rapporte. De l'autre, ce qui peut mal tourner.</p>
+      <p class="pic-link" data-step="1">→ Double impact, double risque</p>
+    </div>
+  </div>
 </section>
 
 <section class="slide" data-tag="Brique 1 · Théorie">
@@ -902,6 +935,18 @@ html.light .grain-layer { opacity: .04; }
   <p class="lead" data-step="3">D'où votre rôle de PM : <strong>prouver la valeur avant d'investir gros.</strong></p>
 </section>
 
+<section class="slide pic" data-tag="Brique 1 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · L'enjeu · Le rôle du PM IA<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/pont.jpg" alt="Le pont" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le pont</h2>
+      <p class="lead">Le business parle chiffre d'affaires, la data parle modèles. Le PM construit le pont.</p>
+      <p class="pic-link" data-step="1">→ Le rôle du PM</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-tag="Brique 1 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · L'enjeu · Le rôle du PM IA<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Le pont entre le business et la data</h2>
@@ -916,6 +961,18 @@ html.light .grain-layer { opacity: .04; }
   <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · L'enjeu · Dans le chat<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <p class="bigq" style="max-width:1300px;margin-top:40px">Pour la playlist d'humeur, <span class="iri">quel est le risque n°&nbsp;1</span>&nbsp;?</p>
   <p class="lead" data-step="1" style="margin-top:auto">L'incertitude du modèle, ou l'adoption par les abonnés&nbsp;? <strong>Une réponse par personne.</strong></p>
+</section>
+
+<section class="slide pic" data-tag="Brique 2 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 2 / 8 · Les gains · Estimer les gains<span class="bk"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/kpi.jpg" alt="Ceux qui restent à bord" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Ceux qui restent à bord</h2>
+      <p class="lead">Des abonnés qui restent plus longtemps : c'est le gain qu'on va chiffrer.</p>
+      <p class="pic-link" data-step="1">→ Estimer les gains</p>
+    </div>
+  </div>
 </section>
 
 <section class="slide" data-tag="Brique 2 · Théorie">
@@ -942,6 +999,18 @@ html.light .grain-layer { opacity: .04; }
       <div class="livrable"><b>Livrable</b>Trois impacts, postés dans le chat</div>
     </div>
     <div class="timer" data-min="6"></div>
+  </div>
+</section>
+
+<section class="slide pic" data-tag="Brique 3 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · La chaîne d'impact · La chaîne d'impact<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/chaine.jpg" alt="Le fil" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le fil</h2>
+      <p class="lead">Du modèle à l'abonné, de l'abonné à la tirelire.</p>
+      <p class="pic-link" data-step="1">→ La chaîne d'impact</p>
+    </div>
   </div>
 </section>
 
@@ -1002,6 +1071,18 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
+<section class="slide pic" data-tag="Brique 4 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · Les KPI · Les KPI stratégiques<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/tableau.jpg" alt="Le tableau de bord" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le tableau de bord</h2>
+      <p class="lead">Un indicateur par maillon de la chaîne. Pas un de plus.</p>
+      <p class="pic-link" data-step="1">→ Les KPI</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-tag="Brique 4 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · Les KPI · Les KPI stratégiques<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Quel KPI pour quelle initiative&nbsp;?</h2>
@@ -1043,6 +1124,18 @@ html.light .grain-layer { opacity: .04; }
   <p class="lead">La playlist d'humeur, <strong>ce ne sont pas que des tokens.</strong></p>
 </section>
 
+<section class="slide pic b2" data-tag="Brique 5 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le coût des tokens · Music Moods · Les coûts<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/ticket.jpg" alt="Le ticket de caisse" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le ticket de caisse</h2>
+      <p class="lead">Chaque playlist générée a un prix : des tokens en entrée, des tokens en sortie.</p>
+      <p class="pic-link" data-step="1">→ Le coût des tokens</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide b2" data-tag="Brique 5 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le coût des tokens · Music Moods · Les coûts<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Ce que coûte la playlist d'humeur</h2>
@@ -1078,6 +1171,18 @@ html.light .grain-layer { opacity: .04; }
   <span data-step="4" hidden></span>
 </section>
 
+<section class="slide pic b2" data-tag="Brique 6 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Les coûts cachés · Music Moods · Les coûts cachés<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/iceberg.jpg" alt="L'iceberg" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>L'iceberg</h2>
+      <p class="lead">Les tokens, c'est la pointe. Dessous : l'évaluation, la surveillance, les erreurs à rattraper.</p>
+      <p class="pic-link" data-step="1">→ Les coûts cachés</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide b2" data-tag="Brique 6 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Les coûts cachés · Music Moods · Les coûts cachés<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   <h2>Les coûts qu'on oublie</h2>
@@ -1097,6 +1202,18 @@ html.light .grain-layer { opacity: .04; }
   <p class="lead" data-step="1" style="margin-top:auto">Un seul, et <strong>comment vous le limiteriez en V1.</strong></p>
 </section>
 
+<section class="slide pic b2" data-tag="Brique 7 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 7 / 8 · Le MVD · Music Moods · Le MVP<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/cabane.jpg" alt="La cabane à côté de la maison" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>La cabane à côté de la maison</h2>
+      <p class="lead">On ne refait pas toute l'app. On construit une petite cabane, et on regarde qui fait la queue.</p>
+      <p class="pic-link" data-step="1">→ Le MVP</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide b2" data-tag="Brique 7 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 7 / 8 · Le MVD · Music Moods · Le MVP<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
   <h2>Le MVP de la playlist d'humeur</h2>
@@ -1106,6 +1223,18 @@ html.light .grain-layer { opacity: .04; }
     <div class="tile" data-step="3"><h3>Pourquoi un MVP</h3><p>Personne ne sait encore si les abonnés <b>ont envie de décrire leur humeur.</b></p></div>
   </div>
   <p class="askline" data-step="4" style="margin-top:auto">Mais le MVP suppose que le modèle sait répondre. <em>Avec quelles données&nbsp;?</em></p>
+</section>
+
+<section class="slide pic b2" data-tag="Brique 7 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 7 / 8 · Le MVD · Music Moods · Le MVD<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/graine.jpg" alt="La graine" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>La graine</h2>
+      <p class="lead">Le minimum de données qui suffit à faire pousser la première version.</p>
+      <p class="pic-link" data-step="1">→ Le MVD</p>
+    </div>
+  </div>
 </section>
 
 <section class="slide b2" data-tag="Brique 7 · Théorie">

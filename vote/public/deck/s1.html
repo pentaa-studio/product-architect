@@ -1111,6 +1111,15 @@ html.light .grain-layer { opacity: .04; }
 .bk i { width: 22px; height: 6px; border-radius: 3px; background: currentColor; opacity: .2; }
 .bk i.done { opacity: .55; }
 .bk i.on { opacity: 1; background: var(--hl); }
+.slide.pic .pic-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: center; }
+.slide.pic .pic-img { margin: 0; border-radius: 24px; overflow: hidden; background: #f7f1e8; aspect-ratio: 4 / 3; max-height: 640px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.55); }
+.slide.pic .pic-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide.pic.active .pic-img img { animation: picIn 1.2s var(--ease) both; }
+@keyframes picIn { from { transform: scale(1.06); opacity: 0; } to { transform: none; opacity: 1; } }
+.slide.pic .pic-txt { display: flex; flex-direction: column; gap: 28px; }
+.slide.pic .pic-txt h2 { font-size: 64px; }
+.slide.pic .pic-txt .lead { font-size: 32px; }
+.slide.pic .pic-link { font-family: var(--f-mono); font-size: 20px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin: 0; }
 </style>
 </head>
 <body>
@@ -1209,6 +1218,18 @@ html.light .grain-layer { opacity: .04; }
   <p class="lead" data-step="2">On ne repart pas de zéro. <strong>Gardez votre conversation Claude ouverte à côté.</strong></p>
 </section>
 
+<section class="slide pic" data-tag="Ouverture">
+  <div class="eyebrow"><span class="dot"></span>Music Moods</div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/abonnee-perdue.jpg" alt="Le problème de départ" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le problème de départ</h2>
+      <p class="lead">Des centaines de playlists, et aucune ne colle à ce que je ressens ce soir.</p>
+      <p class="pic-link" data-step="1">→ Ce que Music Moods veut résoudre</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-tag="Ouverture">
   <div class="eyebrow"><span class="dot"></span>Aujourd'hui</div>
   <h2>On comprend la playlist d'humeur, <em>brique par brique</em></h2>
@@ -1230,6 +1251,18 @@ html.light .grain-layer { opacity: .04; }
   <div class="eyebrow"><span class="dot"></span>Partie 1 · 75 min · Briques 1 à 5</div>
   <h2>Comprendre ce qui fait tourner Music Moods</h2>
   <p class="lead">Savoir ce qu'un LLM fait vraiment, <strong>pour savoir où il sert.</strong></p>
+</section>
+
+<section class="slide pic" data-tag="Brique 1 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Le LLM utile au PM<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/moteur.jpg" alt="Un cerveau qui a tout lu" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Un cerveau qui a tout lu</h2>
+      <p class="lead">Des livres, des sites, du code. Et une seule chose apprise : deviner le mot suivant.</p>
+      <p class="pic-link" data-step="1">→ Le moteur : le LLM</p>
+    </div>
+  </div>
 </section>
 
 <section class="slide" data-tag="Brique 1 · Théorie" data-note="10 secondes">
@@ -1358,6 +1391,18 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
+<section class="slide pic" data-tag="Brique 3 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Le contexte · Le LLM utile au PM<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/contexte.jpg" alt="Le DJ amnésique" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le DJ amnésique</h2>
+      <p class="lead">Chaque soir, il oublie tout. Si on ne lui tend pas la fiche, il joue au hasard.</p>
+      <p class="pic-link" data-step="1">→ Le contexte</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-tag="Brique 3 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Le contexte · Le LLM utile au PM<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Brillant, mais amnésique</h2>
@@ -1406,6 +1451,18 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
+<section class="slide pic" data-tag="Brique 4 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · La place de l'IA · La place de l'IA dans le produit<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/place.jpg" alt="Trois façons d'inviter l'IA" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Trois façons d'inviter l'IA</h2>
+      <p class="lead">En coulisses, sous un bouton, ou au centre de la scène.</p>
+      <p class="pic-link" data-step="1">→ La place de l'IA</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-tag="Brique 4 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · La place de l'IA · La place de l'IA dans le produit<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Où se place l'IA dans votre produit&nbsp;?</h2>
@@ -1440,6 +1497,18 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
+<section class="slide pic" data-tag="Brique 5 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · Qualifier les US<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/hype.jpg" alt="« Il nous faut de l'IA ! »" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>« Il nous faut de l'IA ! »</h2>
+      <p class="lead">L'envie vient souvent d'en haut. Le travail du PM : trouver où elle sert vraiment.</p>
+      <p class="pic-link" data-step="1">→ Le tri des US</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-tag="Brique 5 · Théorie" data-mode="main">
   <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · Qualifier les US<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Levez la main si…</h2>
@@ -1469,6 +1538,18 @@ html.light .grain-layer { opacity: .04; }
   </div>
   <p class="lead" data-step="4">La recherche marchait. <strong>L'IA a surtout ajouté de la friction.</strong></p>
   <p class="src">Source : NBC News, avril 2024</p>
+</section>
+
+<section class="slide pic" data-tag="Brique 5 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · La grille · à garder en capture d'écran<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/tamis.jpg" alt="Le tamis" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le tamis</h2>
+      <p class="lead">Toutes les US ne méritent pas l'IA. On secoue, on garde celles qui passent.</p>
+      <p class="pic-link" data-step="1">→ Le tri des US</p>
+    </div>
+  </div>
 </section>
 
 <section class="slide" data-tag="Brique 5 · Théorie">
@@ -1570,6 +1651,18 @@ html.light .grain-layer { opacity: .04; }
   <p class="lead">Votre US mérite l'IA. <strong>Mais quelle IA&nbsp;?</strong></p>
 </section>
 
+<section class="slide pic b2" data-tag="Brique 6 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Sans IA ou chemin fixe · Les briques<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/manege.jpg" alt="Le manège" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le manège</h2>
+      <p class="lead">Il tourne, toujours le même tour. Fiable, prévisible, sans surprise.</p>
+      <p class="pic-link" data-step="1">→ Automatisation et workflow</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide b2" data-tag="Brique 6 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Sans IA ou chemin fixe · Les briques<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   <h2>Des étapes écrites à l'avance</h2>
@@ -1598,6 +1691,18 @@ html.light .grain-layer { opacity: .04; }
   <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Sans IA ou chemin fixe · Dans le chat<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   <p class="bigq" style="max-width:1300px;margin-top:40px">Quelle US de Music Moods <span class="iri">se fait sans IA</span>&nbsp;?</p>
   <p class="lead" data-step="1" style="margin-top:auto">Une US par personne, avec sa brique : <strong>automatisation ou workflow IA.</strong></p>
+</section>
+
+<section class="slide pic b2" data-tag="Brique 7 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 7 / 8 · L'assistant · Brique 3<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/cavaliere.jpg" alt="La cavalière" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>La cavalière</h2>
+      <p class="lead">Elle demande, le cheval exécute. Chaque geste vient d'elle.</p>
+      <p class="pic-link" data-step="1">→ L'assistant</p>
+    </div>
+  </div>
 </section>
 
 <section class="slide b2" data-tag="Brique 7 · Théorie">
@@ -1634,6 +1739,18 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
+<section class="slide pic b2" data-tag="Brique 8 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Brique 4<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/cheval-libre.jpg" alt="Le cheval libre" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le cheval libre</h2>
+      <p class="lead">On lui montre le refuge à atteindre. Il choisit lui-même son chemin.</p>
+      <p class="pic-link" data-step="1">→ L'agent</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide b2" data-tag="Brique 8 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Brique 4<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
   <h2><span class="c-rose">L'agent</span> : il choisit lui-même ses étapes</h2>
@@ -1647,6 +1764,18 @@ html.light .grain-layer { opacity: .04; }
   </div>
   <div class="back" data-step="4">ET IL RECOMMENCE</div>
   <p class="src">Distinction workflow / agent : Anthropic, « Building effective agents », 2024</p>
+</section>
+
+<section class="slide pic b2" data-tag="Brique 8 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Le harnais<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/harnais.jpg" alt="Le harnais" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le harnais</h2>
+      <p class="lead">Un cheval seul ne fait rien d'utile. Ce sont les outils accrochés au harnais qui le font agir.</p>
+      <p class="pic-link" data-step="1">→ Agent = modèle + harnais</p>
+    </div>
+  </div>
 </section>
 
 <section class="slide b2" data-tag="Brique 8 · Théorie">
@@ -1670,6 +1799,18 @@ html.light .grain-layer { opacity: .04; }
     </div>
   </div>
   <p class="lead" data-step="6">Le modèle, on le choisit. <strong>Le harnais, c'est vous qui le concevez : les décisions produit vivent là.</strong></p>
+</section>
+
+<section class="slide pic b2" data-tag="Brique 8 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Le MCP<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/charrettes.jpg" alt="Le même crochet pour tout" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le même crochet pour tout</h2>
+      <p class="lead">Disques, lettres, agenda : toutes les charrettes s'attellent de la même façon.</p>
+      <p class="pic-link" data-step="1">→ MCP, la prise standard</p>
+    </div>
+  </div>
 </section>
 
 <section class="slide b2" data-tag="Brique 8 · Théorie">

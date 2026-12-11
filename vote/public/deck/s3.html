@@ -867,6 +867,15 @@ html.light .grain-layer { opacity: .04; }
 .bk i { width: 22px; height: 6px; border-radius: 3px; background: currentColor; opacity: .2; }
 .bk i.done { opacity: .55; }
 .bk i.on { opacity: 1; background: var(--hl); }
+.slide.pic .pic-grid { flex: 1; min-height: 0; display: grid; grid-template-columns: 1.3fr 1fr; gap: 64px; align-items: center; }
+.slide.pic .pic-img { margin: 0; border-radius: 24px; overflow: hidden; background: #f7f1e8; aspect-ratio: 4 / 3; max-height: 640px; box-shadow: 0 30px 80px -30px rgba(0,0,0,.55); }
+.slide.pic .pic-img img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.slide.pic.active .pic-img img { animation: picIn 1.2s var(--ease) both; }
+@keyframes picIn { from { transform: scale(1.06); opacity: 0; } to { transform: none; opacity: 1; } }
+.slide.pic .pic-txt { display: flex; flex-direction: column; gap: 28px; }
+.slide.pic .pic-txt h2 { font-size: 64px; }
+.slide.pic .pic-txt .lead { font-size: 32px; }
+.slide.pic .pic-link { font-family: var(--f-mono); font-size: 20px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin: 0; }
 </style>
 </head>
 <body>
@@ -930,6 +939,18 @@ html.light .grain-layer { opacity: .04; }
   <p class="lead">Pour l'abonné de Music Moods, <strong>pas pour la technologie.</strong></p>
 </section>
 
+<section class="slide pic" data-tag="Brique 1 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · La promesse<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/promesse.jpg" alt="La promesse" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>La promesse</h2>
+      <p class="lead">« Semaine épuisante, envie de douceur. » Quelques mots, et la bonne playlist.</p>
+      <p class="pic-link" data-step="1">→ La promesse</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-tag="Brique 1 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · La promesse<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Utile, utilisable, <em>utilisée</em></h2>
@@ -955,6 +976,18 @@ html.light .grain-layer { opacity: .04; }
       <div class="livrable"><b>Livrable</b>Une phrase et trois critères, postés dans le chat</div>
     </div>
     <div class="timer" data-min="8"></div>
+  </div>
+</section>
+
+<section class="slide pic" data-tag="Brique 2 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 2 / 8 · L'emplacement<span class="bk"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/onglet.jpg" alt="D'abord à part" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>D'abord à part</h2>
+      <p class="lead">Un onglet à côté de l'app. Le DJ attend son tour.</p>
+      <p class="pic-link" data-step="1">→ L'emplacement</p>
+    </div>
   </div>
 </section>
 
@@ -1019,6 +1052,18 @@ html.light .grain-layer { opacity: .04; }
   <span data-step="7" hidden></span>
 </section>
 
+<section class="slide pic" data-tag="Brique 3 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · L'écran<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/metal.jpg" alt="Quand ça déraille" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Quand ça déraille</h2>
+      <p class="lead">Elle demande de la douceur, elle reçoit du métal. Que montre l'écran à ce moment-là ?</p>
+      <p class="pic-link" data-step="1">→ Les patterns</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide" data-tag="Brique 3 · Quiz" data-note="+1 au premier juste">
   <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · L'écran<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Ce qui peut mal tourner&nbsp;: quel pattern&nbsp;?</h2>
@@ -1058,6 +1103,18 @@ html.light .grain-layer { opacity: .04; }
   <div style="display:flex;gap:28px;align-items:center;margin-top:auto">
     <button class="slide-btn" type="button" data-open="draw">Tirer quelqu'un</button>
     <p class="lead">Elle ou il partage son écran, <strong>une minute.</strong></p>
+  </div>
+</section>
+
+<section class="slide pic" data-tag="Brique 4 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · L'autonomie<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/curseur.jpg" alt="Le curseur" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le curseur</h2>
+      <p class="lead">Tenir la main, surveiller de loin, ou laisser jouer seul.</p>
+      <p class="pic-link" data-step="1">→ L'autonomie</p>
+    </div>
   </div>
 </section>
 
@@ -1105,6 +1162,18 @@ html.light .grain-layer { opacity: .04; }
     <div class="brick" data-step="1"><span class="label">Langage naturel → prototype</span><h3 class="c-sky">Vibe designing</h3><div class="tl-chips"><span>Lovable</span><span>Figma Make</span><span>v0</span><span>Bolt</span></div><p class="ex">Des écrans haute fidélité, vite. <b>Idéal pour tester un parcours.</b></p></div>
     <div class="brick hlb" data-step="3"><span class="label">Aujourd'hui</span><h3>Claude Code</h3><div class="tl-chips"><span>Un dossier</span><span>De vrais fichiers</span><span>Un aperçu</span></div><p class="ex">Un agent qui code dans votre dossier : <b>vous décrivez, il construit et lance l'app.</b></p></div>
     <div class="brick" data-step="2"><span class="label">Langage naturel → app</span><h3 class="c-amber">Vibe coding</h3><div class="tl-chips"><span>Cursor</span><span>GitHub Copilot</span><span>Google AI Studio</span></div><p class="ex">Une vraie base de code. <b>Plus puissant, plus technique.</b></p></div>
+  </div>
+</section>
+
+<section class="slide pic b2" data-tag="Brique 5 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le prompt<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/jury.jpg" alt="Le jury" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le jury</h2>
+      <p class="lead">Avant d'écrire le prompt, on décide ce qu'est une bonne playlist.</p>
+      <p class="pic-link" data-step="1">→ Le prompt</p>
+    </div>
   </div>
 </section>
 
@@ -1193,6 +1262,18 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
+<section class="slide pic b2" data-tag="Brique 6 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · L'app<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/batisseur.jpg" alt="Le robot bâtisseur" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le robot bâtisseur</h2>
+      <p class="lead">Vous décrivez, Claude Code construit, fichier par fichier.</p>
+      <p class="pic-link" data-step="1">→ L'app</p>
+    </div>
+  </div>
+</section>
+
 <section class="slide b2" data-tag="Brique 6 · Démo" style="gap:20px">
   <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · L'app<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   <h2>Demandez l'app à Claude Code</h2>
@@ -1220,6 +1301,18 @@ html.light .grain-layer { opacity: .04; }
       <div class="livrable"><b>Livrable</b>L'app qui tourne dans l'aperçu</div>
     </div>
     <div class="timer" data-min="25"></div>
+  </div>
+</section>
+
+<section class="slide pic b2" data-tag="Brique 7 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 7 / 8 · Les patterns<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/buffet.jpg" alt="Le buffet" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Le buffet</h2>
+      <p class="lead">Claude Code peut tout ajouter. Le PM choisit ce qui va dans l'assiette.</p>
+      <p class="pic-link" data-step="1">→ Les patterns dans l'app</p>
+    </div>
   </div>
 </section>
 
@@ -1277,6 +1370,18 @@ html.light .grain-layer { opacity: .04; }
       <div class="livrable"><b>Livrable</b>L'app avec deux patterns visibles</div>
     </div>
     <div class="timer" data-min="10"></div>
+  </div>
+</section>
+
+<section class="slide pic b2" data-tag="Brique 8 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · Vers la production<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
+  <div class="pic-grid">
+    <figure class="pic-img"><img src="img/carton.jpg" alt="Du carton au béton" loading="lazy"></figure>
+    <div class="pic-txt">
+      <h2>Du carton au béton</h2>
+      <p class="lead">Le prototype prouve l'idée. La production demande des fondations.</p>
+      <p class="pic-link" data-step="1">→ Vers la production</p>
+    </div>
   </div>
 </section>
 
