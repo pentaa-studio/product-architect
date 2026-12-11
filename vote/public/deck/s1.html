@@ -1285,6 +1285,21 @@ template.cc { display: none; }
 .tk-why .why-i svg { width: 30px; height: 30px; }
 .tk-why .why-n { font-size: 30px; }
 .tk-why .why-c p { font-size: 20px; }
+
+/* Brique 2 · À vous : le compteur de tokens */
+.tkw { background: #fff; border-radius: 22px; overflow: hidden; box-shadow: 0 24px 60px -34px rgba(20,18,28,.45); }
+.tkw-bar { display: flex; gap: 8px; align-items: center; padding: 14px 22px; background: #efeae0; }
+.tkw-bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff6b6b; }
+.tkw-bar i:nth-child(2) { background: #ffd166; } .tkw-bar i:nth-child(3) { background: #39d98a; }
+.tkw-bar em { font-style: normal; font-family: var(--f-mono); font-size: 15px; color: var(--muted); margin-left: 12px; background: #fff; padding: 4px 14px; border-radius: 999px; }
+.tkw-body { padding: 20px 26px 22px; }
+.tkw-body small { font-family: var(--f-mono); font-size: 14px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.tkw-body p { margin: 8px 0 16px; padding: 14px 18px; border: 2px solid #3b5bff; border-radius: 14px; font-size: 25px; line-height: 1.4; }
+.tkw-res { display: flex; gap: 40px; }
+.tkw-res div { display: flex; align-items: baseline; gap: 10px; }
+.tkw-res b { font-family: var(--f-display); font-weight: 800; font-size: 46px; color: #3b5bff; line-height: 1; }
+.tkw-res span { font-size: 20px; color: var(--muted); }
+.tkw-note { margin: 0; font-size: 20px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -1610,19 +1625,32 @@ Continue en un seul mot, sans rien ajouter.</template>
   </div>
 </section>
 
-<section class="slide" data-tag="Brique 2 · À vous" data-note="3 min">
+<section class="slide skin-bone atl" data-tag="Brique 2 · À vous" data-mode="salle" data-note="3 min">
   <div class="eyebrow"><span class="dot"></span>Brique 2 / 8 · Les tokens · À vous<span class="bk"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  <h2>Combien pèse votre US&nbsp;?</h2>
-  <div class="split">
-    <div style="display:flex;flex-direction:column">
-      <ol class="steps">
-        <li><div>Copiez l'US1 de Music Moods</div></li>
-        <li><div>Collez-la dans le compteur de tokens<span>platform.openai.com/tokenizer</span></div></li>
+  <h2>À vous&nbsp;: combien pèse votre US&nbsp;?</h2>
+  <div class="atl-grid">
+    <div class="atl-main">
+      <ol class="atl-steps">
+        <li><b>1</b><span>Copiez l'US1 depuis la page de la séance</span></li>
+        <li><b>2</b><span>Ouvrez <code>platform.openai.com/tokenizer</code></span></li>
+        <li><b>3</b><span>Collez-la, puis notez le nombre de tokens</span></li>
       </ol>
-      <p class="aside" style="margin-top:28px">C'est une règle à mesurer : <b>Claude découpe un peu différemment</b>. On cherche un ordre de grandeur.</p>
+      <div class="tkw">
+        <div class="tkw-bar"><i></i><i></i><i></i><em>platform.openai.com/tokenizer</em></div>
+        <div class="tkw-body">
+          <small>US1 · Décrire mon humeur</small>
+          <p>En tant qu'auditeur, je veux décrire mon humeur avec mes mots pour recevoir une playlist qui y correspond.<span class="atl-cur"></span></p>
+          <div class="tkw-res"><div><b>?</b><span>tokens</span></div><div><b>?</b><span>caractères</span></div></div>
+        </div>
+      </div>
+      <p class="tkw-note">Claude découpe un peu différemment&nbsp;: on cherche un ordre de grandeur, pas le chiffre exact.</p>
     </div>
-    <div class="timer sm" data-min="3"></div>
+    <div class="atl-side">
+      <div class="timer sm" data-min="3"></div>
+      <div class="atl-q"><small>Postez dans le chat</small>Votre chiffre. Et pour les 8&nbsp;US&nbsp;?</div>
+    </div>
   </div>
+  <template class="cc" data-t="Brique 2 · L'US1 à coller">En tant qu'auditeur, je veux décrire mon humeur avec mes mots pour recevoir une playlist qui y correspond.</template>
 </section>
 
 <section class="slide pic" data-tag="Brique 3 · Image">
