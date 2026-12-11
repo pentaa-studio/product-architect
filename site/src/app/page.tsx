@@ -148,7 +148,7 @@ export default function Home() {
           <p className="text-xl leading-relaxed tracking-tight">On en parle ?</p>
           <p className="mt-4 leading-relaxed text-mist">
             Si tu as envie de parler d’un projet, d’une idée qui te travaille ou simplement d’échanger, je prends
-            volontiers vingt minutes pour un café, en visio ou au Pays Basque. Sans rien à vendre.
+            volontiers quinze minutes pour un café, en visio ou au Pays Basque. Sans rien à vendre.
           </p>
           <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.9375rem]">
             <a
