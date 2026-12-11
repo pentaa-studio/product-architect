@@ -5,7 +5,7 @@
 export const SESSIONS = {
   s1: {
     deck: true,
-    title: 'Séance 1 · Comprendre, qualifier, choisir',
+    title: 'Séance 1 · Comprendre et qualifier',
     acts: [
       {
         id: 'depart', kind: 'poll', title: "D'où partez-vous ?",
@@ -15,6 +15,32 @@ export const SESSIONS = {
           { q: "Avez-vous déjà travaillé sur un produit ou une initiative IA ?", o: ['Oui', 'Non'] },
           { q: "Utilisez-vous l'IA dans votre travail ?", o: ['Chaque jour', 'De temps en temps', 'Presque jamais'] },
           { q: "Avez-vous déjà prototypé une app en langage naturel (vibe coding) ?", o: ['Oui', 'Non', "C'est quoi ?"] },
+        ],
+      },
+      {
+        id: 'tri', kind: 'poll', title: "Le tri des 8 US : l'IA, et quelle place ?",
+        questions: [
+          { q: "US1 · Décrire mon humeur", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US2 · Mes favoris", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US3 · Partager une playlist", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US4 · Le récap du lundi", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US5 · Taguer le catalogue", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US6 · Quand je zappe", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US7 · Pourquoi ce titre ?", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US8 · Ma semaine en musique", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+        ],
+      },
+      {
+        id: 'brique', kind: 'poll', title: 'Quelle brique pour chaque US ?',
+        questions: [
+          { q: "US1 · Décrire mon humeur", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US2 · Mes favoris", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US3 · Partager une playlist", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US4 · Le récap du lundi", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US5 · Taguer le catalogue", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US6 · Quand je zappe", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US7 · Pourquoi ce titre ?", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US8 · Ma semaine en musique", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
         ],
       },
       { id: 'ia', kind: 'word', title: "En un mot, c'est quoi l'IA pour vous ?", max: 3, always: true },

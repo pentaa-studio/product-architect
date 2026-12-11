@@ -98,6 +98,19 @@ ul.res p{margin:4px 0 0;color:var(--mist);font-size:.9375rem;line-height:1.55}
 .ask .send[disabled]{opacity:.35;cursor:default;pointer-events:none}
 .ask.done{border-color:var(--line)}
 
+/* Les prompts Claude Code de chaque séance, à recopier à son rythme */
+.kit{margin-top:72px;border-top:1px solid var(--line);padding-top:40px}
+.kit h2{font-size:1.25rem;font-weight:400;margin:0}
+.kit .sub{margin:8px 0 0;color:var(--mist);line-height:1.6}
+.kit h3{margin:32px 0 0;font-size:.8125rem;font-weight:400;color:var(--mist)}
+.kit details{border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.kit summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;font-size:1rem}
+.kit summary::-webkit-details-marker{display:none}
+.kit summary:after{content:"+";color:var(--mist);font-size:1.25rem}
+.kit details[open] summary:after{content:"–"}
+.kit pre{margin:0;padding:0 20px 16px;white-space:pre-wrap;word-break:break-word;font:.875rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.kit .copy{margin:0 20px 18px}
+
 /* Entrée */
 .gate{padding:40px 0 0;max-width:520px}
 .gate p.sub{margin:14px 0 0;color:var(--mist);line-height:1.6}
@@ -147,6 +160,11 @@ footer.site a:hover,footer.site button:hover{color:var(--ink)}
   <div id="app" hidden>
     <section class="ask" id="ask" hidden></section>
     <div class="cards" id="cards"></div>
+    <section class="kit" id="kit" hidden>
+      <h2>Vos prompts Claude Code</h2>
+      <p class="sub">Tous les prompts des séances, dans l'ordre. Si vous avez raté un passage, reprenez ici.</p>
+      <div id="kitlist"></div>
+    </section>
     <section class="more" id="more" hidden>
       <h2>Pour toute la formation</h2>
       <ul class="res" id="res"></ul>
@@ -206,12 +224,29 @@ function ask(polls){
     }catch{$('#askerr').textContent="L'envoi n'a pas marché. Réessayez dans un instant.";$('#askerr').hidden=false;$('#asksend').disabled=false}
   };
 }
+async function kit(sessions){
+  const parts=[];
+  for(const se of sessions){
+    try{
+      const h=await (await fetch(se.deck,{cache:'no-store'})).text();
+      const doc=new DOMParser().parseFromString(h,'text/html');
+      const t=[...doc.querySelectorAll('template.cc')];
+      if(t.length) parts.push(`<h3>${esc(se.title.split(' · ')[0])}</h3>`+t.map(x=>`<details><summary>${esc(x.dataset.t||'Prompt')}</summary><pre>${esc(x.content.textContent)}</pre><button class="pill copy" type="button">Copier</button></details>`).join(''));
+    }catch{}
+  }
+  $('#kit').hidden=!parts.length; $('#kitlist').innerHTML=parts.join('');
+  document.querySelectorAll('#kitlist .copy').forEach(b=>b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copié ✓'}catch{b.textContent='Sélectionnez le texte'}
+    setTimeout(()=>b.textContent='Copier',1800);
+  });
+}
 async function load(){
   const r=await fetch('/api/espace',{cache:'no-store'});
   if(r.status===401){$('#gate').hidden=false;$('#app').hidden=true;$('#out').hidden=true;$('#code').focus();return}
   const d=await r.json();$('#gate').hidden=true;$('#app').hidden=false;$('#out').hidden=false;
   $('#h1').textContent='Bonjour. Par où on reprend ?';
   ask(d.polls);
+  kit(d.sessions);
   const ids=d.sessions.map(s=>s.id);
   let html=d.sessions.map(s=>{const [n,...t]=s.title.split(' · ');const b=d.resources.filter(x=>x.session===s.id);return `<article class="card">
     <a class="main" href="${esc(s.deck)}" target="_blank">

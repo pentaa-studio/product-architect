@@ -1120,6 +1120,23 @@ html.light .grain-layer { opacity: .04; }
 .slide.pic .pic-txt h2 { font-size: 64px; }
 .slide.pic .pic-txt .lead { font-size: 32px; }
 .slide.pic .pic-link { font-family: var(--f-mono); font-size: 20px; letter-spacing: .1em; text-transform: uppercase; color: var(--amber); margin: 0; }
+
+/* Claude Code en direct : badge du prompt, liste des US, harnais déjà commencé */
+.ccbadge { display: inline-flex; align-items: center; gap: 14px; align-self: flex-start; margin-top: 22px; padding: 12px 22px; border-radius: 999px; background: #eef0ff; color: #2a35a8; font-size: 22px; }
+.ccbadge svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 2; flex: none; }
+.ccbadge b { font-weight: 700; }
+template.cc { display: none; }
+.us-slide { gap: 18px; }
+.uslist { list-style: none; margin: 6px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 14px 40px; }
+.uslist li { display: flex; gap: 18px; align-items: flex-start; padding: 14px 20px; border-radius: 18px; background: rgba(0,0,0,.035); }
+.uslist li > b { flex: none; font-family: var(--f-mono); font-size: 18px; font-weight: 700; color: #3b5bff; background: #fff; border-radius: 10px; padding: 6px 10px; margin-top: 2px; }
+.uslist h3 { font-family: var(--f-display); font-weight: 800; font-size: 27px; line-height: 1.1; margin: 0 0 4px; }
+.uslist p { font-size: 20px; line-height: 1.3; margin: 0; color: var(--muted); }
+.hm-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 18px; margin-top: 10px; }
+.hm { display: flex; flex-direction: column; gap: 12px; padding: 26px 22px; border-radius: 22px; background: rgba(0,0,0,.035); }
+.hm code { font-family: var(--f-mono); font-size: 19px; font-weight: 700; color: #171717; background: #fff; border-radius: 10px; padding: 8px 12px; align-self: flex-start; }
+.hm b { font-family: var(--f-display); font-size: 28px; line-height: 1.1; }
+.hm span { font-size: 21px; line-height: 1.35; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -1137,14 +1154,15 @@ html.light .grain-layer { opacity: .04; }
   <div class="marquee-wrap" aria-hidden="true"><div class="marquee-row"><span>Claude</span><span>Claude Code</span><span>Cursor</span><span>n8n</span><span>MCP</span><span>Agents</span><span>RAG</span><span>Assistants IA</span><span>Automatisations</span><span>Prototypage</span><span>Vibe coding</span><span>Product discovery</span><span>Claude</span><span>Claude Code</span><span>Cursor</span><span>n8n</span><span>MCP</span><span>Agents</span><span>RAG</span><span>Assistants IA</span><span>Automatisations</span><span>Prototypage</span><span>Vibe coding</span><span>Product discovery</span></div></div>
 </section>
 
-<section class="slide" data-tag="Ouverture" data-note="Votre US préférée en 5 mots">
-  <div class="eyebrow"><span class="dot"></span>On repart d'où&nbsp;?</div>
-  <div class="tiles" style="margin-top:40px;gap:22px;max-width:1250px">
-    <div class="tile"><span class="label">La semaine dernière</span><h3>Vous avez écrit les user stories de Music Moods.</h3></div>
-    <div class="small" data-step="1" style="font-size:40px;padding-left:30px;color:var(--amber)">↓</div>
-    <div class="tile hl" data-step="1"><span class="label">Aujourd'hui</span><h3>On décide lesquelles méritent l'IA, et quelle IA.</h3></div>
+<section class="slide" data-tag="Ouverture">
+  <div class="eyebrow"><span class="dot"></span>Aujourd'hui</div>
+  <h2>On crée Music Moods, <em>ensemble</em></h2>
+  <div class="tiles g3" style="margin-top:14px">
+    <div class="tile"><span class="label">Le point de départ</span><h3>Une page blanche</h3><p>Une app neuve, pas une app existante. <b>On part des problèmes des auditeurs.</b></p></div>
+    <div class="tile"><span class="label">L'outil</span><h3>Claude Code</h3><p>Vous construisez <b>en même temps que je présente.</b> Un seul projet, qui grandit toute la séance.</p></div>
+    <div class="tile hl"><span class="label">Les prompts</span><h3>Prêts à copier</h3><p>Ils s'affichent sur <b>benjamin.arthuys.com/session</b>, sous les slides.</p></div>
   </div>
-  <p class="lead" data-step="2">On ne repart pas de zéro. <strong>Gardez votre conversation Claude ouverte à côté.</strong></p>
+  <p class="lead" style="margin-top:auto">Aujourd'hui&nbsp;: <strong>décider quelles user stories méritent l'IA, et quelle IA.</strong></p>
 </section>
 
 <section class="slide pic" data-tag="Ouverture">
@@ -1157,6 +1175,60 @@ html.light .grain-layer { opacity: .04; }
       <p class="pic-link" data-step="1">→ Ce que Music Moods veut résoudre</p>
     </div>
   </div>
+</section>
+
+<section class="slide skin-bone" data-tag="Mise en place" data-mode="salle">
+  <div class="eyebrow"><span class="dot"></span>Mise en place · 5 min</div>
+  <h2>Ouvrez Claude Code</h2>
+  <div class="split">
+    <div style="display:flex;flex-direction:column">
+      <ol class="steps">
+        <li><div>Créez un dossier vide<span>Nommez-le <b>music-moods</b>, où vous voulez sur votre ordinateur.</span></div></li>
+        <li><div>Ouvrez l'app Claude, onglet Code<span>Choisissez ce dossier comme projet.</span></div></li>
+        <li><div>Collez le premier prompt<span>Il présente Music Moods à Claude et lui fait écrire un fichier CLAUDE.md.</span></div></li>
+      </ol>
+      <div class="ccbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Le prompt est à copier sur <b>benjamin.arthuys.com/session</b></span></div>
+    </div>
+    <div class="timer" data-min="5"></div>
+  </div>
+  <template class="cc" data-t="Prompt 1 · Lancer le projet">Bonjour Claude. On démarre un nouveau projet : Music Moods.
+
+Music Moods est une application de streaming musical qui compose une playlist à partir de l'humeur de l'auditeur, décrite avec ses propres mots. Le problème qu'on résout : il existe des centaines de playlists, et aucune ne colle à ce que je ressens ce soir.
+
+Je suis product manager et je suis la formation « Copiloter un produit IA », en trois séances. Ensemble, on va :
+1. comprendre ce que l'IA sait faire, et choisir où elle sert dans Music Moods ;
+2. cadrer ce que la playlist d'humeur rapporte et ce qu'elle coûte ;
+3. prototyper l'app, la tester, puis la pitcher.
+
+Pour l'instant, n'écris aucun code. Crée seulement un fichier CLAUDE.md à la racine du projet qui résume : le produit, le problème, le public, nos trois étapes, et cette règle : on avance étape par étape, et tu me poses une question dès qu'un choix produit n'est pas clair.
+
+Ensuite, dis-moi en trois lignes ce que tu as compris du projet.</template>
+</section>
+
+<section class="slide us-slide" data-tag="Mise en place">
+  <div class="eyebrow"><span class="dot"></span>Mise en place · Les mêmes pour tout le monde</div>
+  <h2>Les 8 user stories de Music Moods</h2>
+  <ol class="uslist">
+    <li><b>US1</b><div><h3>Décrire mon humeur</h3><p>En tant qu&#x27;auditeur, je veux décrire mon humeur avec mes mots pour recevoir une playlist qui y correspond.</p></div></li>
+    <li><b>US2</b><div><h3>Mes favoris</h3><p>En tant qu&#x27;auditeur, je veux enregistrer une playlist dans mes favoris pour la réécouter plus tard.</p></div></li>
+    <li><b>US3</b><div><h3>Partager une playlist</h3><p>En tant qu&#x27;auditeur, je veux partager ma playlist avec un ami par un lien.</p></div></li>
+    <li><b>US4</b><div><h3>Le récap du lundi</h3><p>En tant qu&#x27;auditeur, je veux recevoir chaque lundi le récap de mes humeurs de la semaine.</p></div></li>
+    <li><b>US5</b><div><h3>Taguer le catalogue</h3><p>En tant qu&#x27;éditeur du catalogue, je veux que chaque nouveau titre soit tagué automatiquement par humeur.</p></div></li>
+    <li><b>US6</b><div><h3>Quand je zappe</h3><p>En tant qu&#x27;auditeur, je veux que la playlist s&#x27;ajuste quand je zappe des titres.</p></div></li>
+    <li><b>US7</b><div><h3>Pourquoi ce titre ?</h3><p>En tant qu&#x27;auditeur, je veux demander « pourquoi ce titre ? » et obtenir une explication.</p></div></li>
+    <li><b>US8</b><div><h3>Ma semaine en musique</h3><p>En tant qu&#x27;auditeur, je veux que l&#x27;app prépare seule ma musique de la semaine selon mon agenda.</p></div></li>
+  </ol>
+  <div class="ccbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Le prompt est à copier sur <b>benjamin.arthuys.com/session</b></span></div>
+  <template class="cc" data-t="Prompt 2 · Les user stories">Voici les 8 user stories de Music Moods. Enregistre-les telles quelles dans docs/user-stories.md, numérotées de US1 à US8. Ajoute ensuite une ligne dans CLAUDE.md pour dire où les trouver. Ne les modifie pas et ne les trie pas encore.
+
+US1 · En tant qu'auditeur, je veux décrire mon humeur avec mes mots pour recevoir une playlist qui y correspond.
+US2 · En tant qu'auditeur, je veux enregistrer une playlist dans mes favoris pour la réécouter plus tard.
+US3 · En tant qu'auditeur, je veux partager ma playlist avec un ami par un lien.
+US4 · En tant qu'auditeur, je veux recevoir chaque lundi le récap de mes humeurs de la semaine.
+US5 · En tant qu'éditeur du catalogue, je veux que chaque nouveau titre soit tagué automatiquement par humeur.
+US6 · En tant qu'auditeur, je veux que la playlist s'ajuste quand je zappe des titres.
+US7 · En tant qu'auditeur, je veux demander « pourquoi ce titre ? » et obtenir une explication.
+US8 · En tant qu'auditeur, je veux que l'app prépare seule ma musique de la semaine selon mon agenda.</template>
 </section>
 
 <section class="slide" data-tag="Ouverture">
@@ -1172,7 +1244,7 @@ html.light .grain-layer { opacity: .04; }
     <div class="tile hl" data-step="2"><span class="label">Brique 7</span><h3 style="font-size:28px">L'assistant</h3><p>La brique qui répond : la playlist d'humeur.</p></div>
     <div class="tile hl" data-step="2"><span class="label">Brique 8</span><h3 style="font-size:28px">L'agent</h3><p>La brique qui décide et agit.</p></div>
   </div>
-  <p class="lead" data-step="3" style="margin-top:auto">Chaque brique : <strong>un peu de théorie, puis vous l'essayez tout de suite</strong> sur Music Moods.</p>
+  <p class="lead" data-step="3" style="margin-top:auto">Chaque brique : <strong>un peu de théorie, puis vous l'essayez tout de suite</strong> dans Claude Code.</p>
 </section>
 
 <section class="slide skin-bone section" data-tag="Partie 1">
@@ -1278,14 +1350,17 @@ html.light .grain-layer { opacity: .04; }
   <div class="split">
     <div style="display:flex;flex-direction:column">
       <ol class="steps">
-        <li><div>Ouvrez Claude<span>Une nouvelle conversation.</span></div></li>
-        <li><div>Collez ce début de phrase<span>« Ma playlist du dimanche matin est… » et demandez : « Continue en un mot. »</span></div></li>
-        <li><div>Recommencez trois fois<span>Une nouvelle conversation à chaque fois. Le mot change-t-il&nbsp;?</span></div></li>
+        <li><div>Dans Claude Code, tapez /clear<span>Claude repart d'une conversation vide.</span></div></li>
+        <li><div>Collez le prompt<span>« Ma playlist du dimanche matin est… Continue en un seul mot. »</span></div></li>
+        <li><div>Recommencez trois fois<span>Un /clear avant chaque essai. Le mot change-t-il&nbsp;?</span></div></li>
       </ol>
       <div class="livrable"><b>Livrable</b>Vos trois mots, postés dans le chat</div>
+      <div class="ccbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Le prompt est à copier sur <b>benjamin.arthuys.com/session</b></span></div>
     </div>
     <div class="timer" data-min="4"></div>
   </div>
+  <template class="cc" data-t="Brique 1 · Prédire la suite">Ma playlist du dimanche matin est…
+Continue en un seul mot, sans rien ajouter.</template>
 </section>
 
 <section class="slide" data-tag="Brique 2 · Théorie">
@@ -1311,7 +1386,7 @@ html.light .grain-layer { opacity: .04; }
   <div class="split">
     <div style="display:flex;flex-direction:column">
       <ol class="steps">
-        <li><div>Copiez une de vos US Music Moods</div></li>
+        <li><div>Copiez l'US1 de Music Moods</div></li>
         <li><div>Collez-la dans le compteur de tokens<span>platform.openai.com/tokenizer</span></div></li>
       </ol>
       <p class="aside" style="margin-top:28px">C'est une règle à mesurer : <b>Claude découpe un peu différemment</b>. On cherche un ordre de grandeur.</p>
@@ -1370,14 +1445,18 @@ html.light .grain-layer { opacity: .04; }
   <div class="split">
     <div style="display:flex;flex-direction:column">
       <ol class="steps">
-        <li><div>Demandez sans contexte<span>« Propose 5 titres pour quelqu'un qui a eu une semaine épuisante. »</span></div></li>
-        <li><div>Recommencez avec le catalogue<span>Ajoutez : « Uniquement parmi : Holocene, Saman, Clair de lune, Weightless, Nuvole bianche, Re: Stacks, Bloodbuzz Ohio. »</span></div></li>
+        <li><div>/clear, puis demandez sans contexte<span>« Propose 5 titres pour quelqu'un qui a eu une semaine épuisante. »</span></div></li>
+        <li><div>Recommencez avec le catalogue<span>Le second prompt limite Claude au catalogue, et l'enregistre dans le projet.</span></div></li>
         <li><div>Comparez<span>Lequel pourrait vraiment tourner dans Music Moods&nbsp;?</span></div></li>
       </ol>
       <div class="livrable"><b>Livrable</b>La différence en une phrase, dans le chat</div>
+      <div class="ccbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Le prompt est à copier sur <b>benjamin.arthuys.com/session</b></span></div>
     </div>
     <div class="timer" data-min="5"></div>
   </div>
+  <template class="cc" data-t="Brique 3 · Sans contexte">Propose 5 titres pour quelqu'un qui a eu une semaine épuisante.</template><template class="cc" data-t="Brique 3 · Avec le catalogue">Recommence, mais uniquement parmi ce catalogue : Holocene, Saman, Clair de lune, Weightless, Nuvole bianche, Re: Stacks, Bloodbuzz Ohio.
+
+Puis enregistre ce catalogue dans docs/catalogue.md : c'est le catalogue de test de Music Moods.</template>
 </section>
 
 <section class="slide pic" data-tag="Brique 4 · Image">
@@ -1536,19 +1615,35 @@ html.light .grain-layer { opacity: .04; }
 
 <section class="slide skin-bone" data-tag="Brique 5 · À vous" data-mode="salle" data-note="15 min">
   <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · Seul<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  <h2>À vous&nbsp;: qualifiez vos US</h2>
+  <h2>À vous&nbsp;: triez les 8 US</h2>
   <div class="split">
     <div style="display:flex;flex-direction:column">
       <ol class="steps">
-        <li><div>Ouvrez vos 6 US Music Moods<span>Votre conversation Claude de la semaine dernière</span></div></li>
-        <li><div>Reprenez le template de qualification</div></li>
-        <li><div>Passez chaque US aux 3 questions<span>Flou ? Règles complexes ? Adaptation à chacun ?</span></div></li>
-        <li><div>Verdict + une phrase de justification<span>Ne défendez pas vos US, jugez-les</span></div></li>
-        <li><div>Pour celles qui méritent l'IA : quelle place&nbsp;?<span>Invisible, fonction visible ou cœur du produit</span></div></li>
+        <li><div>Seul d'abord, sans Claude<span>Passez chaque US aux 3 questions&nbsp;: flou&nbsp;? règles complexes&nbsp;? adaptation à chacun&nbsp;?</span></div></li>
+        <li><div>Votez votre tri<span>Sur benjamin.arthuys.com/session&nbsp;: sans IA, IA invisible, fonction visible ou cœur du produit.</span></div></li>
+        <li><div>Puis confrontez-le à Claude<span>Il joue l'avocat du diable et enregistre docs/tri.md.</span></div></li>
       </ol>
-      <div class="livrable"><b>Livrable</b>Vos US triées, celles qui méritent l'IA en haut</div>
+      <div class="livrable"><b>Livrable</b>Votre tri voté, et docs/tri.md dans le projet</div>
+      <div class="ccbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Le prompt est à copier sur <b>benjamin.arthuys.com/session</b></span></div>
     </div>
     <div class="timer" data-min="15"></div>
+  </div>
+  <template class="cc" data-t="Brique 5 · Confronter son tri">Lis docs/user-stories.md. Voici mon tri : pour chaque US, je dis si elle mérite l'IA et quelle place l'IA y prend (invisible, fonction visible ou cœur du produit).
+
+[Collez votre tri ici]
+
+Joue l'avocat du diable : pour chaque US, dis-moi en une phrase si tu es d'accord, et sinon pourquoi. Teste-la avec trois questions : y a-t-il du flou à traiter ? des règles trop complexes à écrire ? une adaptation à chaque auditeur ?
+Enregistre ensuite le tri final dans docs/tri.md, avec une phrase de justification par US.</template>
+</section>
+
+<section class="slide" data-tag="Brique 5 · Vote" data-mode="vote" data-note="Votez sur votre téléphone" data-act="tri">
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · On compare<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="poll">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <p class="bigq">Vos tris des 8 US, côte à côte</p>
+      <p class="lead" style="color:var(--muted)">Là où tout le monde est d'accord, on passe. <strong>Là où ça diverge, on discute.</strong></p>
+    </div>
+    <div class="tile hl" style="align-self:center"><span class="label">Pour voter</span><h3 style="font-size:26px;white-space:nowrap">benjamin.arthuys.com/session</h3><p>Une réponse par user story.</p></div>
   </div>
 </section>
 
@@ -1657,15 +1752,22 @@ html.light .grain-layer { opacity: .04; }
   <div class="split">
     <div style="display:flex;flex-direction:column">
       <ol class="steps">
-        <li><div>Ouvrez Claude<span>Une nouvelle conversation.</span></div></li>
-        <li><div>Écrivez les quatre réglages<span>Rôle, tâche, contexte, format. Ex. de rôle : « Tu es un DJ qui conseille un ami. »</span></div></li>
-        <li><div>Testez une humeur<span>« J'ai eu une semaine épuisante, j'ai envie de musique douce. »</span></div></li>
-        <li><div>Changez un seul réglage<span>Le ton, par exemple. Qu'est-ce qui change&nbsp;?</span></div></li>
+        <li><div>Collez le prompt<span>Claude écrit les quatre réglages dans docs/assistant.md&nbsp;: rôle, tâche, contexte, format.</span></div></li>
+        <li><div>Il teste une humeur<span>« J'ai eu une semaine épuisante, j'ai envie de musique douce. »</span></div></li>
+        <li><div>Changez un seul réglage<span>Demandez-lui de changer le ton dans docs/assistant.md, puis de rejouer. Qu'est-ce qui change&nbsp;?</span></div></li>
       </ol>
       <div class="livrable"><b>Livrable</b>Vos quatre réglages et une capture, dans le chat</div>
+      <div class="ccbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Le prompt est à copier sur <b>benjamin.arthuys.com/session</b></span></div>
     </div>
     <div class="timer" data-min="10"></div>
   </div>
+  <template class="cc" data-t="Brique 7 · L&#x27;assistant">On règle l'assistant de la playlist d'humeur (US1). Écris ses quatre réglages dans docs/assistant.md :
+- Rôle : un DJ qui conseille un ami.
+- Tâche : proposer une playlist qui colle à l'humeur décrite.
+- Contexte : uniquement les titres de docs/catalogue.md.
+- Format : 5 titres, une phrase par titre pour dire pourquoi.
+
+Puis joue ce rôle et réponds à : « J'ai eu une semaine épuisante, j'ai envie de musique douce. »</template>
 </section>
 
 <section class="slide pic b2" data-tag="Brique 8 · Image">
@@ -1728,6 +1830,20 @@ html.light .grain-layer { opacity: .04; }
     </div>
   </div>
   <p class="lead" data-step="6">Le modèle, on le choisit. <strong>Le harnais, c'est vous qui le concevez : les décisions produit vivent là.</strong></p>
+</section>
+
+<section class="slide harn-mine" data-tag="Brique 8 · À vous">
+  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Le harnais<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
+  <h2>Votre harnais, <em>vous l'avez déjà commencé</em></h2>
+  <div class="hm-grid">
+    <div class="hm"><code>CLAUDE.md</code><b class="c-teal">Le contexte qui reste</b><span>Ce que Claude relit à chaque fois&nbsp;: sa mémoire du projet.</span></div>
+    <div class="hm"><code>docs/</code><b class="c-teal">Les documents</b><span>US, catalogue, tri&nbsp;: ce qu'il consulte au lieu d'inventer.</span></div>
+    <div class="hm"><code>docs/assistant.md</code><b class="c-amber">Une compétence</b><span>Des réglages réutilisables&nbsp;: c'est le début d'un skill.</span></div>
+    <div class="hm"><code>« Autoriser&nbsp;? »</code><b class="c-sky">Les permissions</b><span>Chaque fois que Claude Code vous demande avant d'écrire un fichier.</span></div>
+    <div class="hm"><code>lire → écrire → vérifier</code><b class="c-rose">La boucle</b><span>Il agit, regarde le résultat, corrige.</span></div>
+  </div>
+  <div style="display:flex;gap:28px;align-items:center;margin-top:auto"><div class="ccbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Le prompt est à copier sur <b>benjamin.arthuys.com/session</b></span></div><p class="lead" style="margin:0">Demandez-lui de vous <strong>expliquer son propre harnais.</strong></p></div>
+  <template class="cc" data-t="Brique 8 · Mon harnais">Montre-moi l'arborescence du projet Music Moods. Pour chaque fichier, explique en une phrase à quoi il te sert quand on travaille ensemble.</template>
 </section>
 
 <section class="slide pic b2" data-tag="Brique 8 · Image">
@@ -1838,19 +1954,36 @@ html.light .grain-layer { opacity: .04; }
   </div>
 </section>
 
-<section class="slide skin-bone b2" data-tag="Synthèse · Pratique" data-mode="salle" data-note="20 min">
-  <div class="eyebrow"><span class="dot"></span>Seul</div>
+<section class="slide skin-bone" data-tag="Synthèse · Pratique" data-mode="salle" data-note="15 min">
+  <div class="eyebrow"><span class="dot"></span>Synthèse · Seul</div>
   <h2>À vous&nbsp;: choisissez la brique</h2>
   <div class="split">
     <div style="display:flex;flex-direction:column">
       <ol class="steps">
-        <li><div>Reprenez vos US qui méritent l'IA</div></li>
-        <li><div>Pour chacune, choisissez une brique<span>Automatisation, workflow IA, assistant, agent, avec ou sans documents</span></div></li>
-        <li><div>Justifiez en une phrase</div></li>
+        <li><div>Reprenez les US qui méritent l'IA<span>Celles de votre docs/tri.md.</span></div></li>
+        <li><div>Choisissez une brique, seul<span>Automatisation, workflow IA, assistant, agent, avec ou sans documents. Votez sur /session.</span></div></li>
+        <li><div>Confrontez avec Claude<span>Il compare, explique les désaccords et écrit docs/briques.md.</span></div></li>
       </ol>
-      <div class="livrable" style="border-color:var(--amber)"><b style="color:var(--amber)">Règle d'or</b>La brique la plus simple qui livre la valeur</div>
+      <div class="livrable"><b>Règle d'or</b>La brique la plus simple qui livre la valeur</div>
+      <div class="ccbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Le prompt est à copier sur <b>benjamin.arthuys.com/session</b></span></div>
     </div>
-    <div class="timer" data-min="20"></div>
+    <div class="timer" data-min="15"></div>
+  </div>
+  <template class="cc" data-t="Synthèse · Choisir la brique">Lis docs/tri.md. Pour chaque US qui mérite l'IA, propose la brique la plus simple qui livre la valeur : automatisation, workflow IA, assistant ou agent, avec ou sans documents.
+
+Voici mon choix : [collez votre choix ici]
+
+Compare avec le tien et explique chaque désaccord en une phrase. Enregistre le résultat dans docs/briques.md.</template>
+</section>
+
+<section class="slide" data-tag="Synthèse · Vote" data-mode="vote" data-note="Votez sur votre téléphone" data-act="brique">
+  <div class="eyebrow"><span class="dot"></span>Synthèse · On compare</div>
+  <div class="poll">
+    <div style="display:flex;flex-direction:column;gap:28px">
+      <p class="bigq">Quelle brique pour chaque US&nbsp;?</p>
+      <p class="lead" style="color:var(--muted)">Mêmes US, mêmes questions. <strong>Les écarts, c'est là qu'on apprend.</strong></p>
+    </div>
+    <div class="tile hl" style="align-self:center"><span class="label">Pour voter</span><h3 style="font-size:26px;white-space:nowrap">benjamin.arthuys.com/session</h3><p>Une réponse par user story.</p></div>
   </div>
 </section>
 
@@ -1894,17 +2027,21 @@ html.light .grain-layer { opacity: .04; }
 
 <section class="slide cl" data-tag="Clôture">
   <div class="eyebrow"><span class="dot"></span>Avant la séance 2</div>
-  <h2>Préparez votre Claude</h2>
+  <h2>Gardez votre projet Music Moods</h2>
   <div class="split" style="grid-template-columns:1fr 520px">
-    <ol class="steps">
-      <li><div>Créez un projet « Music Moods » dans Claude<span>Votre compte de l'atelier avec Jonathan suffit</span></div></li>
-      <li><div>Ajoutez-y vos US qualifiées<span>Avec la brique choisie pour chacune, comme document du projet</span></div></li>
-      <li><div>Envoyez un premier message<span>« Propose-moi 5 titres pour un dimanche matin pluvieux. »</span></div></li>
-      <li><div>Postez une capture dans le canal de la formation</div></li>
-      <li><div>Choisissez 1 ou 2 US « championnes »</div></li>
-    </ol>
+    <div style="display:flex;flex-direction:column">
+      <ol class="steps">
+        <li><div>Gardez le dossier music-moods<span>On repart de là la semaine prochaine, dans Claude Code.</span></div></li>
+        <li><div>Choisissez 1 ou 2 US « championnes »<span>Celles sur lesquelles vous construirez le prototype. Le prompt les ajoute à CLAUDE.md.</span></div></li>
+        <li><div>Postez une capture de votre projet<span>L'arborescence, dans le canal de la formation.</span></div></li>
+      </ol>
+      <div class="ccbadge"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg><span>Le prompt est à copier sur <b>benjamin.arthuys.com/session</b></span></div>
+    </div>
     <div class="tile hl"><span class="label">Important</span><h3>Si ça bloque, dites-le avant la séance.</h3><p>Pas pendant : on aura besoin de tout le monde prêt dès la première minute.</p></div>
   </div>
+  <template class="cc" data-t="Avant la séance 2 · Mes US championnes">Ajoute dans CLAUDE.md une section « US championnes » : les 1 ou 2 US sur lesquelles je veux construire le prototype, et pourquoi.
+
+Mes US championnes : [vos choix ici]</template>
 </section>
 
 <section class="slide title-slide cl" data-tag="Clôture" data-act="repart">
