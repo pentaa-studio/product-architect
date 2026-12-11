@@ -3196,7 +3196,7 @@ function defs(acc){return `<defs>
     ear:   { foal: [[136,-292],[140,-322],[152,-296]], adult: [[164,-316],[172,-348],[184,-316]] },
     eye:   { foal: [176,-268], adult: [205,-290] },
     nose:  { foal: [213,-232], adult: [254,-240] },
-    brain: { foal: [158,-278], adult: [186,-296] },
+    brain: { foal: [37,-195], adult: [59,-316] },
     tailA: { foal: [-120,-204], adult: [-148,-206] },
     legs: { // point d'attache, longueur haut, bas, épaisseur haut, bas
       foal:  { nf: [104,-164], ff: [86,-166], nh: [-92,-168], fh: [-74,-170], l1: 84, l2: 86, w1: 15, w2: 10 },
@@ -3223,56 +3223,13 @@ function defs(acc){return `<defs>
   };
   let gradN = 0;
   /* Dessine le cheval. o.age : 0 poulain → 1 adulte. o.legs(n) → [angle haut, angle bas] en radians (0 = vertical). */
+  /* Le cheval : une image low poly (tête à droite), posée les sabots à y = 0.
+     o.age : 0 poulain (plus petit) → 1 adulte. o.t : le temps, pour la respiration. o.filter : une autre robe. */
+  const HW = 245, HH = 360;
   function horseSVG(o) {
-    const a = o.age, c = COATS[o.coat || 'chestnut'], id = 'hg' + (++gradN);
-    const pick = k => Array.isArray(SH[k].foal[0]) ? lerpPts(SH[k].foal, SH[k].adult, a) : L2(SH[k].foal, SH[k].adult, a);
-    const LG = SH.legs, lg = k => L2(LG.foal[k], LG.adult[k], a), ln = k => lerp(LG.foal[k], LG.adult[k], a);
-    const l1 = ln('l1'), l2 = ln('l2'), w1 = ln('w1'), w2 = ln('w2');
-    let s = `<defs><linearGradient id="${id}" gradientUnits="userSpaceOnUse" x1="0" y1="-330" x2="0" y2="-120"><stop offset="0" stop-color="${c.hi}"/><stop offset=".55" stop-color="${c.mid}"/><stop offset="1" stop-color="${c.lo}"/></linearGradient>`
-      + `<radialGradient id="${id}s" cx=".35" cy=".25" r=".9"><stop offset="0" stop-color="#fff" stop-opacity=".28"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></radialGradient></defs>`;
-    const leg = (k, far) => {
-      const A = lg(k), [t1, t2] = o.legs ? o.legs(k) : [0, 0];
-      const K = [A[0] + Math.sin(t1) * l1, A[1] + Math.cos(t1) * l1], F = [K[0] + Math.sin(t2) * l2, K[1] + Math.cos(t2) * l2];
-      const col = far ? c.legFar : c.leg;
-      // Une jambe effilée : large en haut, fine au boulet, avec un genou marqué.
-      const side = (P, Q, w) => { const dx = Q[0] - P[0], dy = Q[1] - P[1], n = Math.hypot(dx, dy) || 1; return [-dy / n * w / 2, dx / n * w / 2]; };
-      const s1 = side(A, K, w1), s2 = side(K, F, w2), wk = (w1 * .55 + w2 * .45);
-      const sk = side(A, F, wk);
-      const pts = [[A[0] + s1[0], A[1] + s1[1] - 10], [K[0] + sk[0], K[1] + sk[1]], [F[0] + s2[0] * .9, F[1] + s2[1] * .9 - 10],
-        [F[0] - s2[0] * .9, F[1] - s2[1] * .9 - 10], [K[0] - sk[0], K[1] - sk[1]], [A[0] - s1[0], A[1] - s1[1] - 10]];
-      const d = `M ${f1(pts[0][0])} ${f1(pts[0][1])} Q ${f1(pts[1][0])} ${f1(pts[1][1])} ${f1((pts[1][0] + pts[2][0]) / 2)} ${f1((pts[1][1] + pts[2][1]) / 2)} L ${f1(pts[2][0])} ${f1(pts[2][1])} L ${f1(pts[3][0])} ${f1(pts[3][1])} L ${f1((pts[4][0] + pts[3][0]) / 2)} ${f1((pts[4][1] + pts[3][1]) / 2)} Q ${f1(pts[4][0])} ${f1(pts[4][1])} ${f1(pts[5][0])} ${f1(pts[5][1])} Z`;
-      const hw = w2 * .8;
-      return `<path d="${d}" fill="${col}"/>`
-        + `<path d="M ${f1(F[0] - hw)} ${f1(F[1])} L ${f1(F[0] - hw * .8)} ${f1(F[1] - 12)} L ${f1(F[0] + hw * .8)} ${f1(F[1] - 12)} L ${f1(F[0] + hw * 1.15)} ${f1(F[1])} Z" fill="#2B2B33"/>`;
-    };
-    s += `<g fill="none">${leg('ff', 1)}${leg('fh', 1)}</g>`;
-    // queue
-    const TA = pick('tailA'), sw = o.tail || 0;
-    s += `<path d="M ${f1(TA[0])} ${f1(TA[1])} C ${f1(TA[0] - 40)} ${f1(TA[1] + 20)}, ${f1(TA[0] - 46 + sw * 20)} ${f1(TA[1] + 80)}, ${f1(TA[0] - 30 + sw * 30)} ${f1(TA[1] + lerp(95, 125, a))}" stroke="${c.mane}" stroke-width="${f1(lerp(12, 20, a))}" stroke-linecap="round" fill="none"/>`;
-    // cou, corps, tête
-    s += `<path d="${smooth(pick('neck'))}" fill="url(#${id})"/>`;
-    s += `<path d="${smooth(pick('body'))}" fill="url(#${id})"/><path d="${smooth(pick('body'))}" fill="url(#${id}s)"/>`;
-    const lgN = k => lg(k);
-    const SHd = lgN('nf'), HPd = lgN('nh');
-    s += `<ellipse cx="${f1(HPd[0] + 4)}" cy="${f1(HPd[1] - lerp(22, 36, a))}" rx="${f1(lerp(34, 52, a))}" ry="${f1(lerp(30, 46, a))}" fill="url(#${id})"/>`;
-    s += `<ellipse cx="${f1(SHd[0] - 2)}" cy="${f1(SHd[1] - lerp(20, 32, a))}" rx="${f1(lerp(26, 40, a))}" ry="${f1(lerp(28, 42, a))}" fill="url(#${id})"/>`;
-    s += `<ellipse cx="${f1(lerp(HPd[0], SHd[0], .5))}" cy="${f1(SHd[1] - 4)}" rx="${f1(lerp(70, 100, a))}" ry="${f1(lerp(8, 12, a))}" fill="${c.lo}" opacity=".35"/>`;
-    const H = pick('head');
-    s += `<path d="${smooth(H)}" fill="url(#${id})"/>`;
-    // museau plus clair
-    const N = pick('nose');
-    s += `<ellipse cx="${f1(N[0] - 4)}" cy="${f1(N[1] + 4)}" rx="${f1(lerp(14, 18, a))}" ry="${f1(lerp(10, 13, a))}" fill="${c.muzzle}" opacity=".8"/><ellipse cx="${f1(N[0])}" cy="${f1(N[1])}" rx="3" ry="2.2" fill="#3A2A20"/>`;
-    // crinière
-    const NK = pick('neck');
-    s += `<path d="M ${f1(NK[3][0] + 2)} ${f1(NK[3][1] - 6)} C ${f1(NK[2][0] - 4)} ${f1(NK[2][1] - 10)}, ${f1(NK[1][0] - 8)} ${f1(NK[1][1] - 8)}, ${f1(NK[0][0] - 6)} ${f1(NK[0][1] - 2)}" stroke="${c.mane}" stroke-width="${f1(lerp(9, 14, a))}" stroke-linecap="round" fill="none"/>`;
-    const E = pick('ear');
-    s += `<path d="M ${E.map(p => f1(p[0]) + ' ' + f1(p[1])).join(' L ')} Z" fill="${c.lo}"/>`;
-    const Y = pick('eye');
-    s += `<circle cx="${f1(Y[0])}" cy="${f1(Y[1])}" r="${f1(lerp(6.5, 5, a))}" fill="#1E1A24"/><circle cx="${f1(Y[0] + 1.8)}" cy="${f1(Y[1] - 1.8)}" r="1.8" fill="#fff"/>`;
-    s += `<g fill="none">${leg('nh')}${leg('nf')}</g>`;
-    return s;
+    const sc = lerp(.62, 1, o.age), br = 1 + Math.sin((o.t || 0) * 2.2) * .008;
+    return `<g transform="scale(${(sc).toFixed(4)} ${(sc * br).toFixed(4)})"${o.filter ? ` style="filter:${o.filter}"` : ''}><image href="img/horse.png" x="${-HW / 2}" y="${-HH}" width="${HW}" height="${HH}"/></g>`;
   }
-
   /* ---------- Le cerveau : un réseau dont chaque trait est un paramètre ---------- */
   const BN = [], BE = [];
   for (let i = 0; i < 26; i++) { const r = Math.sqrt(rnd(i * 2.3)) * 1, th = rnd(i * 5.1) * Math.PI * 2; BN.push([Math.cos(th) * r * 24, Math.sin(th) * r * 15]); }
@@ -3280,7 +3237,7 @@ function defs(acc){return `<defs>
   // mode : 'random' (poids au hasard), 'learn' (mix 0→1), 'reward', 'frozen', 'dark'
   function brainSVG(C, op, t, mode, mix) {
     if (op <= 0) return '';
-    let s = `<g transform="translate(${f1(C[0])} ${f1(C[1])})" opacity="${f1(op)}">`;
+    let s = `<g transform="translate(${f1(C[0])} ${f1(C[1])}) scale(.62)" opacity="${f1(op)}">`;
     s += `<ellipse rx="31" ry="21" fill="#14142a" opacity=".86"/><ellipse rx="31" ry="21" fill="none" stroke="#9AA8FF" stroke-width=".8" opacity=".7"/>`;
     BE.forEach(([i, j, r], k) => {
       let col, w = .5 + r * 1.3, o2 = .85;
@@ -3323,28 +3280,28 @@ function defs(acc){return `<defs>
 
   /* ---------- Les scènes : la cible caméra par clic, et ce qu'on dessine ---------- */
   const SCENES = {
-    intro: { cams: [{ x: 0, y: -200, z: .62 }], draw(t, at, ts, tin) {
+    intro: { cams: [{ x: 0, y: -150, z: 1.05 }], draw(t, at, ts, tin) {
       const born = eOC(tin / 1.6);
-      return { world: `<g opacity="${f1(born)}" transform="translate(0 ${f1((1 - born) * 30)})">${horseSVG({ age: 0, legs: standing(t, .02), tail: Math.sin(t * 1.5) })}</g>` };
+      return { world: `<g opacity="${f1(born)}" transform="translate(0 ${f1((1 - born) * 30)})">${horseSVG({ age: 0, t })}</g>` };
     } },
-    foal: { cams: [{ x: 20, y: -190, z: 1.25 }, { x: 158, y: -278, z: BRAIN_Z }, { x: 158, y: -278, z: BRAIN_Z }, { x: 120, y: -250, z: 2.4 }], draw(t, at, ts) {
+    foal: { cams: [{ x: 0, y: -120, z: 1.6 }, { x: 37, y: -195, z: BRAIN_Z }, { x: 37, y: -195, z: BRAIN_Z }, { x: 20, y: -150, z: 2.2 }], draw(t, at, ts) {
       const B = SH.brain.foal, op = at >= 1 ? eOC((at === 1 ? ts : 9) / 1.2) : 0;
-      let w = horseSVG({ age: 0, legs: standing(t, at >= 3 ? .06 : .025), tail: Math.sin(t * 1.5) }) + brainSVG(B, op, t, at >= 3 ? 'chaos' : 'random');
+      let w = horseSVG({ age: 0, t }) + brainSVG(B, op, t, at >= 3 ? 'chaos' : 'random');
       let o = '';
       if (at >= 1 && at < 3) o += chip(1150, 250, '1 trait = 1 connexion = 1 paramètre', '', eOC((at === 1 ? ts : 9) / .8));
       if (at === 2) { const nb = Math.round(405 * eOC(ts / 2.2)); o += `<g opacity="${f1(eOC(ts / .5))}"><text x="1150" y="820" text-anchor="middle" class="lp-big">${nb} milliards</text><text x="1150" y="860" text-anchor="middle" class="lp-cap">de paramètres dans le plus gros Llama 3</text></g>`; }
       if (at >= 3) { const g = 'kzrf ≈ trö blup ##q mzz ✕ prrt'; o += `<g opacity="${f1(eOC(ts / .4))}"><rect x="1270" y="250" width="320" height="86" rx="22" class="lp-bubble"/><text x="1430" y="302" text-anchor="middle" class="lp-noise">${g.split('').map((ch, i) => rnd(i + Math.floor(t * 12)) > .5 ? ch : '▒').join('').slice(0, 18)}</text></g>`; }
       return { world: w, over: o };
     } },
-    herd: { cams: [{ x: 0, y: -210, z: .78 }, { x: 0, y: -210, z: .82 }, { x: 158, y: -278, z: BRAIN_Z }, { x: 0, y: -210, z: .8 }], draw(t, at, ts) {
-      const H = [[-250, -70, 'grey', .62, 0], [40, -95, 'black', .56, 1.3], [330, -75, 'bay', .6, 2.1]];
-      let w = H.map(([x, y, coat, s, ph]) => `<g transform="translate(${x} ${y}) scale(${s})" opacity=".75">${horseSVG({ age: 1, coat, legs: gallop(t * 1.4 + ph), tail: Math.sin(t * 2 + ph) })}</g>`).join('');
-      w += horseSVG({ age: .12, legs: standing(t, .02), tail: Math.sin(t * 1.5) });
+    herd: { cams: [{ x: 0, y: -170, z: .9 }, { x: 0, y: -170, z: .95 }, { x: 37, y: -195, z: BRAIN_Z }, { x: 0, y: -170, z: .92 }], draw(t, at, ts) {
+      const H = [[-230, -60, 'grayscale(1) brightness(1.45)', .7, 0], [30, -85, 'brightness(.45) saturate(.6)', .64, 1.3], [290, -65, 'saturate(.7) brightness(.8)', .68, 2.1]];
+      let w = H.map(([x, y, coat, s, ph]) => `<g transform="translate(${x} ${y}) scale(${s})" opacity=".8"><g transform="translate(0 ${f1(-Math.abs(Math.sin(t * 2.4 + ph)) * 8)})">${horseSVG({ age: 1, filter: coat, t: t + ph })}</g></g>`).join('');
+      w += horseSVG({ age: .12, t });
       const mix = at >= 2 ? eOC((at === 2 ? ts : 9) / 4.5) : 0;
       w += brainSVG(SH.brain.foal, at === 2 ? eOC(ts / 1) : 0, t, 'learn', mix);
       const WORDS = ['dimanche', 'matin', 'la', 'playlist', 'est', 'douce', 'le', 'chat', 'dort', 'sur', 'le', 'tapis', 'il', 'pleut', 'ce', 'soir'];
       if (at >= 1 && at !== 2) WORDS.forEach((wd, i) => {
-        const q = ((t * .32 + i / WORDS.length) % 1), x = lerp(-330 + (i % 4) * 220, 158, q), y = lerp(-310 - (i % 3) * 30, -280, q);
+        const q = ((t * .32 + i / WORDS.length) % 1), x = lerp(-330 + (i % 4) * 220, 35, q), y = lerp(-330 - (i % 3) * 30, -205, q);
         w += `<text x="${f1(x)}" y="${f1(y)}" class="lp-word" font-size="${f1(26 - q * 10)}" opacity="${f1(Math.sin(q * Math.PI))}">${wd}</text>`;
       });
       let o = '';
@@ -3352,7 +3309,7 @@ function defs(acc){return `<defs>
       if (at >= 3) ['grammaire', 'des faits', 'des styles'].forEach((wd, i) => { o += chip(930 + i * 220, 820, wd, 'ok', eOC((ts - i * .25) / .5)); });
       return { world: w, over: o };
     } },
-    train: { cams: [{ x: 30, y: -205, z: 1.1 }, { x: 30, y: -205, z: 1.1 }, { x: 186, y: -296, z: 4.2 }], draw(t, at, ts, tin) {
+    train: { cams: [{ x: 0, y: -190, z: 1.15 }, { x: 0, y: -190, z: 1.15 }, { x: 59, y: -316, z: 4.2 }], draw(t, at, ts, tin) {
       const age = eOC(tin / 2.2);
       const B = L2(SH.brain.foal, SH.brain.adult, age);
       let w = horseSVG({ age, legs: standing(t, .015), tail: Math.sin(t * 1.5) });
@@ -3368,12 +3325,12 @@ function defs(acc){return `<defs>
       if (at >= 2) o += chip(1150, 250, 'Il suit la consigne', 'ok', eOC(ts / .6));
       return { world: w, over: o };
     } },
-    race: { cams: [{ x: 40, y: -200, z: 1.05 }, { x: 40, y: -200, z: 1.05 }, { x: 186, y: -296, z: 4.2 }], draw(t, at, ts) {
+    race: { cams: [{ x: 0, y: -190, z: 1.1 }, { x: 0, y: -190, z: 1.1 }, { x: 59, y: -316, z: 4.2 }], draw(t, at, ts) {
       const ph = t * 7.5, bob = -Math.abs(Math.sin(ph)) * 16;
       let w = '';
       for (let i = 0; i < 16; i++) { const x = 700 - ((t * 900 + i * 160) % 1700), y = -10 - rnd(i) * 260; w += `<line x1="${f1(x)}" y1="${f1(y)}" x2="${f1(x + 80 + rnd(i + 3) * 120)}" y2="${f1(y)}" class="lp-speed"/>`; }
       for (let i = 0; i < 8; i++) { const q = ((t * 1.4 + i / 8) % 1); w += `<circle cx="${f1(-170 - q * 260)}" cy="${f1(-6 - q * 40 - rnd(i) * 30)}" r="${f1(6 + q * 14)}" class="lp-dust" opacity="${f1(.5 * (1 - q))}"/>`; }
-      w += `<g transform="translate(0 ${f1(bob)}) rotate(${f1(Math.sin(ph) * 2.5)} 0 -170)">${horseSVG({ age: 1, legs: gallop(ph), tail: Math.sin(ph) * .8 + .8 })}`;
+      w += `<g transform="translate(0 ${f1(bob)}) rotate(${f1(Math.sin(ph) * 2.5)} 0 -170)">${horseSVG({ age: 1, t })}`;
       w += brainSVG(SH.brain.adult, at >= 1 ? eOC((at === 1 ? ts : 9) / 1) : 0, t, at >= 2 ? 'dark' : 'frozen') + '</g>';
       let o = '';
       if (at >= 1) o += chip(1150, 250, '🔒  Poids figés : il n’apprend plus en courant', '', eOC((at === 1 ? ts : 9) / .5));
