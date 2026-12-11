@@ -7,6 +7,16 @@ import type { NextConfig } from "next";
 const VOTE = "https://music-moods-vote.vercel.app";
 
 const nextConfig: NextConfig = {
+  // Old article addresses that may already be shared or indexed.
+  async redirects() {
+    return [
+      {
+        source: "/blog/morjana-puce-quantique-abondance",
+        destination: "/blog/majorana-puce-quantique-abondance",
+        permanent: true,
+      },
+    ];
+  },
   async rewrites() {
     return [
       { source: "/:room(s1|s2|s3|session)", destination: `${VOTE}/:room` },
