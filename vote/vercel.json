@@ -1,6 +1,14 @@
 {
   "rewrites": [
     {
+      "source": "/accueil",
+      "destination": "/accueil.html"
+    },
+    {
+      "source": "/espace",
+      "destination": "/espace.html"
+    },
+    {
       "source": "/animateur",
       "destination": "/host.html"
     },
@@ -9,7 +17,7 @@
       "destination": "/presenter.html"
     },
     {
-      "source": "/:room((?!api|host|index|favicon|deck|presenter|presentateur)[a-z0-9-]{1,20})",
+      "source": "/:room((?!api|host|index|favicon|deck|presenter|presentateur|accueil|espace)[a-z0-9-]{1,20})",
       "destination": "/index.html"
     }
   ],

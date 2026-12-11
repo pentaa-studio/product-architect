@@ -2,6 +2,7 @@ import { putJSON, bust, readBody, send, room } from './_store.js';
 import { readState, readSlide, session } from './_logic.js';
 import { getJSON } from './_store.js';
 import { findAct, publicAct } from './_q.js';
+import { isHost } from './_auth.js';
 
 export default async function handler(req, res) {
   try {
@@ -15,6 +16,7 @@ export default async function handler(req, res) {
     }
     if (req.method === 'POST') {
       const b = await readBody(req);
+      if (!isHost(req, b.k)) return send(res, 401, { error: 'mot de passe' });
       const r = room(b.r);
       if (b.slide) {
         const v = b.slide, num = (x, max) => Math.max(0, Math.min(max, Math.floor(Number(x) || 0)));

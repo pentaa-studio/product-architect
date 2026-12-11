@@ -158,7 +158,7 @@ function askKey(msg){
 
 async function boot(){
   $('#roomlbl').textContent=room.toUpperCase();
-  try{const r=await api('/api/state',{check:true});acts=r.acts}catch(e){return askKey(KEY?'Clé incorrecte, réessayez':'Clé animateur')}
+  try{const r=await api('/api/state',{check:true});acts=r.acts}catch(e){return askKey(KEY?'Mot de passe incorrect, réessayez':'Mot de passe formateur')}
   const s=await api(`/api/state?r=${room}`); s.act=s.act?.id??s.act; state=s; $('#stitle').textContent=s.title||room;
   if(!acts.length){$('#title').textContent='Aucune activité pour '+room;return}
   const i=acts.findIndex(a=>a.id===s.act); sel=i>=0?i:0;

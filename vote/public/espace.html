@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Music Moods · Votre espace</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Abel&family=Anonymous+Pro:wght@400;700&family=Figtree:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="/style.css">
+<style>
+[hidden]{display:none!important}
+body{min-height:100vh}
+.wrap{position:relative;z-index:1;max-width:1120px;margin:0 auto;padding:48px 24px 90px;display:grid;gap:56px}
+.lbl{font-family:"Anonymous Pro",monospace;font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--mist)}
+h1{font-size:clamp(40px,6vw,72px);line-height:.98;margin:10px 0 18px;font-weight:800;letter-spacing:-.025em}
+.intro{font-size:19px;line-height:1.5;color:var(--mist);max-width:640px;margin:0}
+h2{font-size:28px;margin:0 0 6px;font-weight:800}
+.sub{margin:0 0 22px;color:var(--mist)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.ses{display:grid;border:1px solid var(--line);border-radius:22px;background:var(--night2);overflow:hidden;text-decoration:none;color:inherit;transition:transform .25s,border-color .25s}
+.ses:hover{transform:translateY(-4px);border-color:var(--imago)}
+.ses .pic{aspect-ratio:4/3;background:#f7f1e8;overflow:hidden}
+.ses .pic img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s}
+.ses:hover .pic img{transform:scale(1.04)}
+.ses .txt{padding:18px 20px 22px;display:grid;gap:8px}
+.ses h3{margin:0;font-size:20px;line-height:1.25}
+.go{font-weight:800;color:var(--imago);font-size:14px}
+.res{display:grid;gap:12px}
+.r{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:center;padding:18px 22px;border:1px solid var(--line);border-radius:18px;background:var(--night2);text-decoration:none;color:inherit;transition:border-color .2s}
+.r:hover{border-color:var(--violet)}
+.r .k{font-family:"Anonymous Pro",monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;padding:6px 10px;border-radius:99px;background:var(--night);border:1px solid var(--line);color:var(--imago);white-space:nowrap}
+.r b{font-size:17px}
+.r p{margin:4px 0 0;color:var(--mist);font-size:14px;line-height:1.45}
+.r .arr{font-size:20px;color:var(--mist)}
+.soon{border:1px dashed var(--line);border-radius:18px;padding:26px;color:var(--mist);text-align:center}
+.login{position:relative;z-index:1;max-width:440px;margin:14vh auto 0;padding:0 24px;display:grid;gap:14px}
+.login h1{font-size:44px}
+.login input{background:var(--night2);border:1px solid var(--line);color:var(--bone);border-radius:14px;padding:16px 18px;font-family:"Anonymous Pro",monospace;font-size:22px;letter-spacing:.14em;text-transform:uppercase;text-align:center}
+.login input:focus{outline:2px solid var(--violet)}
+.btn{display:inline-flex;justify-content:center;padding:14px 18px;border-radius:99px;background:var(--imago);color:var(--night);font-weight:800;font-size:16px}
+.btn.ghost{background:none;border:1px solid var(--line);color:var(--mist);font-size:13px;padding:8px 14px}
+.err{color:#ff8a8a;font-size:14px;margin:0;min-height:1em;text-align:center}
+.foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
+@media (max-width:600px){.r{grid-template-columns:1fr auto}.r .k{grid-column:1/-1;justify-self:start}}
+</style>
+</head>
+<body>
+<div class="grain"></div>
+
+<form class="login" id="login" hidden>
+  <span class="lbl">Music Moods · Copiloter un produit IA</span>
+  <h1>Votre <span class="iri">espace</span></h1>
+  <p class="intro" style="font-size:16px">Entrez le code que Benjamin vous a donné.</p>
+  <input type="text" id="code" placeholder="CODE" autocomplete="off" spellcheck="false" required maxlength="24">
+  <button class="btn" type="submit">Entrer</button>
+  <p class="err" id="err"></p>
+</form>
+
+<main class="wrap" id="app" hidden>
+  <header>
+    <span class="lbl">Music Moods · Copiloter un produit IA</span>
+    <h1>Votre <span class="iri">espace</span></h1>
+    <p class="intro">Les slides des séances pour revenir sur une notion, et des contenus choisis pour aller plus loin. Cet espace s'enrichit au fil de la formation.</p>
+  </header>
+  <section>
+    <h2>Revoir les séances</h2>
+    <p class="sub">Les flèches du clavier font avancer les slides.</p>
+    <div class="grid" id="sessions"></div>
+  </section>
+  <section>
+    <h2>Pour aller plus loin</h2>
+    <p class="sub">Une sélection réservée aux participants.</p>
+    <div class="res" id="res"></div>
+  </section>
+  <footer class="foot"><span class="lbl">Benjamin Arthuys · Formation Maestro PM × IA</span><button class="btn ghost" id="out">Se déconnecter</button></footer>
+</main>
+
+<script>
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const PICS={s1:'contexte',s2:'chaine',s3:'promesse'};
+const safe=u=>/^https?:\/\//i.test(u)||u.startsWith('/')?u:'#';
+async function load(){
+  const r=await fetch('/api/espace',{cache:'no-store'});
+  if(r.status===401){$('#login').hidden=false;$('#app').hidden=true;$('#code').focus();return}
+  const d=await r.json();$('#login').hidden=true;$('#app').hidden=false;
+  $('#sessions').innerHTML=d.sessions.length?d.sessions.map(s=>{const [n,...t]=s.title.split(' · ');return `<a class="ses" href="${s.deck}" target="_blank">
+    <div class="pic"><img src="/deck/img/${PICS[s.id]||'promesse'}.jpg" alt=""></div>
+    <div class="txt"><span class="lbl">${esc(n)}</span><h3>${esc(t.join(' · ')||n)}</h3><span class="go">Revoir les slides →</span></div></a>`}).join(''):'<div class="soon">Les slides arrivent après chaque séance.</div>';
+  const label=id=>id?' · Séance '+id.slice(1):'';
+  $('#res').innerHTML=d.resources.length?d.resources.map(x=>`<a class="r" href="${esc(safe(x.url))}" target="_blank" rel="noopener">
+    <span class="k">${esc(x.kind)}${label(x.session)}</span><div><b>${esc(x.title)}</b>${x.desc?`<p>${esc(x.desc)}</p>`:''}</div><span class="arr">↗</span></a>`).join(''):'<div class="soon">Bientôt ici : des articles, des outils et des templates choisis pour vous.</div>';
+}
+$('#login').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';
+  const r=await fetch('/api/auth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({role:'student',code:$('#code').value})});
+  if(!r.ok){$('#err').textContent=(await r.json()).error;return} load()};
+$('#out').onclick=async()=>{await fetch('/api/auth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({logout:'student'})});location.reload()};
+load();
+</script>
+</body>
+</html>
