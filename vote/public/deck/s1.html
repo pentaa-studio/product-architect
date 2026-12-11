@@ -1500,6 +1500,29 @@ template.cc { display: none; }
 .mt-key p { margin: 0; font-size: 32px; font-family: var(--f-display); font-weight: 800; }
 .mt-key strong { color: #c8f542; }
 .mt-key span { flex: none; font-family: var(--f-mono); font-size: 13px; color: #8d88a6; }
+
+/* Brique 5 : la grille */
+.gr-head { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 24px; }
+.gr-head h2 { margin: 0; }
+.gr-shot { flex: none; display: flex; align-items: center; gap: 10px; padding: 10px 18px; border-radius: 999px; border: 2px dashed #3b5bff; color: #3b5bff; font-family: var(--f-mono); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; }
+.gr-shot::before { content: ''; width: 18px; height: 14px; border: 2px solid currentColor; border-radius: 4px; box-shadow: inset 0 0 0 3px #fff, inset 0 0 0 6px currentColor; }
+.gr-grid { display: grid; grid-template-columns: 1fr 470px; gap: 28px; align-items: start; }
+.gr-qs { display: grid; gap: 14px; }
+.gr-q { display: grid; grid-template-columns: 60px 1fr; gap: 20px; align-items: center; padding: 20px 26px; border-radius: 22px; background: #fff; box-shadow: 0 14px 40px -30px rgba(40,40,90,.4); }
+.gr-q svg { width: 60px; height: 60px; padding: 15px; border-radius: 16px; background: #eef1ff; fill: none; stroke: #3b5bff; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.gr-q small, .gr-v small, .gr-plus small { display: block; font-family: var(--f-mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.gr-q h3 { margin: 4px 0 4px; font-family: var(--f-display); font-weight: 800; font-size: 28px; line-height: 1.15; }
+.gr-q p { margin: 0; font-size: 19px; color: var(--muted); }
+.gr-side { display: grid; gap: 14px; }
+.gr-v { display: grid; gap: 10px; padding: 20px 22px; border-radius: 22px; background: #14121c; color: #fff; }
+.gr-v small { color: #8d88a6; margin-bottom: 2px; }
+.gr-l { display: grid; grid-template-columns: 130px 1fr; align-items: center; gap: 14px; padding: 12px 16px; border-radius: 14px; background: #24212f; font-size: 20px; }
+.gr-l b { font-family: var(--f-display); font-size: 22px; }
+.gr-0 b { color: #a9a4c0; }
+.gr-1 b { color: #f5b544; }
+.gr-2 { background: #c8f542; color: #14121c; }
+.gr-plus { padding: 18px 22px; border-radius: 22px; background: #fff; border: 2px solid #f5b544; }
+.gr-plus p { margin: 6px 0 0; font-size: 22px; line-height: 1.3; }
 </style>
 </head>
 <body>
@@ -2093,20 +2116,21 @@ Puis enregistre ce catalogue dans docs/catalogue.md : c'est le catalogue de test
   </div>
 </section>
 
-<section class="slide" data-tag="Brique 5 · Théorie">
+<section class="slide gr" data-tag="Brique 5 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · La grille · à garder en capture d'écran<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  <h2>Cette US mérite-t-elle l'IA&nbsp;?</h2>
-  <div class="grille">
-    <div class="gq" data-step="1"><span class="n">Q1</span><div><h3>Y a-t-il du flou à traiter&nbsp;?</h3><p>Du langage naturel, des goûts, des nuances, du contexte.</p></div></div>
-    <div class="gq" data-step="2"><span class="n">Q2</span><div><h3>Les règles sont-elles trop nombreuses pour être écrites en dur&nbsp;?</h3></div></div>
-    <div class="gq" data-step="3"><span class="n">Q3</span><div><h3>La réponse doit-elle s'adapter à chaque utilisateur&nbsp;?</h3></div></div>
+  <div class="gr-head"><h2>Cette US mérite-t-elle l'IA&nbsp;?</h2><span class="gr-shot">Faites une capture d'écran</span></div>
+  <div class="gr-grid">
+    <div class="gr-qs"><div class="gr-q" data-step="1"><svg viewBox="0 0 24 24"><path d="M4 9h12M7 13h13M4 17h10"/><path d="M17 9a3 3 0 1 0-3-3"/></svg><div><small>Question 1</small><h3>Y a-t-il du flou à traiter&nbsp;?</h3><p>Du langage naturel, des goûts, des nuances, du contexte.</p></div></div><div class="gr-q" data-step="2"><svg viewBox="0 0 24 24"><path d="M8 6h12M8 12h12M8 18h12"/><path d="M4 6h.01M4 12h.01M4 18h.01"/></svg><div><small>Question 2</small><h3>Les règles sont-elles trop nombreuses pour être écrites en dur&nbsp;?</h3><p>Si quelques «&nbsp;si… alors&nbsp;» suffisent, pas besoin d'IA.</p></div></div><div class="gr-q" data-step="3"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20a6 6 0 0 1 12 0"/><circle cx="17" cy="9" r="2.4"/><path d="M15.5 14.5A5 5 0 0 1 21 19"/></svg><div><small>Question 3</small><h3>La réponse doit-elle s’adapter à chaque utilisateur&nbsp;?</h3><p>Si tout le monde reçoit la même chose, pas besoin d'IA.</p></div></div></div>
+    <div class="gr-side">
+      <div class="gr-v" data-step="4">
+        <small>Comptez les oui</small>
+        <div class="gr-l gr-0"><b>0 oui</b><span>Pas d'IA, du dev classique</span></div>
+        <div class="gr-l gr-1"><b>1 oui</b><span>Peut-être, creusez</span></div>
+        <div class="gr-l gr-2"><b>2 ou 3 oui</b><span>Clairement de l'IA</span></div>
+      </div>
+      <div class="gr-plus" data-step="5"><small>Et toujours</small><p><strong>Peut-on tolérer une erreur&nbsp;?</strong> Si non, un humain valide.</p></div>
+    </div>
   </div>
-  <div class="verdict" data-step="4">
-    <div class="no"><b>3 non</b>Pas d'IA, du dev classique</div>
-    <div class="c-amber"><b>1 oui</b>Peut-être, creusez</div>
-    <div class="yes"><b>2-3 oui</b>Clairement de l'IA</div>
-  </div>
-  <p class="aside" data-step="5">Et un réflexe en plus : <b>peut-on tolérer une erreur&nbsp;?</b> Si non, il faudra un humain pour valider.</p>
 </section>
 
 <section class="slide" data-tag="Brique 5 · Démo">

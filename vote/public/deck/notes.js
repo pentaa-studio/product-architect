@@ -44,7 +44,7 @@ window.NOTES = {
     [2, "Main levée dans la visio (le bouton, pas la caméra). Compte à voix haute les mains, puis demande de les baisser.", "Clic 1 : la deuxième question. Il y aura beaucoup moins de mains : c'est tout l'écart que la brique va combler.", "Clic 2 : la phrase clé. Un levier, ça se pose là où ça soulève quelque chose. Et tout ne mérite pas un levier : c'est ce qu'on va trier."],
     [4, "Lis la citation en montrant l'écran : il voulait des vidéos, il a reçu un pavé de texte.", "Clics 1 à 3 : un fait par clic. L'IA ajoutée partout, la colère en une journée, et la confusion : la recherche classique n'avait pas disparu.", "Clic 4 : la morale. La recherche marchait. L'IA n'a pas résolu un problème, elle en a créé un. C'est pour ça qu'on trie les US."],
     [0.5, "Laisse l'image 5 secondes sans parler, puis lis la phrase. Clic : le lien avec la notion qui suit."],
-    [4, "Demande une capture d'écran de la grille."],
+    [4, "Demande une capture d'écran de la grille : ils s'en servent tout de suite après pour trier les 8 US.", "Clics 1 à 3 : une question par clic. Pour chacune, le contre-exemple aide : si quelques règles suffisent, si tout le monde reçoit la même chose, pas d'IA.", "Clic 4 : on compte les oui. Zéro, du dev classique. Un, on creuse. Deux ou trois, clairement de l'IA.", "Clic 5 : le réflexe en plus, toujours. Peut-on tolérer une erreur ? Si non, un humain valide."],
     [2, "Lis l'US, laisse un temps, puis passe la grille ligne par ligne."],
     [2, "Lis l'US, laisse un temps, puis passe la grille ligne par ligne."],
     [2, "Le piège : laisse-les voter avant de révéler la reformulation."],
