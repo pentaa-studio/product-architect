@@ -1172,6 +1172,25 @@ template.cc { display: none; }
 .gl-caret { display: inline-block; width: 4px; height: 36px; margin-left: 6px; vertical-align: -6px; background: #c8f542; animation: glBlink 1s steps(1) infinite; }
 @keyframes glBlink { 50% { opacity: 0; } }
 .gl-n { font-size: 22px; line-height: 1.4; margin: 0; opacity: .75; }
+
+/* Brique 1 : comment il choisit le mot suivant (la carte des mots) */
+.emb-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top: 12px; flex: 1; min-height: 0; }
+.emb-map { position: relative; border-radius: 28px; background: rgba(0,0,0,.035); min-height: 470px; overflow: hidden; }
+.emb-w { position: absolute; transform: translate(-50%, -50%); font-size: 26px; font-weight: 600; padding: 8px 16px; border-radius: 999px; background: #fff; box-shadow: 0 4px 14px rgba(30,30,80,.08); white-space: nowrap; transition: all .5s var(--ease); }
+.emb-w.far { color: var(--muted); font-weight: 400; }
+.emb-zone { position: absolute; left: 25%; top: 36%; width: 340px; height: 300px; transform: translate(-50%, -50%) scale(.6); border-radius: 50%; background: radial-gradient(circle, rgba(59,91,255,.28), rgba(139,92,246,.12) 55%, transparent 72%); opacity: 0; transition: opacity .6s, transform .8s var(--ease); }
+.emb-zone.on { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+.emb:has(.emb-txt li:nth-child(3).on) .emb-w.z { background: #3b5bff; color: #fff; transform: translate(-50%, -50%) scale(1.12); }
+.emb:has(.emb-txt li:nth-child(3).on) .emb-w.far { opacity: .35; }
+.emb-cap { position: absolute; left: 24px; bottom: 18px; font-family: var(--f-mono); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.emb-s { font-size: 34px; line-height: 1.3; margin: 0 0 26px; font-weight: 600; }
+.emb-gap { display: inline-block; min-width: 90px; border-bottom: 4px solid #3b5bff; color: #3b5bff; text-align: center; }
+.emb-txt ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 22px; }
+.emb-txt li { display: flex; gap: 20px; align-items: flex-start; }
+.emb-txt li > b { flex: none; width: 50px; height: 50px; border-radius: 50%; display: grid; place-items: center; background: #3b5bff; color: #fff; font-family: var(--f-display); font-size: 24px; }
+.emb-txt h3 { font-family: var(--f-display); font-weight: 800; font-size: 32px; margin: 2px 0 6px; line-height: 1.1; }
+.emb-txt p { font-size: 24px; line-height: 1.38; margin: 0; color: var(--muted); }
+.emb-txt p strong { color: #3b5bff; }
 </style>
 </head>
 <body>
@@ -1318,19 +1337,34 @@ US8 · En tant qu'auditeur, je veux que l'app prépare seule ma musique de la se
   </ol>
 </section>
 
-<section class="slide" data-tag="Brique 1 · Théorie" data-note="10 secondes">
+<section class="slide emb" data-tag="Brique 1 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Le LLM utile au PM<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
-  <h2>Un LLM, ça fait quoi&nbsp;?</h2>
-  <p class="sentence">Ma playlist du dimanche matin est <span class="slot"><span class="fill">douce</span><span class="caret"></span></span></p>
-  <div class="bars" data-step="1">
-    <div class="bar win" style="--p:42;--i:0"><span class="word">douce</span><span class="track"><span class="fillbar"></span></span><span class="pct" data-count="42">0 %</span></div>
-    <div class="bar" style="--p:23;--i:1"><span class="word">calme</span><span class="track"><span class="fillbar"></span></span><span class="pct" data-count="23">0 %</span></div>
-    <div class="bar" style="--p:11;--i:2"><span class="word">parfaite</span><span class="track"><span class="fillbar"></span></span><span class="pct" data-count="11">0 %</span></div>
-    <div class="bar" style="--p:8;--i:3"><span class="word">nostalgique</span><span class="track"><span class="fillbar"></span></span><span class="pct" data-count="8">0 %</span></div>
-    <div class="bar" style="--p:2;--i:4"><span class="word">nulle</span><span class="track"><span class="fillbar"></span></span><span class="pct" data-count="2">0 %</span></div>
-    <span class="bars-note">CHIFFRES ILLUSTRATIFS</span>
+  <h2>Comment il choisit le mot suivant&nbsp;?</h2>
+  <div class="emb-grid">
+    <div class="emb-map">
+      <span class="emb-zone" data-step="1"></span>
+      <span class="emb-w z" style="left:23%;top:30%">douce</span>
+      <span class="emb-w z" style="left:34%;top:20%">calme</span>
+      <span class="emb-w z" style="left:13%;top:52%">apaisante</span>
+      <span class="emb-w z" style="left:38%;top:42%">tranquille</span>
+      <span class="emb-w " style="left:22%;top:62%">mélancolique</span>
+      <span class="emb-w " style="left:74%;top:22%">énergique</span>
+      <span class="emb-w " style="left:86%;top:36%">festive</span>
+      <span class="emb-w " style="left:70%;top:40%">dansante</span>
+      <span class="emb-w far" style="left:78%;top:76%">frigo</span>
+      <span class="emb-w far" style="left:62%;top:86%">tapis</span>
+      <span class="emb-w far" style="left:90%;top:62%">toit</span>
+      <span class="emb-cap">Une carte à des milliers de dimensions, ici aplatie en deux</span>
+    </div>
+    <div class="emb-txt">
+      <p class="emb-s">« Ma playlist du dimanche matin est&nbsp;<span class="emb-gap">…</span>&nbsp;»</p>
+      <ol>
+        <li><b>1</b><div><h3>Chaque mot a sa place sur une carte</h3><p>En réalité, une liste de nombres&nbsp;: c'est l'<strong>embedding</strong>. Les mots de sens proche sont voisins.</p></div></li>
+        <li data-step="1"><b>2</b><div><h3>La phrase pointe une zone</h3><p>« Dimanche matin » l'oriente vers <strong>le calme</strong>.</p></div></li>
+        <li data-step="2"><b>3</b><div><h3>Il tire un mot de cette zone</h3><p><strong>Douce, calme, apaisante</strong> ont toutes leurs chances. « Frigo », presque aucune.</p></div></li>
+      </ol>
+    </div>
   </div>
-  <p class="punch" data-step="2">Il a été entraîné à <em>prédire le mot suivant</em>. Puis le suivant, puis le suivant.</p>
 </section>
 
 <section class="slide gpt-loop" data-tag="Brique 1 · Théorie">
