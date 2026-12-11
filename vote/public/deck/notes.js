@@ -79,7 +79,7 @@ window.NOTES = {
     [3, "Chat : leur US championne en une phrase, avant le clic."],
     [3, "Assume : « 5 sur 7 se sont trompés sur la Q3, c'est mon explication qui était floue. »", "Un clic par carte : contexte, mémoire, effort, paramètres.", "Le lien avec ce soir : l'effort et le contexte, ce sont des tokens, donc des coûts."],
     [3, "Demande à chacun de poster sa capture."],
-    [2, "Le fil du jour : huit briques. Toujours pareil : un peu de théorie, puis on construit.", "Clic 1 : la partie 1. Clic 2 : la partie 2."],
+    [2, "Le fil du jour : huit briques. Toujours pareil : un peu de théorie, puis on construit.", "Clic 1 : la partie 1. Clic 2 : la partie 2. Clic 3 : la phrase."],
     [0.5, "Partie 1 : 70 minutes, briques 1 à 4."],
     [0.5, "Laisse l'image 5 secondes sans parler, puis lis la phrase. Clic : le lien avec la notion qui suit."],
     [3, "Pari : un pourcentage dans le chat.", "Clic 1 : 95 %."],
