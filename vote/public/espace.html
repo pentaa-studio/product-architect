@@ -89,6 +89,8 @@ ul.res p{margin:4px 0 0;color:var(--mist);font-size:.9375rem;line-height:1.55}
 .ask .opt{border:1px solid var(--line);border-radius:99px;padding:10px 18px;background:none;cursor:pointer;font-size:.9375rem;transition:border-color .2s,background .2s,color .2s}
 .ask .opt:hover{border-color:var(--ink)}
 .ask .opt[aria-pressed="true"]{background:var(--morpho);border-color:var(--morpho);color:#fff}
+.ask .word{margin-top:12px;max-width:320px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 2px;font-size:1.0625rem;border-radius:0}
+.ask .word:focus{outline:none;border-bottom-color:var(--morpho)}
 .ask .name{margin-top:28px;display:flex;flex-direction:column;gap:8px;max-width:320px}
 .ask .name input{background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 2px;font-size:1.0625rem;border-radius:0}
 .ask .name input:focus{outline:none;border-bottom-color:var(--morpho)}
@@ -171,27 +173,37 @@ const link=x=>`<a href="${esc(safe(x.url))}" target="_blank" rel="noopener">${es
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let me=LS.get('mmv-me',null); if(!me||!me.pid){me={pid:Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4),name:''}}
 function ask(polls){
-  const p=(polls||[]).find(x=>!LS.get(`mm-done-${x.r}-${x.id}`,false)); const box=$('#ask');
-  if(!p){box.hidden=true;return}
-  const a=p.questions.map(()=>null);
+  const todo=(polls||[]).filter(x=>!LS.get(`mm-done-${x.r}-${x.id}`,false)); const box=$('#ask');
+  if(!todo.length){box.hidden=true;return}
+  const ans=todo.map(p=>p.kind==='word'?'':p.questions.map(()=>null));
+  const nQ=todo.reduce((n,p)=>n+(p.kind==='word'?1:p.questions.length),0);
+  const nb=['','Une question','Deux questions','Trois questions','Quatre questions','Cinq questions'][nQ]||`${nQ} questions`;
   box.hidden=false; box.classList.remove('done');
-  box.innerHTML=`<p class="label">Avant de commencer · 1 minute</p><h2>${esc(p.title)}</h2>
-    <p class="intro">Trois questions pour que je sache d'où vous partez. Rien n'est noté.</p>
-    ${p.questions.map((q,qi)=>`<div class="q"><p>${esc(q.q)}</p><div class="opts">${q.o.map((o,oi)=>`<button type="button" class="opt" data-q="${qi}" data-o="${oi}" aria-pressed="false">${esc(o)}</button>`).join('')}</div></div>`).join('')}
+  box.innerHTML=`<p class="label">Avant de commencer · 1 minute</p><h2>D'où partez-vous&nbsp;?</h2>
+    <p class="intro">${nb} pour que je sache d'où vous partez. Rien n'est noté.</p>
+    ${todo.map((p,pi)=>p.kind==='word'
+      ? `<div class="q"><p>${esc(p.title)}</p><input class="word" data-p="${pi}" maxlength="30" placeholder="Un mot" autocomplete="off"></div>`
+      : p.questions.map((q,qi)=>`<div class="q"><p>${esc(q.q)}</p><div class="opts">${q.o.map((o,oi)=>`<button type="button" class="opt" data-p="${pi}" data-q="${qi}" data-o="${oi}" aria-pressed="false">${esc(o)}</button>`).join('')}</div></div>`).join('')).join('')}
     <label class="name"><span class="label">Votre prénom</span><input id="askname" maxlength="24" autocomplete="given-name" placeholder="Camille" value="${esc(me.name)}"></label>
     <button class="pill send" id="asksend" type="button" disabled>Envoyer mes réponses</button>
     <p class="err" id="askerr" hidden></p>`;
-  const ready=()=>{$('#asksend').disabled=!(a.every(x=>x!==null)&&$('#askname').value.trim())};
-  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const q=+b.dataset.q;a[q]=+b.dataset.o;
-    box.querySelectorAll(`.opt[data-q="${q}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));ready()});
+  const ready=()=>{$('#asksend').disabled=!(ans.every(a=>Array.isArray(a)?a.every(x=>x!==null):a.trim())&&$('#askname').value.trim())};
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const p=+b.dataset.p,q=+b.dataset.q;ans[p][q]=+b.dataset.o;
+    box.querySelectorAll(`.opt[data-p="${p}"][data-q="${q}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));ready()});
+  box.querySelectorAll('.word').forEach(i=>i.oninput=()=>{ans[+i.dataset.p]=i.value;ready()});
   $('#askname').oninput=ready;
   $('#asksend').onclick=async()=>{
-    me.name=$('#askname').value.trim().slice(0,24); LS.set('mmv-me',me);
-    try{const r=await fetch('/api/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({r:p.r,act:p.id,pid:me.pid,name:me.name,answers:a})});
-      if(!r.ok) throw 0;
-      LS.set(`mm-done-${p.r}-${p.id}`,true); box.classList.add('done');
-      box.innerHTML=`<p class="label">${esc(p.title)}</p><h2>Merci ${esc(me.name)}, c'est noté.</h2><p class="intro">On regarde les réponses ensemble en séance.</p>`;
-    }catch{$('#askerr').textContent="L'envoi n'a pas marché. Réessayez dans un instant.";$('#askerr').hidden=false}
+    me.name=$('#askname').value.trim().slice(0,24); LS.set('mmv-me',me); $('#asksend').disabled=true;
+    try{
+      for(const [pi,p] of todo.entries()){
+        const answers=p.kind==='word'?[ans[pi].trim()]:ans[pi];
+        const r=await fetch('/api/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({r:p.r,act:p.id,pid:me.pid,name:me.name,answers})});
+        if(!r.ok) throw 0;
+        LS.set(`mm-done-${p.r}-${p.id}`,true);
+      }
+      box.classList.add('done');
+      box.innerHTML=`<p class="label">D'où partez-vous&nbsp;?</p><h2>Merci ${esc(me.name)}, c'est noté.</h2><p class="intro">On regarde les réponses ensemble en séance.</p>`;
+    }catch{$('#askerr').textContent="L'envoi n'a pas marché. Réessayez dans un instant.";$('#askerr').hidden=false;$('#asksend').disabled=false}
   };
 }
 async function load(){

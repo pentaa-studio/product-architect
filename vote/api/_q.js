@@ -17,7 +17,7 @@ export const SESSIONS = {
           { q: "Avez-vous déjà prototypé une app en langage naturel (vibe coding) ?", o: ['Oui', 'Non', "C'est quoi ?"] },
         ],
       },
-      { id: 'ia', kind: 'word', title: "En un mot, c'est quoi l'IA pour vous ?", max: 3 },
+      { id: 'ia', kind: 'word', title: "En un mot, c'est quoi l'IA pour vous ?", max: 3, always: true },
       {
         id: 'place1', kind: 'poll', title: "Brique 4 · La place de l'IA",
         questions: [{ q: "Dans Music Moods, la playlist d'humeur est…", o: ['Invisible', 'Une fonction visible', 'Le cœur du produit'] }],
