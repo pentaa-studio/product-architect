@@ -1005,6 +1005,12 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 .title-slide h1 { max-width: 980px; font-size: 140px; }
 .title-slide .marquee-wrap { position: absolute; }
 
+
+/* Accueil : le titre de la formation, seul, au centre */
+.title-slide.welcome { align-items: center; text-align: center; gap: 40px; padding-bottom: 170px; }
+.title-slide.welcome h1 { max-width: none; font-size: 210px; line-height: .86; }
+.title-slide.welcome .eyebrow { justify-content: center; font-size: 22px; }
+
 /* Encadrés participatifs */
 .ask { border-radius: 24px; border-color: var(--teal); background: color-mix(in oklab, var(--teal) 9%, var(--ink)); }
 .ask b { color: var(--teal); letter-spacing: .3em; }
@@ -1129,9 +1135,9 @@ html.light .grain-layer { opacity: .04; }
 
 <!-- ============ OUVERTURE ============ -->
 
-<section class="slide title-slide" data-tag="Ouverture">
+<section class="slide title-slide welcome" data-tag="Ouverture">
   <div class="eyebrow"><span class="dot"></span>PM IA · Distanciel · 3 séances</div>
-  <h1><span class="rise" style="--w:0">Copiloter</span> <span class="rise" style="--w:1">un</span> <span class="rise" style="--w:2">produit</span> <span class="rise iri" style="--w:3">IA</span></h1>
+  <h1><span class="rise" style="--w:0">Copiloter</span> <span class="rise" style="--w:1">un</span><br><span class="rise" style="--w:2">produit</span> <span class="rise iri" style="--w:3">IA</span></h1>
   <div class="marquee-wrap" aria-hidden="true"><div class="marquee-row"><span>Claude</span><span>Claude Code</span><span>Cursor</span><span>n8n</span><span>MCP</span><span>Agents</span><span>RAG</span><span>Assistants IA</span><span>Automatisations</span><span>Prototypage</span><span>Vibe coding</span><span>Product discovery</span><span>Claude</span><span>Claude Code</span><span>Cursor</span><span>n8n</span><span>MCP</span><span>Agents</span><span>RAG</span><span>Assistants IA</span><span>Automatisations</span><span>Prototypage</span><span>Vibe coding</span><span>Product discovery</span></div></div>
 </section>
 
