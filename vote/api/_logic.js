@@ -71,4 +71,18 @@ export function aggregate(act, votes) {
 }
 
 export function session(r) { return SESSIONS[r] || null; }
+
+// « /session » : la séance où le formateur a agi en dernier (slide ou vote).
+export async function currentRoom() {
+  return cached('current', 2000, async () => {
+    const ids = Object.keys(SESSIONS).filter(id => SESSIONS[id].deck);
+    const ts = await Promise.all(ids.map(async id => {
+      const [s, sl] = await Promise.all([readState(id), readSlide(id)]);
+      return Math.max(s?.ts || 0, sl?.ts || 0);
+    }));
+    let best = ids[0];
+    ts.forEach((t, i) => { if (t > ts[ids.indexOf(best)]) best = ids[i]; });
+    return best;
+  });
+}
 export { findAct, R };

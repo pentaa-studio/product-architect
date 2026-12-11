@@ -3,7 +3,7 @@
    Le nombre de clics de chaque slide est lu dans le deck : inutile de le noter ici. */
 window.NOTES = {
   s1: [
-    [1, "Accueille pendant que les gens arrivent.", "Demande de couper les micros et d'ouvrir benjamin.arthuys.com/s1 sur leur ordinateur."],
+    [1, "Accueille pendant que les gens arrivent.", "Demande de couper les micros et d'ouvrir benjamin.arthuys.com/session sur leur ordinateur."],
     [2, "Une minute de présentation, pas plus.", "Le QR code mène à ton site : laisse-le 10 secondes à l'écran."],
     [2, "Vote : ouvre « D'où partez-vous ? » dans le panneau Vote.", "Laisse 90 secondes, puis commente les résultats sur l'écran animateur.", "Ferme le vote avant de passer."],
     [2, "Vote : ouvre le nuage « En un mot… ».", "90 secondes, commente deux ou trois mots, puis ferme."],
@@ -67,7 +67,7 @@ window.NOTES = {
     [2, "Vote : ouvre le nuage « Un mot pour dire avec quoi vous repartez »."]
   ],
   s2: [
-    [1, "Accueille. Demande d'ouvrir benjamin.arthuys.com/s2."],
+    [1, "Accueille. Demande d'ouvrir benjamin.arthuys.com/session."],
     [3, "Chat : leur US championne en une phrase, avant le clic."],
     [3, "Assume : « 5 sur 7 se sont trompés sur la Q3, c'est mon explication qui était floue. »", "Un clic par carte : contexte, mémoire, effort, paramètres.", "Le lien avec ce soir : l'effort et le contexte, ce sont des tokens, donc des coûts."],
     [3, "Demande à chacun de poster sa capture."],
@@ -116,7 +116,7 @@ window.NOTES = {
     [2, "Vote : ouvre le nuage de clôture."]
   ],
   s3: [
-    [1, "Accueille. Demande d'ouvrir benjamin.arthuys.com/s3."],
+    [1, "Accueille. Demande d'ouvrir benjamin.arthuys.com/session."],
     [3, "Chat : OUI ou NON, le verdict de leur fiche, avant le clic."],
     [3, "Demande à chacun de poster sa capture Claude Code."],
     [2, "Le fil du jour : huit briques, toujours pareil, un peu de théorie puis on construit.", "Clic 1 : la partie design. Clic 2 : la partie construction. Clic 3 : la phrase."],

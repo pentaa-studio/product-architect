@@ -41,6 +41,10 @@ h2{font-size:28px;margin:0 0 6px;font-weight:800}
 .btn{display:inline-flex;justify-content:center;padding:14px 18px;border-radius:99px;background:var(--imago);color:var(--night);font-weight:800;font-size:16px}
 .btn.ghost{background:none;border:1px solid var(--line);color:var(--mist);font-size:13px;padding:8px 14px}
 .err{color:#ff8a8a;font-size:14px;margin:0;min-height:1em;text-align:center}
+.livebar{display:flex;align-items:center;gap:16px;flex-wrap:wrap;padding:18px 22px;border-radius:18px;background:var(--imago);color:var(--night);text-decoration:none;font-weight:800;font-size:18px}
+.livebar .dotl{width:12px;height:12px;border-radius:50%;background:var(--night);animation:pulse 1.4s ease-in-out infinite}
+.livebar .grow{flex:1;font-weight:600;font-size:15px}
+@keyframes pulse{50%{opacity:.25}}
 .foot{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:24px}
 @media (max-width:600px){.r{grid-template-columns:1fr auto}.r .k{grid-column:1/-1;justify-self:start}}
 </style>
@@ -61,7 +65,8 @@ h2{font-size:28px;margin:0 0 6px;font-weight:800}
   <header>
     <span class="lbl">Music Moods · Copiloter un produit IA</span>
     <h1>Votre <span class="iri">espace</span></h1>
-    <p class="intro">Les slides des séances pour revenir sur une notion, et des contenus choisis pour aller plus loin. Cet espace s'enrichit au fil de la formation.</p>
+    <a class="livebar" id="live" href="/session" hidden><span class="dotl"></span>Une séance est en cours<span class="grow" id="livet"></span>Rejoindre le direct →</a>
+    <p class="intro" style="margin-top:22px">Les slides des séances pour revenir sur une notion, et des contenus choisis pour aller plus loin. Cet espace s'enrichit au fil de la formation.</p>
   </header>
   <section>
     <h2>Revoir les séances</h2>
@@ -96,7 +101,14 @@ $('#login').onsubmit=async e=>{e.preventDefault();$('#err').textContent='';
   const r=await fetch('/api/auth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({role:'student',code:$('#code').value})});
   if(!r.ok){$('#err').textContent=(await r.json()).error;return} load()};
 $('#out').onclick=async()=>{await fetch('/api/auth',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({logout:'student'})});location.reload()};
-load();
+async function live(){
+  try{const s=await (await fetch('/api/state?r=session&_='+Date.now(),{cache:'no-store'})).json();
+    const t=Math.max(s.ts||0,s.slide?.ts||0), on=t&&Date.now()-t<3*3600e3;
+    $('#live').hidden=!on; if(on)$('#livet').textContent=s.title||'';
+  }catch{}
+  setTimeout(live,30000);
+}
+load(); live();
 </script>
 </body>
 </html>

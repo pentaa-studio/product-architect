@@ -133,7 +133,7 @@ let KEY=qs.get('k')||LS.get('mmv-k','');
 if(qs.get('k')){LS.set('mmv-k',KEY);history.replaceState(null,'',location.pathname+'?r='+room)}
 const $=s=>document.querySelector(s);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const joinUrl=location.host+'/'+room;
+const joinUrl=location.host+'/session';
 const COLORS=['#eeeae0','#c8f542','#8b5cf6','#7189ff','#a98bfa','#3b5bff','#eeeae0','#c8f542'];
 let acts=[], state={act:null,phase:'idle'}, sel=0, res=null, tab='lb', busy=false;
 

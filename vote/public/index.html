@@ -72,7 +72,8 @@ body.withdeck main{justify-content:flex-start;padding-top:20px}
   <div class="status mono" id="status"></div>
 </div>
 <script>
-const room=(location.pathname.replace(/^\/+|\/+$/g,'')||new URLSearchParams(location.search).get('r')||'s1').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20)||'s1';
+let room=(location.pathname.replace(/^\/+|\/+$/g,'')||new URLSearchParams(location.search).get('r')||'s1').toLowerCase().replace(/[^a-z0-9-]/g,'').slice(0,20)||'s1';
+const AUTO=room==='session';
 const $=s=>document.querySelector(s), view=$('#view'), statusEl=$('#status');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
@@ -218,9 +219,10 @@ function toDeck(){if(deckFrame&&state?.slide)try{deckFrame.contentWindow.postMes
 
 async function tick(){
   try{
-    const r=await fetch(`/api/state?r=${room}&_=${Date.now()}`,{cache:'no-store'});
+    const r=await fetch(`/api/state?r=${AUTO?'session':room}&_=${Date.now()}`,{cache:'no-store'});
     if(r.ok){
       state=await r.json(); if(statusEl.textContent==='Hors ligne')statusEl.textContent='';
+      if(AUTO&&state.room&&state.room!==room){room=state.room;if(deckFrame)deckFrame.src=`/deck/${room}.html?live=follow&r=${room}`}
       if(state.deck&&!deckOn) setupDeck();
       toDeck();
       const a=state.phase==='open'?state.act?.id:null;

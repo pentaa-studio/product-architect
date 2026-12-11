@@ -181,7 +181,7 @@ function render(){
     </div></details>
   </article>`).join('');
   if(document.activeElement!==$('#code')) $('#code').value=c.code;
-  $('#share').textContent=`Bonjour à tous,\n\nVotre espace Music Moods est ouvert : vous y retrouvez les slides des séances et des contenus pour aller plus loin.\n\n${location.origin}/espace\nCode d'accès : ${c.code}\n\nBenjamin`;
+  $('#share').textContent=`Bonjour à tous,\n\nVotre espace Music Moods est ouvert : vous y retrouvez les slides des séances et des contenus pour aller plus loin.\n\n${location.origin}/espace\nCode d'accès : ${c.code}\n\nPendant les séances, une seule adresse pour suivre et voter :\n${location.origin}/session\n\nBenjamin`;
   const rs=c.resources||[];
   $('#rs').innerHTML=rs.length?rs.map((r,i)=>`<div class="r ${r.published===false?'off':''}">
     <div><b>${esc(r.title)}</b><span class="tag">${esc(r.kind)}</span>${r.session?`<span class="tag">${r.session.toUpperCase()}</span>`:''}
