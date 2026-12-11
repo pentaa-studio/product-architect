@@ -1236,6 +1236,32 @@ template.cc { display: none; }
 .hz-road b { flex: none; width: 46px; height: 46px; border-radius: 50%; display: grid; place-items: center; background: #3b5bff; color: #fff; font-family: var(--f-display); font-size: 22px; }
 .hz-road span { font-size: 23px; color: var(--muted); }
 .hz-road strong { display: block; font-family: var(--f-display); font-size: 30px; font-weight: 800; color: var(--paper); line-height: 1.1; }
+
+/* Écran d'atelier : il reste affiché pendant tout l'exercice */
+.atl h2 { margin-bottom: 26px; }
+.atl-grid { display: grid; grid-template-columns: 1fr 440px; gap: 48px; flex: 1; align-items: center; }
+.atl-main { display: grid; gap: 22px; }
+.atl-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.atl-steps li { display: flex; gap: 16px; align-items: center; font-size: 26px; }
+.atl-steps b { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #3b5bff; color: #fff; font-family: var(--f-display); font-size: 20px; }
+.atl code { font-family: var(--f-mono); font-size: .85em; background: #14121c; color: #c8f542; padding: 2px 10px; border-radius: 8px; }
+.atl-term { background: #14121c; color: #f4f0ff; border-radius: 22px; padding: 0 30px 22px; font-family: var(--f-mono); font-size: 24px; line-height: 1.5; box-shadow: 0 24px 60px -30px rgba(20,18,28,.6); }
+.atl-bar { display: flex; gap: 8px; align-items: center; padding: 16px 0 14px; margin-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.atl-bar i { width: 12px; height: 12px; border-radius: 50%; background: #ff6b6b; }
+.atl-bar i:nth-child(2) { background: #ffd166; } .atl-bar i:nth-child(3) { background: #39d98a; }
+.atl-bar em { font-style: normal; font-size: 15px; letter-spacing: .08em; color: #8d88a6; margin-left: 10px; }
+.atl-term p { margin: 0 0 6px; }
+.atl-dim { color: #8d88a6; }
+.atl-cur { display: inline-block; width: 12px; height: 26px; background: #c8f542; margin-left: 6px; vertical-align: -4px; animation: blink 1s steps(1) infinite; }
+.atl-src { margin-top: 14px; font-size: 15px; letter-spacing: .06em; color: #c8f542; }
+.atl-tries { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+.atl-tries div { border: 2px dashed #c9c2b2; border-radius: 16px; padding: 12px 18px; display: flex; flex-direction: column; }
+.atl-tries small { font-family: var(--f-mono); font-size: 14px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.atl-tries span { font-family: var(--f-display); font-size: 30px; font-weight: 800; color: #c9c2b2; }
+.atl-tries p { grid-column: 1 / -1; margin: 0; font-size: 20px; color: var(--muted); }
+.atl-side { display: grid; gap: 28px; justify-items: center; }
+.atl-q { width: 100%; background: #c8f542; color: #14121c; border-radius: 20px; padding: 18px 24px; font-family: var(--f-display); font-size: 30px; font-weight: 800; line-height: 1.15; }
+.atl-q small { display: block; font-family: var(--f-mono); font-size: 14px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 6px; }
 </style>
 </head>
 <body>
@@ -1509,19 +1535,33 @@ US8 · En tant qu'auditeur, je veux que l'app prépare seule ma musique de la se
   </div>
 </section>
 
-<section class="slide skin-bone" data-tag="Brique 1 · À vous" data-mode="salle" data-note="4 min">
+<section class="slide skin-bone atl" data-tag="Brique 1 · À vous" data-mode="salle" data-note="4 min">
   <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · Le moteur · Seul<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>À vous&nbsp;: faites prédire la suite</h2>
-  <div class="split">
-    <div style="display:flex;flex-direction:column">
-      <ol class="steps">
-        <li><div>Dans Claude Code, tapez /clear<span>Claude repart d'une conversation vide.</span></div></li>
-        <li><div>Collez le prompt<span>« Ma playlist du dimanche matin est… Continue en un seul mot. »</span></div></li>
-        <li><div>Recommencez trois fois<span>Un /clear avant chaque essai. Le mot change-t-il&nbsp;?</span></div></li>
+  <div class="atl-grid">
+    <div class="atl-main">
+      <ol class="atl-steps">
+        <li><b>1</b><span>Dans Claude Code, tapez <code>/clear</code></span></li>
+        <li><b>2</b><span>Collez le prompt</span></li>
+        <li><b>3</b><span>Recommencez trois fois, avec un <code>/clear</code> avant chaque essai</span></li>
       </ol>
-      <div class="livrable"><b>Livrable</b>Vos trois mots, postés dans le chat</div>
+      <div class="atl-term">
+        <div class="atl-bar"><i></i><i></i><i></i><em>Claude Code · music-moods</em></div>
+        <p class="atl-dim">&gt; /clear</p>
+        <p>&gt; Ma playlist du dimanche matin est…<br>&nbsp;&nbsp;Continue en un seul mot, sans rien ajouter.<span class="atl-cur"></span></p>
+        <div class="atl-src">À copier sur la page de la séance ou dans votre espace</div>
+      </div>
+      <div class="atl-tries">
+        <div><small>Essai 1</small><span>…</span></div>
+        <div><small>Essai 2</small><span>…</span></div>
+        <div><small>Essai 3</small><span>…</span></div>
+        <p>Postez vos trois mots dans le chat</p>
+      </div>
     </div>
-    <div class="timer" data-min="4"></div>
+    <div class="atl-side">
+      <div class="timer sm" data-min="4"></div>
+      <div class="atl-q"><small>La question</small>Le mot change-t-il&nbsp;? Pourquoi&nbsp;?</div>
+    </div>
   </div>
   <template class="cc" data-t="Brique 1 · Prédire la suite">Ma playlist du dimanche matin est…
 Continue en un seul mot, sans rien ajouter.</template>
