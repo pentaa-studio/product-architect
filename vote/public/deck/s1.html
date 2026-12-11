@@ -1564,6 +1564,24 @@ template.cc { display: none; }
 .tr8-dark > p { color: #a9a4c0; }
 .tr8-t { margin-top: 6px; padding: 12px 14px; border-radius: 12px; background: #24212f; font-family: var(--f-mono); font-size: 15px; line-height: 1.4; color: #e9e6f5; }
 .tr8-save { margin: 4px 0 0 !important; font-family: var(--f-mono); font-size: 15px; color: #c8f542 !important; }
+
+/* Brique 5 : retour en plénière */
+.rt h2 { margin-bottom: 22px; }
+.rt-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.rt-c { --c: #3b5bff; display: flex; flex-direction: column; gap: 10px; padding: 24px 26px; border-radius: 24px; background: #fff; border-top: 6px solid var(--c); box-shadow: 0 14px 40px -30px rgba(40,40,90,.4); }
+.rt-c > i { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-style: normal; font-family: var(--f-display); font-weight: 800; font-size: 22px; }
+.rt-c h3 { margin: 4px 0 0; font-family: var(--f-display); font-weight: 800; font-size: 30px; color: var(--c); }
+.rt-c p { margin: 0; font-size: 21px; line-height: 1.35; }
+.rt-say { padding: 10px 14px; border-radius: 14px 14px 14px 4px; background: #f4f1ea; font-style: italic; font-size: 19px !important; }
+.rt-warn { --c: #e08a00; }
+.rt-bad { --c: #e0475b; }
+.rt-good { --c: #4d7c0f; }
+.rt-good .rt-say { background: #eef7dc; }
+.rt-draw { margin-top: auto; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 26px; padding: 16px 22px; border-radius: 24px; background: #14121c; color: #fff; }
+.rt-draw p { margin: 0; font-size: 22px; color: #d9d5e8; }
+.rt-draw strong { color: #c8f542; }
+.rt-draw .timer { --rs: 150px; gap: 10px; grid-auto-flow: column; align-items: center; }
+.rt-draw .slide-btn { background: #c8f542; color: #14121c; border-color: #c8f542; }
 </style>
 </head>
 <body>
@@ -2264,17 +2282,18 @@ Enregistre ensuite le tri final dans docs/tri.md, avec une phrase de justificati
   <div class="cmp-deb" data-step="2"><b>3</b><p>Là où ça diverge, <strong>deux personnes qui ont voté différemment</strong> défendent leur choix.</p></div>
 </section>
 
-<section class="slide" data-tag="Brique 5 · Retour" data-mode="tirage" data-note="2 personnes présentent">
+<section class="slide rt" data-tag="Brique 5 · Retour" data-mode="tirage" data-note="2 personnes présentent">
   <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · Retour en plénière · 5 min<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Ce qu'on regarde dans vos tris</h2>
-  <div class="tiles g3" style="margin-top:14px">
-    <div class="tile" data-step="1"><h3 class="c-amber">Pas de bon nombre</h3><p>Toutes vos US méritent l'IA, ou aucune&nbsp;? <b>Repassez la grille.</b></p></div>
-    <div class="tile" data-step="2"><h3 class="c-rose">Justification floue</h3><p>« Ce serait bien que… », « ça améliorerait l'expérience » : <b>on ne sait pas quel problème l'IA règle.</b></p></div>
-    <div class="tile" data-step="3"><h3 class="c-teal">Bonne justification</h3><p>Elle nomme <b>le flou traité</b> ou <b>l'adaptation</b> nécessaire.</p></div>
+  <div class="rt-row">
+    <div class="rt-c rt-warn" data-step="1"><i>!</i><h3>Pas de bon nombre</h3><p>Toutes vos US méritent l'IA, ou aucune&nbsp;? <b>Repassez la grille.</b></p></div>
+    <div class="rt-c rt-bad" data-step="2"><i>✕</i><h3>Justification floue</h3><p class="rt-say">«&nbsp;Ce serait bien que…&nbsp;»</p><p class="rt-say">«&nbsp;Ça améliorerait l'expérience.&nbsp;»</p><p><b>On ne sait pas quel problème l'IA règle.</b></p></div>
+    <div class="rt-c rt-good" data-step="3"><i>✓</i><h3>Bonne justification</h3><p class="rt-say">«&nbsp;US1&nbsp;: l'humeur se dit avec des mots flous, l'IA traite ce flou.&nbsp;»</p><p>Elle nomme <b>le flou traité</b> ou <b>l'adaptation</b> nécessaire.</p></div>
   </div>
-  <div style="display:flex;gap:28px;align-items:center;margin-top:auto">
+  <div class="rt-draw">
     <button class="slide-btn" type="button" data-open="draw">Tirer quelqu'un au sort</button>
-    <p class="lead">Il partage son écran, <strong>une minute.</strong></p>
+    <p>Il partage son écran, <strong>une minute.</strong> Les autres cherchent ces trois signes.</p>
+    <div class="timer sm" data-min="1"></div>
   </div>
 </section>
 

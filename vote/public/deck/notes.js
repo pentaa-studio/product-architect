@@ -50,7 +50,7 @@ window.NOTES = {
     [2, "Le piège. Clic 1 : les trois non d'un coup. Clic 2 : dev classique.", "Avant le clic 3, demande-leur : quel est le vrai besoin derrière ce tri ? Puis révèle la reformulation : retrouver la bonne playlist au bon moment, là c'est trois oui. Une US mal formulée cache parfois le besoin."],
     [15, "Seul d'abord, sans Claude. Puis le vote, puis Claude en avocat du diable. Lance le minuteur de 15 minutes.", "Le vote « tri » s'est ouvert tout seul en arrivant sur cette slide : chacun vote dès qu'il a fini, tu n'as rien à faire. Il reste ouvert sur la slide suivante."],
     [6, "Le vote « tri » s'ouvre tout seul. Explique-le : pour chacune des 8 US, chacun dit quelle place pour l'IA. Laisse 2 minutes.", "Clic 1 : les résultats en direct, US par US, sur la slide (pour toi, la projection et les apprenants). Une barre d'une seule couleur, on passe. Une barre en morceaux, « On discute » s'affiche.", "Clic 2 : sur les US marquées « On discute », souvent US4 (le récap peut se faire sans IA) et US6 (des règles simples suffisent-elles ?), fais parler deux personnes qui ont voté différemment."],
-    [5, "Tire deux personnes au sort avec le bouton. Une minute chacune."],
+    [5, "Trois clics : les trois signes à chercher dans un tri. Le nombre, la justification floue, la bonne justification.", "Puis tire deux personnes au sort avec le bouton. Chacune partage son écran une minute : lance le minuteur d'une minute.", "Fais réagir la salle : quel signe voyez-vous dans ce tri ?"],
     [15, "Lance le minuteur de 15 minutes."],
     [0.5, "Partie 2 : 60 minutes, briques 6 à 8."],
     [0.5, "Laisse l'image 5 secondes sans parler, puis lis la phrase. Clic : le lien avec la notion qui suit."],
