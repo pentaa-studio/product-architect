@@ -55,7 +55,7 @@ window.NOTES = {
     [0.5, "Partie 2 : 60 minutes, briques 6 à 8."],
     [0.5, "Laisse l'image 5 secondes sans parler, puis lis la phrase. Clic : le lien avec la notion qui suit."],
     [3, "Les deux briques à chemin fixe. D'abord l'automatisation : si X alors Y, pas d'IA. Côté écurie, le cheval de bois du manège.", "Clic 1 : le workflow IA. Mêmes étapes fixes, mais l'une d'elles est confiée à l'IA (le classement des avis). Côté écurie, l'attelage sur un parcours balisé.", "Jonathan a cité n8n et les tâches planifiées : ces deux briques servent à ranger ce qu'il a montré.", "Clic 2 : le point commun. C'est vous qui écrivez le chemin, l'IA ne fait qu'une étape."],
-    [3, "Chat : une US par personne. Lis-en trois et valide la brique à voix haute."],
+    [3, "Chat : une US par personne, avec sa brique (automatisation ou workflow IA) et une phrase de pourquoi. Laisse une minute.", "Lis-en trois à voix haute et valide ou corrige.", "Clic 1 : ce qu'on attend. US4, le récap du lundi : automatisation. US5, le tag des nouveaux titres : workflow IA, une seule étape confiée à l'IA.", "Si quelqu'un propose US2 ou US3 : oui, sans IA, mais ce n'est même pas un chemin à automatiser, c'est du dev classique."],
     [0.5, "Laisse l'image 5 secondes sans parler, puis lis la phrase. Clic : le lien avec la notion qui suit."],
     [4, "Rôle, tâche, contexte, format : les quatre réglages de l'assistant.", "Renvoi Jonathan : un skill ou un CLAUDE.md, c'est exactement ça.", "Côté écurie : le cheval monté. Le cavalier demande, le cheval répond."],
     [10, "Chacun dans Claude Code. Lance le minuteur de 10 minutes.", "docs/assistant.md, c'est déjà un réglage réutilisable : on le dira au moment du harnais."],

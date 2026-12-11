@@ -1606,6 +1606,32 @@ template.cc { display: none; }
 .fx-hz span { display: block; font-style: normal; font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: var(--c); margin-bottom: 4px; }
 .fx-key { margin: 22px 0 0; padding: 18px 26px; border-radius: 20px; background: #14121c; color: #e9e6f5; font-size: 24px; }
 .fx-key b { color: #c8f542; }
+
+/* Brique 6 : quelle US suit un chemin fixe (chat) */
+.cq-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
+.cq-head h2 { max-width: 1050px; }
+.cq-how { margin: 0; display: flex; align-items: center; gap: 12px; padding: 12px 22px 12px 12px; border-radius: 18px; background: #c8f542; font-size: 20px; font-weight: 600; color: #14121c; white-space: nowrap; }
+.cq-how span { padding: 6px 12px; border-radius: 10px; background: #14121c; color: #c8f542; font-family: var(--f-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.cq-grid { display: grid; grid-template-columns: 1fr 640px; gap: 28px; margin-top: 30px; }
+.cq-us { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; align-content: start; }
+.cq-us li { display: flex; align-items: center; gap: 14px; padding: 16px 20px; border-radius: 16px; background: #fff; font-size: 22px; font-weight: 600; box-shadow: 0 10px 30px -24px rgba(40,40,90,.5); border: 2px solid transparent; transition: all .4s; }
+.cq-us b { font-family: var(--f-mono); font-size: 14px; color: var(--muted); }
+.cq:has(.cq-ans.on) .cq-us li { opacity: .4; }
+.cq:has(.cq-ans.on) .cq-us li.cq-hit { opacity: 1; }
+.cq:has(.cq-ans.on) .cq-us li.cq-a { border-color: #4d7c0f; background: #eef7dc; }
+.cq:has(.cq-ans.on) .cq-us li.cq-w { border-color: #3b5bff; background: #eef1ff; }
+.cq-side { display: flex; flex-direction: column; gap: 18px; }
+.cq-msg { padding: 22px 26px; border-radius: 22px 22px 22px 6px; background: #fff; box-shadow: 0 14px 40px -30px rgba(40,40,90,.4); }
+.cq-msg small, .cq-ans small { display: block; font-family: var(--f-mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 8px; }
+.cq-msg p { margin: 0; font-size: 24px; line-height: 1.4; }
+.cq-msg i { color: var(--muted); }
+.cq-ans { padding: 22px 26px; border-radius: 22px; background: #14121c; color: #e9e6f5; }
+.cq-ans small { color: #a9a4c0; }
+.cq-ans p { margin: 10px 0 0; font-size: 21px; line-height: 1.4; }
+.cq-ans p b { color: #c8f542; margin-right: 8px; }
+.cq-tag { display: inline-block; margin-right: 10px; padding: 3px 10px; border-radius: 8px; font-size: 15px; font-weight: 700; color: #fff; }
+.cq-ta { background: #4d7c0f; }
+.cq-tw { background: #3b5bff; }
 </style>
 </head>
 <body>
@@ -2367,10 +2393,23 @@ Enregistre ensuite le tri final dans docs/tri.md, avec une phrase de justificati
   <p class="fx-key" data-step="2">Dans les deux cas, <b>c'est vous qui écrivez le chemin.</b> L'IA, s'il y en a, ne fait qu'une étape.</p>
 </section>
 
-<section class="slide" data-tag="Brique 6 · À vous" data-note="3 min · dans le chat">
+<section class="slide cq" data-tag="Brique 6 · À vous" data-note="3 min · dans le chat">
   <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Sans IA ou chemin fixe · Dans le chat<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
-  <p class="bigq" style="max-width:1300px;margin-top:40px">Quelle US de Music Moods <span class="iri">se fait sans IA</span>&nbsp;?</p>
-  <p class="lead" data-step="1" style="margin-top:auto">Une US par personne, avec sa brique : <strong>automatisation ou workflow IA.</strong></p>
+  <div class="cq-head">
+    <h2>Quelle US de Music Moods <span class="iri">suit un chemin fixe</span>&nbsp;?</h2>
+    <p class="cq-how"><span>Dans le chat</span>Une US par personne</p>
+  </div>
+  <div class="cq-grid">
+    <ol class="cq-us"><li class=""><b>US1</b>Décrire mon humeur</li><li class=""><b>US2</b>Mes favoris</li><li class=""><b>US3</b>Partager une playlist</li><li class="cq-hit cq-a"><b>US4</b>Le récap du lundi</li><li class="cq-hit cq-w"><b>US5</b>Taguer le catalogue</li><li class=""><b>US6</b>Quand je zappe</li><li class=""><b>US7</b>Pourquoi ce titre ?</li><li class=""><b>US8</b>Ma semaine en musique</li></ol>
+    <div class="cq-side">
+      <div class="cq-msg"><small>Répondez comme ça</small><p><b>US?</b> → automatisation <i>ou</i> workflow IA, et pourquoi en une phrase.</p></div>
+      <div class="cq-ans" data-step="1">
+        <small>Ce qu'on attend</small>
+        <p><span class="cq-tag cq-ta">Automatisation</span><b>US4</b> Chaque lundi, le récap part. Si X, alors Y.</p>
+        <p><span class="cq-tag cq-tw">Workflow IA</span><b>US5</b> Nouveau titre → l'IA le tague → catalogue.</p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="slide pic b2" data-tag="Brique 7 · Image">
