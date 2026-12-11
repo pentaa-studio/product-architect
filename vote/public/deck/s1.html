@@ -1653,6 +1653,19 @@ template.cc { display: none; }
 .ast-hz { margin: auto 0 0; padding: 16px 20px; border-radius: 18px; background: #f4ecdc; font-style: italic; font-size: 19px; line-height: 1.4; }
 .ast-hz span { display: block; font-style: normal; font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #b06a00; margin-bottom: 4px; }
 .ast-key { margin: 20px 0 0; padding: 16px 24px; border-radius: 20px; background: #c8f542; color: #14121c; font-size: 22px; }
+
+/* Brique 7 · À vous : régler l'assistant */
+.asw h2 { font-size: 64px; }
+.asw .atl-steps { margin-bottom: 0; }
+.asw-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+.asw-file ol { padding: 6px 20px 12px; }
+.asw-file li { grid-template-columns: 100px 1fr; padding: 8px 0; }
+.asw-file li b { font-size: 12px; }
+.asw-file li span { font-size: 16px; }
+.asw-chg span::after { content: 'le ton'; margin-left: 8px; padding: 2px 8px; border-radius: 6px; background: #c8f542; color: #14121c; font-size: 11px; vertical-align: middle; }
+.asw .atl-term p { font-size: 17px; }
+.asw .tkw-note { margin-top: 10px; font-size: 16px; }
+.asw-q { margin-top: 10px !important; color: #c8f542 !important; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -2465,19 +2478,39 @@ Enregistre ensuite le tri final dans docs/tri.md, avec une phrase de justificati
   <p class="ast-key" data-step="6">Dans Claude, un <b>projet</b> fait exactement ça&nbsp;: des instructions et des fichiers. On le construira en séance 3.</p>
 </section>
 
-<section class="slide skin-bone" data-tag="Brique 7 · À vous" data-mode="salle" data-note="10 min">
+<section class="slide skin-bone atl asw" data-tag="Brique 7 · À vous" data-mode="salle" data-note="10 min">
   <div class="eyebrow"><span class="dot"></span>Brique 7 / 8 · L'assistant · Seul<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
   <h2>À vous&nbsp;: réglez l'assistant de la playlist d'humeur</h2>
-  <div class="split">
-    <div style="display:flex;flex-direction:column">
-      <ol class="steps">
-        <li><div>Collez le prompt<span>Claude écrit les quatre réglages dans docs/assistant.md&nbsp;: rôle, tâche, contexte, format.</span></div></li>
-        <li><div>Il teste une humeur<span>« J'ai eu une semaine épuisante, j'ai envie de musique douce. »</span></div></li>
-        <li><div>Changez un seul réglage<span>Demandez-lui de changer le ton dans docs/assistant.md, puis de rejouer. Qu'est-ce qui change&nbsp;?</span></div></li>
+  <div class="atl-grid">
+    <div class="atl-main">
+      <ol class="atl-steps">
+        <li><b>1</b><span>Collez le prompt&nbsp;: Claude écrit les quatre réglages</span></li>
+        <li><b>2</b><span>Il teste une humeur</span></li>
+        <li><b>3</b><span>Changez <em>un seul</em> réglage et rejouez</span></li>
       </ol>
-      <div class="livrable"><b>Livrable</b>Vos quatre réglages et une capture, dans le chat</div>
+      <div class="asw-duo">
+        <div class="ast-sys asw-file">
+          <div class="ast-bar"><i></i><i></i><i></i><em>docs/assistant.md</em></div>
+          <ol>
+            <li class="asw-chg"><b>Rôle</b><span>Un DJ qui conseille un ami</span></li>
+            <li><b>Tâche</b><span>Une playlist qui colle à l'humeur</span></li>
+            <li><b>Contexte</b><span>Uniquement docs/catalogue.md</span></li>
+            <li><b>Format</b><span>5 titres, une phrase par titre</span></li>
+          </ol>
+        </div>
+        <div class="atl-term">
+          <div class="atl-bar"><i></i><i></i><i></i><em>Le test</em></div>
+          <p>&gt; J'ai eu une semaine épuisante, j'ai envie de musique douce.</p>
+          <p class="atl-dim">Puis&nbsp;: change le ton dans docs/assistant.md et rejoue.<span class="atl-cur"></span></p>
+          <p class="asw-q">Qu'est-ce qui change&nbsp;?</p>
+        </div>
+      </div>
+      <p class="tkw-note">Le prompt est à copier sur la page de la séance ou dans votre espace.</p>
     </div>
-    <div class="timer" data-min="10"></div>
+    <div class="atl-side">
+      <div class="timer sm" data-min="10"></div>
+      <div class="atl-q"><small>Postez dans le chat</small>Vos quatre réglages et une capture</div>
+    </div>
   </div>
   <template class="cc" data-t="Brique 7 · L&#x27;assistant">On règle l'assistant de la playlist d'humeur (US1). Écris ses quatre réglages dans docs/assistant.md :
 - Rôle : un DJ qui conseille un ami.
