@@ -101,7 +101,7 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let KEY=qs.get('k')||LS.get('mmv-k','');
 if(qs.get('k')){LS.set('mmv-k',KEY);history.replaceState(null,'',location.pathname+'?r='+room)}
-const MODES={chat:'Chat',vote:'Vote',main:'Main levée',equipes:'Équipes',tirage:'Tirage au sort',salle:'En binôme'};
+const MODES={chat:'Chat',vote:'Vote',main:'Main levée',equipes:'Équipes',tirage:'Tirage au sort',salle:'Travail seul'};
 const deckEl=$('#deck'), thumbEl=$('#thumb');
 let D=null, acts=[], vstate={act:null,phase:'idle'}, notes=[], cur={i:0,step:0};
 const bc=('BroadcastChannel' in window)?new BroadcastChannel('mm-deck-'+room):null;

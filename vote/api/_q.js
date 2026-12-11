@@ -17,6 +17,10 @@ export const SESSIONS = {
       },
       { id: 'ia', kind: 'word', title: "En un mot, c'est quoi l'IA pour vous ?", max: 3 },
       {
+        id: 'place1', kind: 'poll', title: "Brique 4 · La place de l'IA",
+        questions: [{ q: "Dans Music Moods, la playlist d'humeur est…", o: ['Invisible', 'Une fonction visible', 'Le cœur du produit'] }],
+      },
+      {
         id: 'qcm', kind: 'quiz', title: 'QCM · 10 questions sur la séance',
         questions: [
           { q: "Un LLM a d'abord été entraîné à…", o: ['Chercher des réponses sur internet', 'Prédire le mot suivant', 'Appliquer des règles écrites par des humains', 'Comprendre le sens comme un humain'], ok: 1 },
@@ -42,6 +46,14 @@ export const SESSIONS = {
     deck: true,
     title: 'Séance 2 · Cadrer la valeur',
     acts: [
+      {
+        id: 'kpi', kind: 'poll', title: 'Brique 4 · Les KPI',
+        questions: [{ q: 'Quel KPI la direction de Music Moods regarde-t-elle en premier ?', o: ['La rétention des abonnés', 'Le revenu par abonné', 'Le NPS', "Le temps d'écoute"] }],
+      },
+      {
+        id: 'v1', kind: 'poll', title: 'Brique 7 · Le MVD',
+        questions: [{ q: "Pour la V1 de la playlist d'humeur, on part sur…", o: ['Du prompting, catalogue dans le prompt', 'Un RAG', 'Du fine-tuning', 'Notre propre modèle'] }],
+      },
       {
         id: 'chaine', kind: 'quiz', title: 'Quiz · À quel niveau de la chaîne ?',
         questions: [
@@ -87,8 +99,7 @@ export const SESSIONS = {
         questions: [{ q: "L'IA peut-elle remplacer seule la playlist sauvegardée d'un abonné ?", o: ['Oui, sans demander', 'Oui, mais il peut annuler', 'Non, il confirme avant'] }],
       },
       {
-        id: 'pitch', kind: 'poll', title: 'Le vote du pitch',
-        questions: [{ q: 'Quel pitch vous a le plus convaincu ? (Pas le vôtre.)', o: ['Jazz', 'Rock', 'Électro', 'Hip-hop'] }],
+        id: 'pitch', kind: 'word', title: 'Le prénom du pitch qui vous a le plus convaincu (pas le vôtre)', max: 1,
       },
       {
         id: 'qcm', kind: 'quiz', title: 'QCM · la dernière manche',
