@@ -1304,6 +1304,35 @@ template.cc { display: none; }
 .tkw-res b { font-family: var(--f-display); font-weight: 800; font-size: 46px; color: #3b5bff; line-height: 1; }
 .tkw-res span { font-size: 20px; color: var(--muted); }
 .tkw-note { margin: 0; font-size: 20px; color: var(--muted); }
+
+/* Brique 3 : brillant, mais amnésique */
+.amn-pipe { display: grid; grid-template-columns: 250px 40px 1fr 40px 150px 40px 280px; align-items: center; gap: 0 10px; margin-top: 34px; }
+.amn-card { border-radius: 22px; padding: 22px 24px; background: rgba(0,0,0,.035); }
+.amn-card small { display: block; font-family: var(--f-mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; line-height: 1.4; }
+.amn-in p { margin: 0; font-size: 25px; line-height: 1.35; font-weight: 600; }
+.amn-ctx { background: #fff; box-shadow: 0 18px 50px -30px rgba(40,40,90,.35); display: grid; gap: 12px; }
+.amn-ctx small { margin-bottom: 2px; }
+.amn-row { display: grid; grid-template-columns: 52px 1fr auto; gap: 16px; align-items: center; padding: 14px 16px; border-radius: 16px; background: #f6f3ec; }
+.amn-ic { width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; background: #3b5bff; }
+.amn-ic svg { width: 30px; height: 30px; fill: none; stroke: #fff; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.amn-row strong { display: block; font-family: var(--f-display); font-size: 26px; line-height: 1.1; }
+.amn-row span { font-size: 18px; color: var(--muted); }
+.amn-row em { font-style: normal; font-family: var(--f-mono); font-size: 15px; padding: 6px 12px; border-radius: 999px; background: #c8f542; color: #14121c; }
+.amn-ctx { position: relative; min-height: 330px; }
+.amn-ctx:not(:has(.amn-row.on))::after { content: 'Vide. Sans rien, il improvise.'; position: absolute; inset: 60px 24px 24px; display: grid; place-items: center; border: 2px dashed #d6d0c2; border-radius: 16px; font-family: var(--f-display); font-weight: 700; font-size: 24px; color: #a8a294; }
+.amn-proj { margin: 2px 0 0; font-size: 16px; color: var(--muted); }
+.amn-proj::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: #c8f542; margin-right: 8px; vertical-align: -1px; }
+.amn-llm { width: 150px; height: 150px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #3a3f8f, #14121c 70%); color: #fff; display: grid; place-content: center; text-align: center; gap: 4px; box-shadow: 0 0 0 10px rgba(59,91,255,.12), 0 20px 50px -20px rgba(20,18,28,.8); }
+.amn-llm b { font-family: var(--f-display); font-size: 34px; font-weight: 800; color: #c8f542; line-height: 1; }
+.amn-llm span { font-size: 14px; line-height: 1.3; color: #b9b4d0; }
+.amn-out { background: #14121c; color: #fff; }
+.amn-out small { color: #c8f542; }
+.amn-out ol { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; counter-reset: o; }
+.amn-out li { counter-increment: o; display: grid; grid-template-columns: 32px 1fr; font-family: var(--f-display); font-weight: 700; font-size: 23px; line-height: 1.15; }
+.amn-out li::before { content: counter(o, decimal-leading-zero); grid-row: span 2; font-family: var(--f-mono); font-size: 14px; color: #8b9cff; padding-top: 5px; }
+.amn-out li span { font-family: var(--f-body, inherit); font-weight: 400; font-size: 17px; color: #b9b4d0; }
+.amn-cap { margin: auto 0 0; font-size: 30px; line-height: 1.35; }
+.amn-cap strong { color: #3b5bff; }
 </style>
 </head>
 <body>
@@ -1669,29 +1698,28 @@ Continue en un seul mot, sans rien ajouter.</template>
   </div>
 </section>
 
-<section class="slide" data-tag="Brique 3 · Théorie">
+<section class="slide amn" data-tag="Brique 3 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Le contexte · Le LLM utile au PM<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Brillant, mais amnésique</h2>
-  <div class="pipe">
-    <div class="card"><span class="label">Entrée · l'utilisateur</span><p class="quote">« J'ai eu une semaine épuisante, j'ai envie de musique douce. »</p></div>
+  <div class="amn-pipe">
+    <div class="amn-card amn-in"><small>Entrée · l'utilisateur</small><p>« J'ai eu une semaine épuisante, j'ai envie de musique douce. »</p></div>
     <div class="wire" data-wire="1"></div>
-    <div class="card ctx" data-step="1">
-      <span class="label">Contexte · ce qu'on lui donne</span>
-      <div class="ctx-row t-a" data-step="1"><div><strong>Des instructions</strong><span class="sub">Rôle, ton, format de réponse</span></div><span class="tag">Assistant</span></div>
-      <div class="ctx-row t-b" data-step="2"><div><strong>Des documents</strong><span class="sub">Le catalogue Music Moods</span></div><span class="tag">RAG si trop gros</span></div>
-      <div class="ctx-row t-c" data-step="3"><div><strong>Des outils</strong><span class="sub">Spotify, Notion, Slack</span></div><span class="tag">Pour agir</span></div>
+    <div class="amn-card amn-ctx">
+      <small>Contexte · ce qu'on lui donne à chaque appel</small>
+      <div class="amn-row" data-step="1"><span class="amn-ic"><svg viewBox="0 0 48 48"><path d="M14 8h20l6 6v26H14z"/><path d="M34 8v6h6"/><path d="M20 22h14M20 28h14M20 34h9"/></svg></span><div><strong>Des instructions</strong><span>Rôle, ton, format de réponse</span></div><em>CLAUDE.md</em></div>
+      <div class="amn-row" data-step="2"><span class="amn-ic"><svg viewBox="0 0 48 48"><path d="M10 12h12l4 4h12v22H10z"/><path d="M10 20h28"/></svg></span><div><strong>Des documents</strong><span>Le catalogue Music Moods</span></div><em>docs/</em></div>
+      <div class="amn-row" data-step="3"><span class="amn-ic"><svg viewBox="0 0 48 48"><path d="M28 10l10 10-6 6-10-10z"/><path d="M22 16L10 28l10 10 12-12"/><path d="M16 34l-6 6"/></svg></span><div><strong>Des outils</strong><span>Spotify, Notion, Slack</span></div><em>connecteurs</em></div>
+      <p class="amn-proj" data-step="1">En vert&nbsp;: où ça se range dans votre projet Claude Code</p>
     </div>
+    <div class="wire" data-wire="1"></div>
+    <div class="amn-llm"><b>LLM</b><span>ne retient rien<br>d'un appel à l'autre</span></div>
     <div class="wire" data-wire="4"></div>
-    <div class="card out" data-step="4">
-      <span class="label">Sortie · la playlist</span>
-      <ol>
-        <li><div>Holocene<span>Bon Iver</span></div></li>
-        <li><div>Don't Know Why<span>Norah Jones</span></div></li>
-        <li><div>Saman<span>Ólafur Arnalds</span></div></li>
-      </ol>
+    <div class="amn-card amn-out" data-step="4">
+      <small>Sortie · la playlist</small>
+      <ol><li>Holocene<span>Bon Iver</span></li><li>Don't Know Why<span>Norah Jones</span></li><li>Saman<span>Ólafur Arnalds</span></li></ol>
     </div>
   </div>
-  <p class="caption" data-step="4">Le modèle ne retient rien d'un appel à l'autre. <strong>Le contexte, c'est tout ce que vous lui donnez</strong> pour qu'il réponde juste.</p>
+  <p class="amn-cap" data-step="4">Le modèle ne retient rien d'un appel à l'autre. <strong>Le contexte, c'est tout ce que vous lui donnez</strong> pour qu'il réponde juste.</p>
 </section>
 
 <section class="slide" data-tag="Brique 3 · Question flash" data-mode="vote" data-note="Pouce levé = oui, pouce baissé = non">
