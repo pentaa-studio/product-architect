@@ -1364,6 +1364,30 @@ template.cc { display: none; }
 .ctx-on .atl-bar em { color: #c8f542; }
 .ctx-save { margin-top: 10px !important; font-size: 16px; color: #8d88a6; }
 .ctx-save b { color: #c8f542; font-weight: 500; }
+
+/* Brique 4 : où se place l'IA */
+.pl3 h2 { margin-bottom: 20px; }
+.pl3-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.pl3-c { display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; border-radius: 24px; background: rgba(0,0,0,.035); border-top: 5px solid var(--c); }
+.pl3-c small { font-family: var(--f-mono); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.pl3-c h3 { margin: 0; font-family: var(--f-display); font-weight: 800; font-size: 34px; line-height: 1.05; color: var(--c); }
+.pl3-def { margin: 0; font-size: 19px; line-height: 1.35; color: var(--muted); min-height: 52px; }
+.pl3-ui { margin-top: 6px; padding: 14px; border-radius: 18px; background: #14121c; display: grid; gap: 8px; min-height: 150px; align-content: start; }
+.pl3-trk { display: grid; grid-template-columns: 34px 1fr auto; gap: 10px; align-items: center; color: #fff; font-size: 16px; font-weight: 600; }
+.pl3-trk i { width: 34px; height: 34px; border-radius: 8px; background: linear-gradient(135deg, #3b5bff, #8b5cf6); }
+.pl3-trk em { display: block; font-style: normal; font-weight: 400; font-size: 13px; color: #8d88a6; }
+.pl3-trk b { font-family: var(--f-mono); font-weight: 500; font-size: 12px; padding: 3px 8px; border-radius: 999px; background: rgba(200,245,66,.16); color: #c8f542; }
+.pl3-trk.dim { opacity: .5; }
+.pl3-btn { padding: 12px 14px; border-radius: 12px; background: #3b5bff; color: #fff; font-weight: 700; font-size: 16px; text-align: center; box-shadow: 0 0 0 4px rgba(59,91,255,.25); }
+.pl3-chat p { margin: 0; padding: 8px 12px; border-radius: 14px; font-size: 15px; max-width: 85%; line-height: 1.3; }
+.pl3-chat .me { justify-self: end; background: #3b5bff; color: #fff; border-bottom-right-radius: 4px; }
+.pl3-chat .dj { background: #2a2740; color: #fff; border-bottom-left-radius: 4px; }
+.pl3-ex { margin: 4px 0 0; font-size: 18px; line-height: 1.35; }
+.pl3-ex b { display: block; font-family: var(--f-mono); font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--c); margin-bottom: 2px; }
+.pl3-gauge { display: flex; align-items: center; gap: 14px; margin: 14px 4px 0; font-family: var(--f-mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.pl3-gauge i { flex: 1; height: 6px; border-radius: 3px; background: linear-gradient(90deg, #4d7c0f, #3b5bff, #6d3ff0); }
+.pl3-ask { margin: auto 0 0; padding: 16px 26px; border-radius: 20px; background: #c8f542; color: #14121c; font-family: var(--f-display); font-weight: 800; font-size: 32px; line-height: 1.15; }
+.pl3-ask small { display: block; font-family: var(--f-mono); font-weight: 600; font-size: 13px; letter-spacing: .14em; text-transform: uppercase; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -1814,15 +1838,40 @@ Puis enregistre ce catalogue dans docs/catalogue.md : c'est le catalogue de test
   </div>
 </section>
 
-<section class="slide" data-tag="Brique 4 · Théorie">
+<section class="slide pl3" data-tag="Brique 4 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · La place de l'IA · La place de l'IA dans le produit<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Où se place l'IA dans votre produit&nbsp;?</h2>
-  <div class="types3">
-    <div class="type"><span class="label">AI-Enhanced</span><h3 class="c-teal">Invisible</h3><p class="def">Elle améliore une fonction qui existe déjà, sans se montrer.</p><p class="ex" data-step="1"><b>Music Moods</b>Chaque morceau est classé par humeur à partir de l'audio.</p></div>
-    <div class="type"><span class="label">AI-as-a-feature</span><h3 class="c-sky">Fonction visible</h3><p class="def">Une fonction IA qu'on voit et qu'on déclenche, au milieu du reste.</p><p class="ex" data-step="2"><b>Music Moods</b>Un bouton « Générer ma playlist avec l'IA ».</p></div>
-    <div class="type"><span class="label">AI-Native</span><h3 class="c-amber">Cœur du produit</h3><p class="def">Sans IA, le produit n'existe pas.</p><p class="ex" data-step="3"><b>Music Moods</b>L'app devient un DJ à qui on parle.</p></div>
+  <div class="pl3-row">
+    <div class="pl3-c" style="--c:#4d7c0f">
+      <small>AI-Enhanced</small><h3>Invisible</h3><p class="pl3-def">Elle améliore une fonction qui existe déjà, sans se montrer.</p>
+      <div class="pl3-ui" data-step="1">
+        <div class="pl3-trk"><i></i><span>Holocene<em>Bon Iver</em></span><b>calme</b></div>
+        <div class="pl3-trk"><i></i><span>Saman<em>Ólafur Arnalds</em></span><b>calme</b></div>
+        <div class="pl3-trk"><i></i><span>Weightless<em>Marconi Union</em></span><b>apaisé</b></div>
+      </div>
+      <p class="pl3-ex" data-step="1"><b>Music Moods</b>Chaque morceau est classé par humeur à partir de l'audio. Personne ne voit l'IA.</p>
+    </div>
+    <div class="pl3-c" style="--c:#3b5bff">
+      <small>AI-as-a-feature</small><h3>Fonction visible</h3><p class="pl3-def">Une fonction IA qu'on voit et qu'on déclenche, au milieu du reste.</p>
+      <div class="pl3-ui" data-step="2">
+        <div class="pl3-trk"><i></i><span>Ma playlist du dimanche<em>24 titres</em></span></div>
+        <div class="pl3-btn">✦ Générer ma playlist avec l'IA</div>
+        <div class="pl3-trk dim"><i></i><span>Favoris<em>112 titres</em></span></div>
+      </div>
+      <p class="pl3-ex" data-step="2"><b>Music Moods</b>Un bouton «&nbsp;Générer ma playlist avec l'IA&nbsp;», à côté du reste.</p>
+    </div>
+    <div class="pl3-c" style="--c:#6d3ff0">
+      <small>AI-Native</small><h3>Cœur du produit</h3><p class="pl3-def">Sans IA, le produit n'existe pas.</p>
+      <div class="pl3-ui pl3-chat" data-step="3">
+        <p class="me">Semaine épuisante, envie de douceur.</p>
+        <p class="dj">Voilà 12 titres doux pour ce soir 🎧</p>
+        <p class="me">Un peu plus de piano ?</p>
+      </div>
+      <p class="pl3-ex" data-step="3"><b>Music Moods</b>L'app devient un DJ à qui on parle.</p>
+    </div>
   </div>
-  <p class="askline" data-step="4">La question à se poser : <em>l'utilisateur doit-il savoir qu'il utilise de l'IA&nbsp;?</em></p>
+  <div class="pl3-gauge" data-step="3"><span>Invisible</span><i></i><span>Au centre</span></div>
+  <p class="pl3-ask" data-step="4"><small>La question à se poser</small>L'utilisateur doit-il savoir qu'il utilise de l'IA&nbsp;?</p>
 </section>
 
 <section class="slide" data-tag="Brique 4 · Quiz">
