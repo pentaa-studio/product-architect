@@ -143,7 +143,19 @@ setInterval(drawClock,1000);
 
 /* ---------- Diffusion de la position ---------- */
 let pushT=null, lastSent='';
-function payload(){const s=D.state();return {i:s.i,step:s.step,scores:D.scores(),timers:D.timers(s.i)}}
+function payload(){const s=D.state();return {i:s.i,step:s.step,scores:D.scores(),timers:D.timers(s.i),res:liveRes&&voteAct&&liveRes.act===voteAct.id?liveRes:null}}
+/* Résultats en direct d'un sondage : lus ici (avec la clé), affichés sur la slide, envoyés à la projection et aux apprenants. */
+let liveRes=null, resT=null;
+function showRes(){try{const f=deckEl.contentWindow.__mmResults;if(f&&liveRes)f(liveRes)}catch{}}
+async function pollRes(){
+  clearTimeout(resT);
+  const a=voteAct;
+  if(a&&a.kind==='poll'&&KEY){
+    try{const r=await api(`/api/results?r=${room}&act=${a.id}&k=${encodeURIComponent(KEY)}&_=${Date.now()}`);
+      if(voteAct===a){liveRes={act:a.id,n:r.n||0,counts:r.counts||[]};showRes();push()}}catch{}
+  }
+  resT=setTimeout(pollRes,3000);
+}
 function push(){
   clearTimeout(pushT);
   pushT=setTimeout(async()=>{
@@ -166,7 +178,7 @@ function showSlide(){
   const left=(info.steps||0)-s.step, more=$('#more');
   if(left>0){$('#nextLbl').textContent='Ensuite, sur cette slide';more.textContent=left+(left>1?' clics restants':' clic restant');more.classList.add('on');sendThumb(s.i,s.step+1)}
   else{$('#nextLbl').textContent=s.i+1<D.count?'Slide suivante':'Fin du deck';more.classList.remove('on');sendThumb(Math.min(D.count-1,s.i+1),0)}
-  drawVote(info.act); drawClock(); autoVote(info.act);
+  const prevAct=voteAct; drawVote(info.act); drawClock(); autoVote(info.act); if(voteAct!==prevAct){liveRes=null;if(voteAct)pollRes()}
 }
 function sendThumb(i,step){try{thumbEl.contentWindow.postMessage({mm:'show',i,step},location.origin)}catch{}}
 function fitThumb(){const b=$('#nextBox');thumbEl.style.transform=`scale(${b.clientWidth/1280})`}
@@ -229,7 +241,7 @@ async function boot(){
     w.__deckTimer=()=>push();
     showSlide(); push(); w.focus();
   };
-  pollVote();
+  pollVote(); pollRes();
 }
 boot();
 </script>

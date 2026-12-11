@@ -49,7 +49,7 @@ window.NOTES = {
     [2, "Lis l'US, laisse un temps, puis passe la grille ligne par ligne."],
     [2, "Le piège : laisse-les voter avant de révéler la reformulation."],
     [15, "Seul d'abord, sans Claude. Puis le vote sur /session, puis Claude en avocat du diable. Lance le minuteur de 15 minutes.", "Ouvre le vote « tri » depuis l'écran animateur dès que les premiers ont fini."],
-    [6, "Le vote « tri » s'ouvre tout seul. Explique-le : pour chacune des 8 US, chacun dit quelle place pour l'IA. Laisse 2 minutes.", "Clic 1 : comment on va lire. Une barre d'une seule couleur, on est d'accord, on passe. Une barre en morceaux, on discute. Puis affiche les vrais résultats depuis la vue présentateur.", "Clic 2 : sur les US qui divergent, souvent US4 (le récap peut se faire sans IA) et US6 (des règles simples suffisent-elles ?), fais parler deux personnes qui ont voté différemment."],
+    [6, "Le vote « tri » s'ouvre tout seul. Explique-le : pour chacune des 8 US, chacun dit quelle place pour l'IA. Laisse 2 minutes.", "Clic 1 : les résultats en direct, US par US, sur la slide (pour toi, la projection et les apprenants). Une barre d'une seule couleur, on passe. Une barre en morceaux, « On discute » s'affiche.", "Clic 2 : sur les US marquées « On discute », souvent US4 (le récap peut se faire sans IA) et US6 (des règles simples suffisent-elles ?), fais parler deux personnes qui ont voté différemment."],
     [5, "Tire deux personnes au sort avec le bouton. Une minute chacune."],
     [15, "Lance le minuteur de 15 minutes."],
     [0.5, "Partie 2 : 60 minutes, briques 6 à 8."],

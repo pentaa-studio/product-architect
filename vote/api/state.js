@@ -21,7 +21,10 @@ export default async function handler(req, res) {
       const r = room(b.r);
       if (b.slide) {
         const v = b.slide, num = (x, max) => Math.max(0, Math.min(max, Math.floor(Number(x) || 0)));
+        // res : totaux d'un sondage (jamais un QCM), pour les afficher sur la slide chez tout le monde.
+        const rs = v.res && typeof v.res.act === 'string' && Array.isArray(v.res.counts) ? v.res : null;
         const slide = { i: num(v.i, 999), step: num(v.step, 99), ts: Date.now(),
+          res: rs ? { act: rs.act.slice(0, 40), n: num(rs.n, 9999), counts: rs.counts.slice(0, 12).map(q => Array.isArray(q) ? q.slice(0, 8).map(x => num(x, 9999)) : []) } : null,
           scores: Array.isArray(v.scores) ? v.scores.slice(0, 4).map(n => num(n, 9999)) : null,
           timers: Array.isArray(v.timers) ? v.timers.slice(0, 4).map(t => t && ({ run: !!t.run, rem: Number(t.rem) || 0, end: Number(t.end) || 0, total: Number(t.total) || 0 })) : [] };
         await putJSON(`r/${r}/slide.json`, slide);

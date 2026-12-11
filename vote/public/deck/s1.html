@@ -1458,6 +1458,25 @@ template.cc { display: none; }
 .cmp-deb b { background: #c8f542; color: #14121c; }
 .cmp-deb p { margin: 0; font-size: 28px; }
 .cmp-deb strong { color: #c8f542; }
+
+/* Résultats en direct d'un sondage (slide 39) */
+.lr-grid { grid-template-columns: 520px 1fr; }
+.lr { padding: 18px 24px; border-radius: 24px; background: #fff; box-shadow: 0 18px 50px -30px rgba(40,40,90,.35); display: grid; gap: 8px; }
+.lr-top { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 4px; }
+.lr-n { font-family: var(--f-mono); font-size: 14px; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.lr-n::before { content: ''; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: #39d98a; margin-right: 8px; animation: blink 1.4s steps(1) infinite; }
+.lr-rule { display: flex; gap: 8px; }
+.lr-rule i, .lr-tag { font-style: normal; font-size: 14px; font-weight: 600; padding: 4px 10px; border-radius: 999px; white-space: nowrap; }
+.lr-rule .ok, .lr-tag.ok { background: #ece9e0; color: #5c574c; }
+.lr-rule .go, .lr-tag.go { background: #c8f542; color: #14121c; }
+.lr-row { display: grid; grid-template-columns: 250px 1fr 104px; gap: 14px; align-items: center; }
+.lr-us { font-size: 17px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.lr-us b { font-family: var(--f-mono); font-weight: 600; font-size: 14px; color: var(--muted); margin-right: 8px; }
+.lr-bar { display: flex; gap: 2px; height: 24px; border-radius: 8px; overflow: hidden; background: #f1eee6; }
+.lr-bar i { display: block; transition: flex-grow .6s ease; }
+.lr-tag { justify-self: start; }
+.lr-tag:empty { display: none; }
+.lr .cmp-leg { margin-top: 4px; }
 </style>
 </head>
 <body>
@@ -2123,7 +2142,7 @@ Enregistre ensuite le tri final dans docs/tri.md, avec une phrase de justificati
 <section class="slide cmp" data-tag="Brique 5 · Vote" data-mode="vote" data-note="Votez sur la page de la séance" data-act="tri">
   <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le tri des US · On compare<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>On compare vos tris</h2>
-  <div class="cmp-grid">
+  <div class="cmp-grid lr-grid">
     <div class="cmp-col">
       <p class="cmp-k"><b>1</b>Votez sur la page de la séance</p>
       <div class="cmp-phone">
@@ -2134,12 +2153,11 @@ Enregistre ensuite le tri final dans docs/tri.md, avec une phrase de justificati
       </div>
     </div>
     <div class="cmp-col" data-step="1">
-      <p class="cmp-k"><b>2</b>On lit les résultats US par US</p>
-      <div class="cmp-ex">
-        <div class="cmp-r"><span>Tout le monde est d'accord</span><div class="cmp-bar"><i style="flex:9;background:#8a857a"></i><i style="flex:1;background:#4d7c0f"></i></div><strong class="ok">On passe</strong></div>
-        <div class="cmp-r"><span>Les votes se partagent</span><div class="cmp-bar"><i style="flex:3;background:#8a857a"></i><i style="flex:1;background:#4d7c0f"></i><i style="flex:4;background:#3b5bff"></i><i style="flex:2;background:#6d3ff0"></i></div><strong class="go">On discute</strong></div>
+      <p class="cmp-k"><b>2</b>On lit les résultats, en direct</p>
+      <div class="lr" data-res="tri">
+        <div class="lr-top"><span class="lr-n">En attente des votes…</span><span class="lr-rule"><i class="ok">Une couleur&nbsp;: on passe</i><i class="go">Des morceaux&nbsp;: on discute</i></span></div>
+        <div class="lr-row" data-q="0"><span class="lr-us"><b>US1</b>Décrire mon humeur</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="1"><span class="lr-us"><b>US2</b>Mes favoris</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="2"><span class="lr-us"><b>US3</b>Partager une playlist</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="3"><span class="lr-us"><b>US4</b>Le récap du lundi</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="4"><span class="lr-us"><b>US5</b>Taguer le catalogue</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="5"><span class="lr-us"><b>US6</b>Quand je zappe</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="6"><span class="lr-us"><b>US7</b>Pourquoi ce titre ?</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="7"><span class="lr-us"><b>US8</b>Ma semaine en musique</span><div class="lr-bar"></div><em class="lr-tag"></em></div>
         <div class="cmp-leg"><span><i style="background:#8a857a"></i>Sans IA</span><span><i style="background:#4d7c0f"></i>IA invisible</span><span><i style="background:#3b5bff"></i>Fonction visible</span><span><i style="background:#6d3ff0"></i>Cœur du produit</span></div>
-        <small class="cmp-note">Exemple pour lire les barres. Les vrais résultats s'affichent ensuite.</small>
       </div>
     </div>
   </div>
@@ -3824,6 +3842,31 @@ function defs(acc){return `<defs>
     new MutationObserver(sync).observe(slide, { attributes: true, attributeFilter: ['class', 'data-at'] });
     sync();
   });
+})();
+</script>
+
+<script>
+/* Résultats en direct : la vue présentateur les envoie (window.__mmResults), la slide les dessine. */
+(function () {
+  const COLS = ['#8a857a', '#4d7c0f', '#3b5bff', '#6d3ff0'];
+  window.__mmResults = function (r) {
+    if (!r || !r.act) return;
+    document.querySelectorAll('[data-res="' + r.act + '"]').forEach(box => {
+      const n = r.n || 0;
+      box.querySelector('.lr-n').textContent = n ? n + (n > 1 ? ' votants' : ' votant') : 'En attente des votes…';
+      box.querySelectorAll('.lr-row').forEach(row => {
+        const c = (r.counts || [])[+row.dataset.q] || [], tot = c.reduce((a, b) => a + b, 0);
+        const bar = row.querySelector('.lr-bar');
+        if (bar.children.length !== c.length) bar.innerHTML = c.map((_, i) => '<i style="background:' + COLS[i % 4] + ';flex-grow:0"></i>').join('');
+        c.forEach((v, i) => { bar.children[i].style.flexGrow = v; });
+        const tag = row.querySelector('.lr-tag');
+        if (tot < 2) { tag.textContent = ''; tag.className = 'lr-tag'; return; }
+        const agree = Math.max(...c) / tot >= .7;
+        tag.textContent = agree ? 'On passe' : 'On discute';
+        tag.className = 'lr-tag ' + (agree ? 'ok' : 'go');
+      });
+    });
+  };
 })();
 </script>
 <script src="live.js"></script>
