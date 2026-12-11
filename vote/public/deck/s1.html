@@ -1582,6 +1582,11 @@ template.cc { display: none; }
 .rt-draw strong { color: #c8f542; }
 .rt-draw .timer { --rs: 150px; gap: 10px; grid-auto-flow: column; align-items: center; }
 .rt-draw .slide-btn { background: #c8f542; color: #14121c; border-color: #c8f542; }
+
+/* Séparateurs de partie : les briques de la partie */
+.sx-road { list-style: none; margin: 34px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 12px; max-width: 1250px; position: relative; z-index: 1; }
+.sx-road li { display: flex; align-items: center; gap: 12px; padding: 10px 20px 10px 10px; border-radius: 999px; background: #fff; font-size: 22px; font-weight: 600; box-shadow: 0 10px 30px -22px rgba(40,40,90,.5); }
+.sx-road b { width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: #14121c; color: #c8f542; font-family: var(--f-display); font-size: 18px; }
 </style>
 </head>
 <body>
@@ -1692,6 +1697,7 @@ US8 · En tant qu'auditeur, je veux que l'app prépare seule ma musique de la se
   <span class="sec-num" aria-hidden="true">1</span>
   <div class="eyebrow"><span class="dot"></span>Partie 1 · 75 min · Briques 1 à 5</div>
   <h2>Comprendre ce qui fait tourner Music Moods</h2>
+  <ol class="sx-road"><li><b>1</b>Le moteur</li><li><b>2</b>Les tokens</li><li><b>3</b>Le contexte</li><li><b>4</b>La place de l'IA</li><li><b>5</b>Le tri des US</li></ol>
 </section>
 
 <section class="slide pic" data-tag="Brique 1 · Image">
@@ -2307,6 +2313,7 @@ Enregistre ensuite le tri final dans docs/tri.md, avec une phrase de justificati
   <span class="sec-num" aria-hidden="true">2</span>
   <div class="eyebrow"><span class="dot"></span>Partie 2 · 60 min · Briques 6 à 8</div>
   <h2>Choisir la brique de Music Moods</h2>
+  <ol class="sx-road"><li><b>6</b>Sans IA ou chemin fixe</li><li><b>7</b>L'assistant</li><li><b>8</b>L'agent</li></ol>
 </section>
 
 <section class="slide pic b2" data-tag="Brique 6 · Image">
