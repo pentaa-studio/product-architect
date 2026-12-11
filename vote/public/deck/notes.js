@@ -5,7 +5,7 @@ window.NOTES = {
   bienvenue: [
     [0.5, "Accueil. Laisse le titre le temps que tout le monde arrive."],
     [2, "Une minute de présentation, pas plus.", "Pentaa Studio : ton studio, www.pentaa.studio."],
-    [3, "Colle le lien dans le chat aussi, pour ceux qui ne voient pas l'écran.", "Un clic par étape : le lien, le code, les trois questions. Le sondage s'affiche tout seul dans leur espace.", "Attends que chacun soit entré et ait répondu. Les réponses arrivent dans tes résultats de la séance 1."],
+    [0, "Colle le lien dans le chat aussi, pour ceux qui ne voient pas l'écran.", "Tout s'affiche d'un coup. Le sondage apparaît tout seul dans leur espace.", "Attends que chacun soit entré et ait répondu. Les réponses arrivent dans tes résultats de la séance 1."],
     [2, "Vote : ouvre le nuage « En un mot… » depuis l'écran animateur de la séance 1 (benjamin.arthuys.com/animateur?r=s1).", "90 secondes, commente deux ou trois mots, puis ferme."],
     [4, "Laisse l'animation dérouler : 80 ans d'interfaces, de la carte perforée à la conversation.", "Le message : avant on apprenait la langue des machines, maintenant elles apprennent la nôtre."],
     [2, "Main levée : « Lequel êtes-vous aujourd'hui ? »", "Insiste sur le dernier clic : leur métier, c'est surtout le premier."],
