@@ -678,6 +678,22 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 .recap3 p b { opacity: 1; font-weight: 600; }
 .recap3 .ex { margin-top: auto; padding-top: 16px; border-top: 1px dashed color-mix(in oklab, currentColor 40%, transparent); font-size: 21px; color: currentColor; opacity: 1; }
 
+
+/* Ce qu'ils apportent : trois chiffres, sans cartes */
+.bring { display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 28px; border-top: 2px solid var(--paper); }
+.bring .bi { padding: 30px 40px 0; display: flex; flex-direction: column; gap: 10px; }
+.bring .bi + .bi { border-left: 1px solid color-mix(in oklab, var(--paper) 18%, transparent); }
+.bring .bi:first-child { padding-left: 0; }
+.bring .top { display: flex; align-items: center; gap: 16px; }
+.bring .ico { width: 56px; height: 56px; border-radius: 50%; display: grid; place-items: center; border: 2px solid var(--paper); }
+.bring .ico svg { width: 30px; height: 30px; fill: none; stroke: var(--paper); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.bring .tag { font-family: var(--f-mono); font-size: 18px; letter-spacing: .25em; text-transform: uppercase; opacity: .6; }
+.bring .big { font-family: var(--f-display); font-weight: 800; font-size: 190px; line-height: .9; letter-spacing: -.05em; margin: 26px 0 0; background: linear-gradient(90deg, #3b5bff, #8b5cf6, #c8f542); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.bring .big small { font-size: 64px; letter-spacing: -.02em; }
+.bring h3 { font-family: var(--f-display); font-weight: 800; font-size: 40px; margin: 0; color: var(--paper); }
+.bring p:not(.big) { font-size: 25px; line-height: 1.4; margin: 0; color: var(--paper); opacity: .8; }
+.bring p b { opacity: 1; }
+
 /* Encadrés participatifs */
 .ask { border-radius: 24px; border-color: var(--teal); background: color-mix(in oklab, var(--teal) 9%, var(--ink)); }
 .ask b { color: var(--teal); letter-spacing: .3em; }
@@ -960,27 +976,24 @@ html.light .grain-layer { opacity: .04; }
 <section class="slide" data-tag="Ouverture" data-note="Ce que chacun apporte">
   <div class="eyebrow"><span class="dot"></span>Le défi entre les séances</div>
   <h2>Qu'est-ce que vous apportez&nbsp;?</h2>
-  <div class="recap3">
-    <div class="rc c-teal" data-step="1">
-      <span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="13" width="22" height="22" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1"/><path d="M19 6v7M29 6v7M19 35v7M29 35v7M6 19h7M6 29h7M35 19h7M35 29h7"/></svg></span>
-      <span class="n">1</span>
-      <h3>Le modèle et son coût</h3>
-      <p>Quel modèle avez-vous choisi, <b>et combien coûte-t-il par mois&nbsp;?</b></p>
-      <p class="ex">Une estimation, avec vos hypothèses : abonnés, playlists, tokens.</p>
+  <div class="bring">
+    <div class="bi" data-step="1">
+      <div class="top"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="13" width="22" height="22" rx="3"/><rect x="19" y="19" width="10" height="10" rx="1"/><path d="M19 6v7M29 6v7M19 35v7M29 35v7M6 19h7M6 29h7M35 19h7M35 29h7"/></svg></span><span class="tag">Le modèle</span></div>
+      <p class="big">€<small>/mois</small></p>
+      <h3>le coût du modèle</h3>
+      <p>Quel modèle, et combien par mois pour vos abonnés&nbsp;? <b>Avec vos hypothèses.</b></p>
     </div>
-    <div class="rc c-amber" data-step="2">
-      <span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 36V10l22-4v26"/><circle cx="12" cy="36" r="6"/><circle cx="34" cy="32" r="6"/><path d="M18 18l22-4"/></svg></span>
-      <span class="n">2</span>
-      <h3>1&nbsp;000 vrais morceaux</h3>
-      <p>Votre prototype tourne sur <b>un catalogue de 1&nbsp;000 titres qui existent vraiment.</b></p>
-      <p class="ex">Fini les titres inventés : on voit si l'IA tient la route.</p>
+    <div class="bi" data-step="2">
+      <div class="top"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M18 36V10l22-4v26"/><circle cx="12" cy="36" r="6"/><circle cx="34" cy="32" r="6"/><path d="M18 18l22-4"/></svg></span><span class="tag">Le catalogue</span></div>
+      <p class="big">1&nbsp;000</p>
+      <h3>vrais morceaux</h3>
+      <p>Des titres qui existent vraiment. <b>On voit si l'IA tient la route.</b></p>
     </div>
-    <div class="rc c-rose" data-step="3">
-      <span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 6h10"/><path d="M21 6v13L9 38a3 3 0 0 0 2.6 4.5h24.8A3 3 0 0 0 39 38L27 19V6"/><path d="M14 30h20"/></svg></span>
-      <span class="n">3</span>
-      <h3>50 prompts testés</h3>
-      <p>Une cinquantaine d'humeurs différentes, <b>passées dans votre prototype.</b></p>
-      <p class="ex">Celles qui ratent sont vos cas limites : gardez-les.</p>
+    <div class="bi" data-step="3">
+      <div class="top"><span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 6h10"/><path d="M21 6v13L9 38a3 3 0 0 0 2.6 4.5h24.8A3 3 0 0 0 39 38L27 19V6"/><path d="M14 30h20"/></svg></span><span class="tag">Les tests</span></div>
+      <p class="big">50</p>
+      <h3>prompts testés</h3>
+      <p>Cinquante humeurs différentes. <b>Celles qui ratent sont vos cas limites.</b></p>
     </div>
   </div>
 </section>
