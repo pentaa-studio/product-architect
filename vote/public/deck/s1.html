@@ -1666,6 +1666,31 @@ template.cc { display: none; }
 .asw .atl-term p { font-size: 17px; }
 .asw .tkw-note { margin-top: 10px; font-size: 16px; }
 .asw-q { margin-top: 10px !important; color: #c8f542 !important; font-weight: 700; }
+
+/* Brique 8 : l'agent, sa boucle */
+.agl-grid { display: grid; grid-template-columns: 560px 1fr; gap: 28px; margin-top: 20px; }
+.agl-left { display: flex; flex-direction: column; gap: 16px; }
+.agl-goal { padding: 22px 26px; border-radius: 24px; background: #14121c; color: #e9e6f5; }
+.agl-goal small { display: block; font-family: var(--f-mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #a9a4c0; margin-bottom: 10px; }
+.agl-goal p { margin: 0 0 8px; font-size: 22px; }
+.agl-goal p b { display: block; font-family: var(--f-mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: #c8f542; margin-bottom: 2px; }
+.agl-goal ul { list-style: none; margin: 4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.agl-goal li { padding: 6px 12px; border-radius: 10px; background: #24212f; border: 1px solid #3a3650; font-size: 17px; }
+.agl-dec { margin: 0; font-size: 24px; line-height: 1.35; }
+.agl-dec em { font-style: normal; font-weight: 800; color: #e0475b; }
+.agl-hz { margin: auto 0 0; padding: 14px 18px; border-radius: 16px; background: #fbe9ec; font-style: italic; font-size: 18px; line-height: 1.4; }
+.agl-hz span { display: block; font-style: normal; font-family: var(--f-mono); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; color: #e0475b; margin-bottom: 4px; }
+.agl-loop { position: relative; display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; gap: 60px 110px; padding: 10px; }
+.agl-loop::before { content: ''; position: absolute; inset: 22% 18%; border: 3px dashed #e0475b; border-radius: 50%; opacity: .35; }
+.agl-s { position: relative; padding: 20px 22px; border-radius: 22px; background: #fff; box-shadow: 0 14px 40px -30px rgba(40,40,90,.45); }
+.agl-s3 { grid-column: 2; grid-row: 2; }
+.agl-s4 { grid-column: 1; grid-row: 2; }
+.agl-s span { position: absolute; top: -14px; left: 18px; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: #e0475b; color: #fff; font-family: var(--f-display); font-weight: 800; font-size: 17px; }
+.agl-s h3 { margin: 6px 0 4px; font-family: var(--f-display); font-weight: 800; font-size: 28px; }
+.agl-s p { margin: 0; font-size: 19px; line-height: 1.35; }
+.agl-mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: 118px; height: 118px; border-radius: 50%; background: #e0475b; color: #fff; font-size: 36px; line-height: 1; text-align: center; box-shadow: 0 0 0 8px #fbe9ec; }
+.agl-mid b { display: block; font-size: 15px; font-family: var(--f-mono); letter-spacing: .08em; text-transform: uppercase; margin-top: -18px; font-size: 12px; }
+.agl-mid.on { transform: translate(-50%,-50%); }
 </style>
 </head>
 <body>
@@ -2533,19 +2558,23 @@ Puis joue ce rôle et réponds à : « J'ai eu une semaine épuisante, j'ai envi
   </div>
 </section>
 
-<section class="slide b2" data-tag="Brique 8 · Théorie">
+<section class="slide b2 agl" data-tag="Brique 8 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Les briques<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
   <h2><span class="c-rose">L'agent</span> : il choisit lui-même ses étapes</h2>
-  <p class="def">Un objectif. Des outils. <em>C'est lui qui décide</em> quoi faire, dans quel ordre, avec quel outil.</p>
-  <p class="hz"><span>Côté écurie</span>Le cheval qui connaît le chemin : on lui donne le refuge, il choisit le sentier.</p>
-  <div class="loop">
-    <div class="st" data-step="1"><span class="n">1</span><h3>Détecte</h3><p>Il est 23 h, l'utilisateur vient de liker trois titres calmes.</p></div>
-    <div class="st" data-step="2"><span class="n">2</span><h3>Génère</h3><p>Il compose une playlist pour s'endormir.</p></div>
-    <div class="st" data-step="3"><span class="n">3</span><h3>Agit</h3><p>Il la crée dans Spotify et prévient l'utilisateur.</p></div>
-    <div class="st" data-step="4"><span class="n">4</span><h3>Ajuste</h3><p>Des titres sont passés&nbsp;? Il corrige la prochaine.</p></div>
+  <div class="agl-grid">
+    <div class="agl-left">
+      <div class="agl-goal"><small>On lui donne</small><p><b>Un objectif</b>Aider chacun à s'endormir.</p><p><b>Des outils</b></p>
+        <ul><li>Historique d'écoute</li><li>Catalogue</li><li>Spotify</li><li>Notifications</li></ul>
+      </div>
+      <p class="agl-dec"><em>C'est lui qui décide</em> quoi faire, dans quel ordre, avec quel outil.</p>
+      <p class="agl-hz"><span>Côté écurie</span>Le cheval qui connaît le chemin&nbsp;: on lui donne le refuge, il choisit le sentier.</p>
+    </div>
+    <div class="agl-loop">
+      <div class="agl-s agl-s1" data-step="1"><span>1</span><h3>Détecte</h3><p>Il est 23&nbsp;h, l'utilisateur vient de liker trois titres calmes.</p></div><div class="agl-s agl-s2" data-step="2"><span>2</span><h3>Génère</h3><p>Il compose une playlist pour s'endormir.</p></div><div class="agl-s agl-s3" data-step="3"><span>3</span><h3>Agit</h3><p>Il la crée dans Spotify et prévient l'utilisateur.</p></div><div class="agl-s agl-s4" data-step="4"><span>4</span><h3>Ajuste</h3><p>Des titres sont passés&nbsp;? Il corrige la prochaine.</p></div>
+      <div class="agl-mid" data-step="4">↻<b>Et il recommence</b></div>
+    </div>
   </div>
-  <div class="back" data-step="4">ET IL RECOMMENCE</div>
-  <p class="src">Distinction workflow / agent : Anthropic, « Building effective agents », 2024</p>
+  <p class="src">Distinction workflow / agent&nbsp;: Anthropic, « Building effective agents », 2024</p>
 </section>
 
 <section class="slide pic b2" data-tag="Brique 8 · Image">
