@@ -119,7 +119,7 @@ window.NOTES = {
     [1, "Accueille. Demande d'ouvrir benjamin.arthuys.com/session."],
     [3, "Chat : OUI ou NON, le verdict de leur fiche, avant le premier clic.", "Un clic par carte : prouver la valeur, chiffrer le coût, commencer petit. Lis l'exemple Music Moods en bas de chaque carte.", "Clic 4 : aujourd'hui, leur prototype devient une démo qui se défend."],
     [4, "Chat : chacun poste son modèle et son coût mensuel estimé.", "Un clic par chiffre : le coût par mois, les 1 000 vrais morceaux, les 50 prompts testés.", "Demande deux ou trois cas limites trouvés dans leurs 50 prompts."],
-    [2, "Le fil du jour : huit briques appliquées à leur prototype. Un peu de théorie, puis ils l'appliquent.", "Clic 1 : la partie design. Clic 2 : la partie mise à l'épreuve. Clic 3 : la phrase."],
+    [2, "Le fil du jour : huit briques appliquées à leur prototype. Un peu de théorie, puis ils l'appliquent.", "Clic 1 : la partie 1, le design. Clic 2 : la partie 2, l'épreuve de leur prototype. Clic 3 : l'arrivée, le pitch."],
     [0.5, "Partie 1 : 60 minutes, briques 1 à 4."],
     [0.5, "Laisse l'image 5 secondes sans parler, puis lis la phrase. Clic : le lien avec la notion qui suit."],
     [5, "Brique 1. Chat avant le premier clic : qu'est-ce qui vous ferait revenir sur la playlist d'humeur ?", "Un clic par U."],

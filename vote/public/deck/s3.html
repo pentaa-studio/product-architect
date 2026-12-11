@@ -713,6 +713,25 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 .tokcalc li span { font-family: var(--f-mono); font-size: 22px; white-space: nowrap; }
 .tokcalc li.tot { border-bottom: 0; font-size: 30px; } .tokcalc li.tot span { color: var(--amber); font-weight: 600; font-size: 26px; }
 
+
+/* Programme : un parcours en huit étapes, deux parties, une arrivée */
+.road { display: grid; grid-template-columns: 1fr 300px; grid-template-rows: auto auto; gap: 44px 56px; margin-top: 34px; }
+.road .l1 { grid-column: 1; grid-row: 1; } .road .l2 { grid-column: 1; grid-row: 2; }
+.road .leg-h { font-family: var(--f-mono); font-size: 17px; letter-spacing: .22em; text-transform: uppercase; margin: 0 0 4px; opacity: .7; }
+.road .leg-h b { font-weight: 700; opacity: 1; }
+.road ol { list-style: none; margin: 0; padding: 14px 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; position: relative; }
+.road ol::before { content: ""; position: absolute; left: 36px; right: 0; top: 50px; height: 3px; border-radius: 3px; background: currentColor; opacity: .35; }
+.road .l1 { color: var(--teal); } .road .l2 { color: var(--morpho); }
+.road li { position: relative; display: flex; flex-direction: column; gap: 6px; }
+.road .pico { margin-bottom: 12px; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; background: currentColor; position: relative; z-index: 1; box-shadow: 0 0 0 8px var(--ink); }
+.road .pico svg { width: 32px; height: 32px; fill: none; stroke: #fff; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.road .pn { display: none; }
+.road h3 { font-family: var(--f-display); font-weight: 800; font-size: 32px; line-height: 1.05; margin: 0; color: var(--paper); }
+.road li p { font-size: 21px; line-height: 1.3; margin: 0; color: var(--muted); }
+.road .goal { grid-column: 2; grid-row: 1 / span 2; align-self: stretch; justify-content: center; padding: 34px 30px; border-radius: 22px; background: var(--paper); color: var(--ink); display: flex; flex-direction: column; gap: 12px; }
+.road .goal .flag { font-family: var(--f-display); font-weight: 800; font-size: 52px; line-height: 1; background: linear-gradient(90deg, #8b5cf6, #c8f542); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.road .goal p { font-size: 24px; line-height: 1.3; margin: 0; }
+
 /* Encadrés participatifs */
 .ask { border-radius: 24px; border-color: var(--teal); background: color-mix(in oklab, var(--teal) 9%, var(--ink)); }
 .ask b { color: var(--teal); letter-spacing: .3em; }
@@ -1020,17 +1039,17 @@ html.light .grain-layer { opacity: .04; }
 <section class="slide" data-tag="Ouverture">
   <div class="eyebrow"><span class="dot"></span>Aujourd'hui</div>
   <h2>Votre prototype, <em>brique par brique</em></h2>
-  <div class="tiles g4" style="margin-top:14px">
-    <div class="tile" data-step="1"><span class="label">Brique 1</span><h3 style="font-size:28px">La promesse</h3><p>Ce que la playlist d'humeur promet à l'abonné.</p></div>
-    <div class="tile" data-step="1"><span class="label">Brique 2</span><h3 style="font-size:28px">L'emplacement</h3><p>Où elle apparaît dans l'app.</p></div>
-    <div class="tile" data-step="1"><span class="label">Brique 3</span><h3 style="font-size:28px">L'écran</h3><p>Le dessin, avec ses garde-fous.</p></div>
-    <div class="tile" data-step="1"><span class="label">Brique 4</span><h3 style="font-size:28px">L'autonomie</h3><p>Ce que l'IA décide seule.</p></div>
-    <div class="tile hl" data-step="2"><span class="label">Brique 5</span><h3 style="font-size:28px">Le prompt</h3><p>Évalué sur vos 50 humeurs.</p></div>
-    <div class="tile hl" data-step="2"><span class="label">Brique 6</span><h3 style="font-size:28px">Le coût</h3><p>Vérifié sur 1&nbsp;000 vrais titres.</p></div>
-    <div class="tile hl" data-step="2"><span class="label">Brique 7</span><h3 style="font-size:28px">Les patterns</h3><p>Votre dessin, dans l'app.</p></div>
-    <div class="tile hl" data-step="2"><span class="label">Brique 8</span><h3 style="font-size:28px">Vers la production</h3><p>Ce qui manque au prototype.</p></div>
+  <div class="road">
+    <div class="leg l1" data-step="1">
+      <p class="leg-h"><b>Partie 1</b> · Le design</p>
+      <ol><li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 6l5 11 12 1.5-9 8 2.5 12L24 32l-10.5 6.5L16 26.5l-9-8L19 17z"/></svg></span><span class="pn">01</span><h3>La promesse</h3><p>Ce que la playlist promet.</p></li><li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42s-13-12-13-22a13 13 0 0 1 26 0c0 10-13 22-13 22z"/><circle cx="24" cy="20" r="5"/></svg></span><span class="pn">02</span><h3>L'emplacement</h3><p>Où elle vit dans l'app.</p></li><li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="13" y="5" width="22" height="38" rx="4"/><path d="M20 36h8"/><path d="M18 13h12M18 19h12M18 25h7"/></svg></span><span class="pn">03</span><h3>L'écran</h3><p>Le dessin et ses garde-fous.</p></li><li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="10" y="16" width="28" height="22" rx="5"/><path d="M24 16V9"/><circle cx="24" cy="7" r="2"/><circle cx="18" cy="26" r="2.5"/><circle cx="30" cy="26" r="2.5"/><path d="M19 32h10"/></svg></span><span class="pn">04</span><h3>L'autonomie</h3><p>Ce que l'IA décide seule.</p></li></ol>
+    </div>
+    <div class="leg l2" data-step="2">
+      <p class="leg-h"><b>Partie 2</b> · L'épreuve</p>
+      <ol><li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M19 6h10"/><path d="M21 6v13L9 38a3 3 0 0 0 2.6 4.5h24.8A3 3 0 0 0 39 38L27 19V6"/><path d="M14 30h20"/></svg></span><span class="pn">05</span><h3>Le prompt</h3><p>Noté sur vos 50 humeurs.</p></li><li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="17"/><path d="M29 17.5c-1.2-1.6-3-2.5-5-2.5-3 0-5 1.8-5 4.3 0 6 10 3.3 10 9.4 0 2.6-2.2 4.3-5 4.3-2.2 0-4.1-1-5.2-2.7"/><path d="M24 11v4M24 33v4"/></svg></span><span class="pn">06</span><h3>Le coût</h3><p>Vérifié sur 1&nbsp;000 titres.</p></li><li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="7" width="14" height="14" rx="3"/><rect x="27" y="7" width="14" height="14" rx="3"/><rect x="7" y="27" width="14" height="14" rx="3"/><path d="M34 27v14M27 34h14"/></svg></span><span class="pn">07</span><h3>Les patterns</h3><p>Votre dessin, dans l'app.</p></li><li><span class="pico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 42V20l10-8 10 8v22"/><path d="M6 42h36"/><path d="M20 42v-9h8v9"/><path d="M20 24h8"/></svg></span><span class="pn">08</span><h3>La production</h3><p>Ce qui manque encore.</p></li></ol>
+    </div>
+    <div class="goal" data-step="3"><span class="flag">Le pitch</span><p>Une minute chacun, devant tout le monde qui vote.</p></div>
   </div>
-  <p class="lead" data-step="3" style="margin-top:auto">Chaque brique : <strong>un peu de théorie, puis vous l'appliquez à votre prototype.</strong> À la fin, chacun pitche sa playlist d'humeur.</p>
 </section>
 
 <section class="slide skin-bone section" data-tag="Partie 1">
