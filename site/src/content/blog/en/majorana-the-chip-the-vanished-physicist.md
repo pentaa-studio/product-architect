@@ -3,7 +3,7 @@ title: "Majorana: the chip, the vanished physicist and the internet no one will 
 date: "2025-06-04"
 tags: ["AI", "Quantum", "Society"]
 excerpt: "Quantum technology will not make us telepathic. But it could teach us how to be connected, on condition that we remain free."
-fr: "morjana-puce-quantique-abondance"
+fr: "majorana-puce-quantique-abondance"
 ---
 
 > *“It is not matter that thinks. It is the invisible taking on flesh.”*
