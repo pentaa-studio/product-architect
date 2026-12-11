@@ -1355,6 +1355,15 @@ template.cc { display: none; }
 .qf-c-go { background: #14121c; color: #fff; }
 .qf-c-go small { color: #c8f542; }
 .qf-c-go strong { color: #c8f542; }
+
+/* Brique 3 · À vous : deux essais côte à côte */
+.ctx-duo { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.ctx-duo .atl-term { font-size: 20px; padding: 0 22px 18px; }
+.ctx-duo .atl-bar em { font-size: 14px; }
+.ctx-on { box-shadow: 0 0 0 3px #c8f542, 0 24px 60px -30px rgba(20,18,28,.6); }
+.ctx-on .atl-bar em { color: #c8f542; }
+.ctx-save { margin-top: 10px !important; font-size: 16px; color: #8d88a6; }
+.ctx-save b { color: #c8f542; font-weight: 500; }
 </style>
 </head>
 <body>
@@ -1759,19 +1768,34 @@ Continue en un seul mot, sans rien ajouter.</template>
   </div>
 </section>
 
-<section class="slide skin-bone" data-tag="Brique 3 · À vous" data-mode="salle" data-note="5 min">
+<section class="slide skin-bone atl" data-tag="Brique 3 · À vous" data-mode="salle" data-note="5 min">
   <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Le contexte · Seul<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>À vous&nbsp;: donnez-lui le contexte</h2>
-  <div class="split">
-    <div style="display:flex;flex-direction:column">
-      <ol class="steps">
-        <li><div>/clear, puis demandez sans contexte<span>« Propose 5 titres pour quelqu'un qui a eu une semaine épuisante. »</span></div></li>
-        <li><div>Recommencez avec le catalogue<span>Le second prompt limite Claude au catalogue, et l'enregistre dans le projet.</span></div></li>
-        <li><div>Comparez<span>Lequel pourrait vraiment tourner dans Music Moods&nbsp;?</span></div></li>
+  <div class="atl-grid">
+    <div class="atl-main">
+      <ol class="atl-steps">
+        <li><b>1</b><span>Tapez <code>/clear</code>, puis posez la question sans contexte</span></li>
+        <li><b>2</b><span>Recommencez avec le catalogue</span></li>
+        <li><b>3</b><span>Comparez les deux réponses</span></li>
       </ol>
-      <div class="livrable"><b>Livrable</b>La différence en une phrase, dans le chat</div>
+      <div class="ctx-duo">
+        <div class="atl-term">
+          <div class="atl-bar"><i></i><i></i><i></i><em>Essai 1 · sans contexte</em></div>
+          <p class="atl-dim">&gt; /clear</p>
+          <p>&gt; Propose 5 titres pour quelqu'un qui a eu une semaine épuisante.</p>
+        </div>
+        <div class="atl-term ctx-on">
+          <div class="atl-bar"><i></i><i></i><i></i><em>Essai 2 · avec le catalogue</em></div>
+          <p>&gt; Recommence, mais uniquement parmi ce catalogue&nbsp;: Holocene, Saman, Clair de lune, Weightless…<span class="atl-cur"></span></p>
+          <p class="ctx-save">+ il l'enregistre dans <b>docs/catalogue.md</b></p>
+        </div>
+      </div>
+      <p class="tkw-note">Les deux prompts sont à copier sur la page de la séance ou dans votre espace.</p>
     </div>
-    <div class="timer" data-min="5"></div>
+    <div class="atl-side">
+      <div class="timer sm" data-min="5"></div>
+      <div class="atl-q"><small>Postez dans le chat</small>Laquelle pourrait vraiment tourner dans Music Moods&nbsp;?</div>
+    </div>
   </div>
   <template class="cc" data-t="Brique 3 · Sans contexte">Propose 5 titres pour quelqu'un qui a eu une semaine épuisante.</template><template class="cc" data-t="Brique 3 · Avec le catalogue">Recommence, mais uniquement parmi ce catalogue : Holocene, Saman, Clair de lune, Weightless, Nuvole bianche, Re: Stacks, Bloodbuzz Ohio.
 
