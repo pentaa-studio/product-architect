@@ -85,7 +85,7 @@ aside{border-left:1px solid var(--line);display:flex;flex-direction:column;gap:1
     <div class="card vote" id="vote" hidden>
       <span class="lbl">Vote de cette slide</span>
       <b id="voteTitle"></b>
-      <div class="row"><span class="ph" id="votePh">fermé</span><span class="grow"></span><button class="btn pri" id="voteOpen" type="button">Ouvrir</button><button class="btn" id="voteClose" type="button">Fermer</button></div>
+      <div class="row"><span class="ph" id="votePh">fermé</span><span class="grow"></span><button class="btn" id="voteClose" type="button">Fermer</button></div>
     </div>
     <div class="card">
       <span class="lbl" id="nextLbl">Slide suivante</span>
@@ -211,7 +211,7 @@ async function followSlide(i,id){
     try{vstate=await api('/api/state',{})}catch(e){if(e.key)return askKey('Clé animateur incorrecte')}
   }
 }
-$('#voteOpen').onclick=()=>setVote('open'); $('#voteClose').onclick=()=>setVote('closed');
+$('#voteClose').onclick=()=>setVote('closed');
 async function pollVote(){try{const s=await api(`/api/state?r=${room}&_=${Date.now()}`);vstate={...s,act:s.act?.id??s.act};if(voteAct)drawVote(voteAct.id);if(!vready){vready=true;if(D)followSlide(D.state().i,voteAct?.id)}}catch{}setTimeout(pollVote,3000)}
 
 /* ---------- Navigation ---------- */

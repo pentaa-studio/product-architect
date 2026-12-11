@@ -112,7 +112,7 @@ h1{font-size:54px;line-height:1.05;margin:26px 0 0;font-weight:800;letter-spacin
     <div class="acts" id="acts"></div>
     <div class="ft">
       <div class="row"><button class="btn" id="home">Écran d'accueil</button><button class="btn" id="pres">Mode présentation</button></div>
-      <div class="muted"><kbd>P</kbd> présentation · <kbd>O</kbd> ouvrir · <kbd>F</kbd> fermer · <kbd>↑</kbd><kbd>↓</kbd> activité · <kbd>C</kbd> correction</div>
+      <div class="muted"><kbd>P</kbd> présentation · <kbd>F</kbd> fermer · <kbd>↑</kbd><kbd>↓</kbd> activité · <kbd>C</kbd> correction</div>
     </div>
   </aside>
   <section class="stage">
@@ -171,7 +171,6 @@ function sidebar(){
     return `<div class="act ${i===sel?'sel':''} ${on?'on':''} ${on&&state.phase==='closed'?'closed':''}" data-i="${i}">
       <div class="top"><span class="k mono">${{poll:'Sondage',word:'Nuage',quiz:'QCM'}[a.kind]}</span><span class="t">${esc(a.title)}</span><span class="live mono">${on&&state.phase==='closed'?'Fermé':'En direct'}</span></div>
       <div class="ctrl">
-        <button class="btn pri" data-do="open" ${on&&state.phase==='open'?'disabled':''}>${on&&state.phase==='closed'?'Rouvrir':'Ouvrir'}</button>
         <button class="btn" data-do="close" ${on&&state.phase==='open'?'':'disabled'}>Fermer</button>
         <button class="btn warn" data-do="reset">Effacer</button>
       </div></div>`}).join('');
@@ -293,7 +292,6 @@ document.addEventListener('keydown',e=>{
   if(e.target.closest('input'))return;
   const k=e.key.toLowerCase();
   if(k==='p'){document.body.classList.toggle('pres')}
-  else if(k==='o') act('open',sel);
   else if(k==='f') act('close',sel);
   else if(k==='c'&&acts[sel]?.kind==='quiz'){tab=tab==='corr'?'lb':'corr';render()}
   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,Math.min(acts.length-1,sel+(e.key==='ArrowDown'?1:-1)));res=null;tab='lb';sidebar();render();refresh()}
