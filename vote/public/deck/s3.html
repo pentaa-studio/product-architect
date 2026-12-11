@@ -666,6 +666,18 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 .slide.active .s3-collage figure { animation: rise .9s var(--ease) both; }
 .slide.active .s3-collage .c2 { animation-delay: .25s; } .slide.active .s3-collage .c1 { animation-delay: .4s; } .slide.active .s3-collage .c3 { animation-delay: .55s; }
 
+
+/* Rappel de la séance dernière : trois cartes à picto */
+.recap3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; margin-top: 12px; }
+.recap3 .rc { position: relative; border: 1.5px solid color-mix(in oklab, currentColor 35%, transparent); border-radius: 28px; padding: 40px 36px 36px; background: color-mix(in oklab, currentColor 6%, transparent); display: flex; flex-direction: column; gap: 14px; }
+.recap3 .ico { width: 104px; height: 104px; border-radius: 28px; display: grid; place-items: center; background: currentColor; margin-bottom: 10px; }
+.recap3 .ico svg { width: 60px; height: 60px; fill: none; stroke: var(--ink); stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.recap3 .n { position: absolute; top: 30px; right: 36px; font-family: var(--f-display); font-weight: 800; font-size: 96px; line-height: 1; opacity: .18; }
+.recap3 h3 { font-family: var(--f-display); font-weight: 800; font-size: 44px; line-height: 1.05; margin: 0; color: var(--paper); }
+.recap3 p { font-size: 26px; line-height: 1.4; margin: 0; color: var(--paper); opacity: .85; }
+.recap3 p b { opacity: 1; font-weight: 600; }
+.recap3 .ex { margin-top: auto; padding-top: 16px; border-top: 1px dashed color-mix(in oklab, currentColor 40%, transparent); font-size: 21px; color: currentColor; opacity: 1; }
+
 /* Encadrés participatifs */
 .ask { border-radius: 24px; border-color: var(--teal); background: color-mix(in oklab, var(--teal) 9%, var(--ink)); }
 .ask b { color: var(--teal); letter-spacing: .3em; }
@@ -919,12 +931,30 @@ html.light .grain-layer { opacity: .04; }
 <section class="slide" data-tag="Ouverture" data-note="OUI ou NON">
   <div class="eyebrow"><span class="dot"></span>On repart d'où&nbsp;?</div>
   <h2>La séance dernière</h2>
-  <div class="verbs">
-    <div class="verb"><h3>1 · Prouver</h3><p>La chaîne d'impact relie le modèle au business. <b>Sans activation, pas de valeur.</b></p></div>
-    <div class="verb"><h3>2 · Chiffrer</h3><p>Les tokens pèsent peu au départ. <b>Le volume, le contexte et le modèle changent tout.</b></p></div>
-    <div class="verb"><h3>3 · Commencer petit</h3><p>Un MVD : le minimum de données, le modèle le plus simple, <b>trois métriques.</b></p></div>
+  <div class="recap3">
+    <div class="rc c-teal" data-step="1">
+      <span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M20 28l8-8"/><path d="M22 14l3-3a8 8 0 0 1 11 11l-3 3"/><path d="M26 34l-3 3a8 8 0 0 1-11-11l3-3"/></svg></span>
+      <span class="n">1</span>
+      <h3>Prouver la valeur</h3>
+      <p>Une IA ne vaut rien si personne ne s'en sert. <b>On relie le modèle à l'usage, puis au business.</b></p>
+      <p class="ex">La playlist est générée → écoutée → l'abonné reste.</p>
+    </div>
+    <div class="rc c-amber" data-step="2">
+      <span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><ellipse cx="20" cy="14" rx="11" ry="5"/><path d="M9 14v8c0 2.8 4.9 5 11 5s11-2.2 11-5v-8"/><path d="M9 22v8c0 2.8 4.9 5 11 5"/><ellipse cx="31" cy="30" rx="9" ry="4"/><path d="M22 30v6c0 2.2 4 4 9 4s9-1.8 9-4v-6"/></svg></span>
+      <span class="n">2</span>
+      <h3>Chiffrer le coût</h3>
+      <p>Un appel coûte quelques centimes. <b>C'est le nombre d'abonnés qui fait la facture.</b></p>
+      <p class="ex">Plus d'abonnés, plus de texte, un plus gros modèle : ça grimpe.</p>
+    </div>
+    <div class="rc c-rose" data-step="3">
+      <span class="ico"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M24 42V22"/><path d="M24 26c0-7-5-12-14-12 0 8 5 12 14 12z"/><path d="M24 22c0-6 4-10 12-10 0 7-4 10-12 10z"/><path d="M14 42h20"/></svg></span>
+      <span class="n">3</span>
+      <h3>Commencer petit</h3>
+      <p>Le minimum pour apprendre : <b>peu de données, le modèle le plus simple, trois chiffres à suivre.</b></p>
+      <p class="ex">Un onglet « Humeur », un catalogue, trois métriques.</p>
+    </div>
   </div>
-  <p class="lead" data-step="1">Aujourd'hui, la playlist d'humeur passe de la fiche <strong>à un prototype qui marche.</strong></p>
+  <p class="lead" data-step="4">Aujourd'hui, la playlist d'humeur passe de la fiche <strong>à un prototype qui marche.</strong></p>
 </section>
 
 <section class="slide" data-tag="Ouverture" data-note="+1 par résultat posté">

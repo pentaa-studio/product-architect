@@ -117,7 +117,7 @@ window.NOTES = {
   ],
   s3: [
     [1, "Accueille. Demande d'ouvrir benjamin.arthuys.com/session."],
-    [3, "Chat : OUI ou NON, le verdict de leur fiche, avant le clic."],
+    [3, "Chat : OUI ou NON, le verdict de leur fiche, avant le premier clic.", "Un clic par carte : prouver la valeur, chiffrer le coût, commencer petit. Lis l'exemple Music Moods en bas de chaque carte.", "Clic 4 : aujourd'hui, on passe de la fiche au prototype."],
     [3, "Demande à chacun de poster sa capture Claude Code."],
     [2, "Le fil du jour : huit briques, toujours pareil, un peu de théorie puis on construit.", "Clic 1 : la partie design. Clic 2 : la partie construction. Clic 3 : la phrase."],
     [0.5, "Partie 1 : 60 minutes, briques 1 à 4."],
