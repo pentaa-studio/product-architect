@@ -18,7 +18,7 @@ window.NOTES = {
     [4, "Les mêmes 8 US pour tout le monde : c'est ce qui rend les tris comparables.", "Lis-les rapidement. Ne dis pas lesquelles méritent l'IA : c'est l'objet de la brique 5.", "Le prompt 2 les enregistre dans docs/user-stories.md."],
     [2, "Le fil du jour : huit briques. Toujours pareil : un peu de théorie, puis on construit.", "Clic 1 : la partie 1. Clic 2 : la partie 2."],
     [0.5, "Partie 1 : 75 minutes, briques 1 à 5."],
-    [0.5, "Laisse l'image 5 secondes sans parler, puis lis la phrase. Clic : le lien avec la notion qui suit."],
+    [1, "LLM : Large Language Model, un grand modèle de langage. Un programme qui a lu énormément de textes pour apprendre à deviner la suite.", "Claude, GPT, Gemini : ce sont des LLM. La slide suivante explique d'où vient GPT."],
     [3, "GPT, trois lettres. G : il génère, il écrit, il ne va pas chercher. P : pré-entraîné, avec un seul exercice, deviner le mot suivant. T : l'architecture Transformer, Google, 2017.", "Clic 1 : le P. Clic 2 : le T. Insiste : il regarde tous les mots de la phrase à la fois."],
     [3, "L'histoire en cinq dates. Le même exercice, deviner le mot suivant, de plus en plus grand.", "Clic 1 : GPT-1, des bouts de phrases. Clic 2 : GPT-2, des paragraphes. Clic 3 : GPT-3, il fait des choses qu'on ne lui a pas apprises. Clic 4 : ChatGPT, on le dresse à suivre des consignes."],
     [3, "Clic 1 : les probabilités. Clic 2 : la phrase clé."],
