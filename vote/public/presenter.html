@@ -196,7 +196,7 @@ function drawVote(actId){
 }
 async function setVote(phase){
   if(!voteAct) return;
-  try{vstate=await api('/api/state',{act:voteAct.id,phase});toast(phase==='open'?'Vote ouvert sur les téléphones':'Vote fermé');drawVote(voteAct.id)}
+  try{vstate=await api('/api/state',{act:voteAct.id,phase});toast(phase==='open'?'Vote ouvert pour tout le monde':'Vote fermé');drawVote(voteAct.id)}
   catch(e){if(e.key)return askKey('Clé animateur incorrecte');toast('Erreur réseau')}
 }
 // Arriver sur une slide de vote l'ouvre sur les téléphones, une seule fois :

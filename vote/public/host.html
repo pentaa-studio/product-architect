@@ -194,7 +194,7 @@ async function act(d,i){
     if(d==='open') state=await api('/api/state',{act:a.id,phase:'open'});
     if(d==='close') state=await api('/api/state',{act:a.id,phase:'closed'});
     if(d==='reset'){await api('/api/results',{act:a.id}); if(state.act===a.id) state=await api('/api/state',{act:a.id,phase:state.phase,fresh:true}); else await api('/api/state',{act:state.act,phase:state.phase,fresh:false}); toast('Réponses effacées')}
-    if(d==='open'||d==='close'){tab=d==='close'&&a.kind==='quiz'?'lb':tab;toast(d==='open'?'Ouvert sur les téléphones':'Fermé')}
+    if(d==='open'||d==='close'){tab=d==='close'&&a.kind==='quiz'?'lb':tab;toast(d==='open'?'Ouvert pour tout le monde':'Fermé')}
   }catch(e){toast(e.message==='key'?'Clé refusée':'Erreur réseau, réessayez')}
   busy=false; sel=i; sidebar(); render(); refresh();
 }
@@ -209,7 +209,7 @@ function render(){
   $('#joinmini').innerHTML=showHome?'':`<div class="qr">${QR}</div><div><div class="mono muted" style="font-size:12px">Rejoignez sur</div><div class="u">${esc(joinUrl)}</div></div>`;
   if(showHome){
     $('#title').textContent=''; $('#count').innerHTML=''; built='home';
-    $('#view').innerHTML=`<div class="home"><div class="qr">${QR}</div><div><h2>Sortez votre <span class="iri">téléphone</span></h2>
+    $('#view').innerHTML=`<div class="home"><div class="qr">${QR}</div><div><h2>Ouvrez la <span class="iri">page de la séance</span></h2>
       <div class="mono muted" style="font-size:14px">Scannez ou allez sur</div><div class="u">${esc(joinUrl)}</div>
       <p>Un prénom, et c'est parti. Les questions arriveront toutes seules.</p></div></div>`;
     return;
