@@ -1772,6 +1772,61 @@ template.cc { display: none; }
 .ao-ok { --c: #4d7c0f; }
 .ao-end { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.15); }
 .ao-end em { font-style: normal; color: #c8f542; font-weight: 700; }
+
+/* slides 58-59 · quiz */
+.qz2-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 30px; }
+.qz2-head h2 { font-size: 64px; white-space: nowrap; }
+.qz2-list { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
+.qz2-r { display: grid; grid-template-columns: 48px 1fr 360px; gap: 22px; align-items: center; padding: 16px 22px; border-radius: 20px; background: #fff; box-shadow: 0 10px 30px -24px rgba(40,40,90,.5); border-left: 7px solid #e4e0d6; transition: border-color .4s; }
+.qz2-r:has(.qz2-a.on) { border-left-color: var(--c); }
+.qz2-n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: #ece9e0; font-family: var(--f-display); font-weight: 800; font-size: 22px; transition: all .4s; }
+.qz2-r:has(.qz2-a.on) .qz2-n { background: var(--c); color: #fff; }
+.qz2-r p { margin: 0; font-size: 25px; line-height: 1.3; }
+.qz2-r p em { display: block; margin-top: 4px; font-style: normal; font-size: 18px; color: var(--muted); }
+.qz2-q, .qz2-a { grid-column: 3; grid-row: 1; justify-self: end; padding: 10px 18px; border-radius: 14px; font-family: var(--f-display); font-weight: 800; font-size: 22px; text-align: center; }
+.qz2-q { border: 2px dashed #d6d1c4; color: #b5b0a3; min-width: 120px; transition: opacity .3s; }
+.qz2-r:has(.qz2-a.on) .qz2-q { opacity: 0; }
+.qz2-a { background: var(--c); color: #fff; }
+.qz2-key { margin: 16px 0 0; padding: 16px 24px; border-radius: 20px; background: #14121c; color: #e9e6f5; font-size: 24px; }
+.qz2-key b { color: #c8f542; }
+/* slide 60 */
+.br6 .tr8-o { gap: 5px; }
+.br6 .tr8-o span { padding: 6px 12px; }
+.br6 .tr8-g li { font-size: 16px; padding: 7px 12px; }
+.br6-gold { margin: 14px 0 0; display: flex; align-items: center; gap: 14px; padding: 14px 22px; border-radius: 18px; background: #c8f542; font-size: 23px; font-weight: 600; color: #14121c; }
+.br6-gold b { padding: 5px 12px; border-radius: 10px; background: #14121c; color: #c8f542; font-family: var(--f-mono); font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+/* slide 61 */
+.cbr-opts { grid-template-columns: 1fr 1fr; }
+.cbr-opts span { font-size: 17px; padding: 10px 12px; }
+.cbr .cmp-deb p { font-size: 26px; }
+/* slide 62 · arbre */
+.tre2-list { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+.tre2 h2 { margin-bottom: 0; }
+.tre2-r { display: grid; grid-template-columns: 44px 1fr auto 330px; gap: 20px; align-items: center; padding: 8px 22px; border-radius: 18px; background: #fff; box-shadow: 0 10px 30px -24px rgba(40,40,90,.5); }
+.tre2-n { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: #ece9e0; font-family: var(--f-display); font-weight: 800; font-size: 20px; }
+.tre2-r p { margin: 0; font-size: 22px; line-height: 1.3; }
+.tre2-y { font-family: var(--f-mono); font-size: 15px; color: var(--muted); }
+.tre2-b { display: flex; flex-direction: column; padding: 8px 16px; border-radius: 14px; background: var(--c); color: #fff; font-family: var(--f-display); font-weight: 800; font-size: 22px; }
+.tre2-b small { font-family: var(--f-body, inherit); font-weight: 500; font-size: 15px; opacity: .85; }
+.tre2-add { margin-top: 10px; display: flex; align-items: center; gap: 18px; padding: 8px 22px; border-radius: 18px; background: #fff3dc; }
+.tre2-add span { font-family: var(--f-display); font-weight: 800; font-size: 34px; color: #e08a00; }
+.tre2-add p { margin: 0; font-size: 21px; line-height: 1.35; }
+.tre2-add b { color: #b36b00; }
+.tre2 .rt-draw { margin-top: 10px; padding: 10px 20px; }
+.tre2 .rt-draw p { font-size: 20px; }
+.tre2 .rt-draw .timer { --rs: 120px; }
+/* slide 64 · ce qu'on retient */
+.rtn-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+.rtn-c { padding: 26px 28px; border-radius: 24px; background: #fff; box-shadow: 0 14px 40px -30px rgba(40,40,90,.4); border-top: 7px solid var(--c); }
+.rtn-n { width: 44px; height: 44px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-family: var(--f-display); font-weight: 800; font-size: 22px; }
+.rtn-c h3 { margin: 14px 0 8px; font-family: var(--f-display); font-weight: 800; font-size: 36px; color: var(--c); }
+.rtn-c p { margin: 0; font-size: 22px; line-height: 1.4; color: var(--muted); }
+.rtn-c p b { color: #14121c; }
+.rtn-live { margin-top: 20px; }
+.rtn-live .lr-row { grid-template-columns: 140px 1fr 104px; }
+.rtn-live .lr-bar { height: 30px; }
+.rtn-live .lr-tag { display: none; }
+.rtn-live .lr-row { grid-template-columns: 140px 1fr; }
 </style>
 </head>
 <body>
@@ -2800,40 +2855,45 @@ Puis joue ce rôle et réponds à : « J'ai eu une semaine épuisante, j'ai envi
   <span data-step="5" hidden></span>
 </section>
 
-<section class="slide b2" data-tag="Synthèse · Quiz">
+<section class="slide b2 qz2" data-tag="Synthèse · Quiz">
   <div class="eyebrow"><span class="dot"></span>Quiz · 1 / 2</div>
-  <h2>Quelle solution pour quel besoin&nbsp;?</h2>
-  <div class="quiz">
-    <div class="qz"><span class="n">1</span><p>Quand une playlist est générée, une notification part.</p><span class="chip c-teal" data-step="1">Automatisation</span></div>
-    <div class="qz"><span class="n">2</span><p>L'utilisateur décrit son humeur, l'app propose 10 titres.</p><span class="chip c-amber" data-step="2">Assistant</span></div>
-    <div class="qz"><span class="n">3</span><p>L'app répond aux questions sur l'abonnement à partir de la FAQ interne.</p><span class="chip c-amber" data-step="3">Assistant + documents</span></div>
-    <div class="qz"><span class="n">4</span><p>Chaque avis App Store est classé par l'IA, un ticket Jira est créé, un résumé part sur Slack.<span class="why" data-step="4">Le chemin est fixé à l'avance.</span></p><span class="chip c-sky" data-step="4">Workflow IA</span></div>
-  </div>
+  <div class="qz2-head"><h2>Quelle solution pour quel besoin&nbsp;?</h2><p class="cq-how"><span>À l'oral</span>Répondez avant le clic</p></div>
+  <div class="qz2-list"><div class="qz2-r" style="--c:#4d7c0f"><span class="qz2-n">1</span><p>Quand une playlist est générée, une notification part.<em data-step="1">Si X, alors Y. Pas besoin d'IA.</em></p><span class="qz2-q">?</span><span class="qz2-a" data-step="1">Automatisation</span></div><div class="qz2-r" style="--c:#6d3ff0"><span class="qz2-n">2</span><p>L'utilisateur décrit son humeur, l'app propose 10 titres.<em data-step="2">Il formule une demande, l'IA y répond.</em></p><span class="qz2-q">?</span><span class="qz2-a" data-step="2">Assistant</span></div><div class="qz2-r" style="--c:#6d3ff0"><span class="qz2-n">3</span><p>L'app répond aux questions sur l'abonnement à partir de la FAQ interne.<em data-step="3">Le même assistant, avec la FAQ dans son contexte.</em></p><span class="qz2-q">?</span><span class="qz2-a" data-step="3">Assistant + documents</span></div><div class="qz2-r" style="--c:#3b5bff"><span class="qz2-n">4</span><p>Chaque avis App Store est classé par l'IA, un ticket est créé, un résumé part à l'équipe.<em data-step="4">Le chemin est fixé à l'avance ; l'IA fait une étape.</em></p><span class="qz2-q">?</span><span class="qz2-a" data-step="4">Workflow IA</span></div></div>
 </section>
 
-<section class="slide b2" data-tag="Synthèse · Quiz">
+<section class="slide b2 qz2" data-tag="Synthèse · Quiz">
   <div class="eyebrow"><span class="dot"></span>Quiz · 2 / 2</div>
-  <h2>Quelle solution pour quel besoin&nbsp;?</h2>
-  <div class="quiz">
-    <div class="qz"><span class="n">5</span><p>Un outil lit les avis et décide seul quoi faire de chacun : répondre, ouvrir un ticket ou alerter l'équipe.</p><span class="chip c-rose" data-step="1">Agent</span></div>
-    <div class="qz"><span class="n">6</span><p>Trois agents ont besoin de Spotify et de Notion : on écrit les connecteurs une seule fois.</p><span class="chip c-teal" data-step="2">MCP</span></div>
-    <div class="qz"><span class="n">7</span><p>Prédire quels abonnés vont résilier dans les 30 prochains jours.<span class="why" data-step="3">Le piège : ce n'est pas de l'IA générative.</span></p><span class="chip" data-step="3">Machine learning classique</span></div>
-  </div>
+  <div class="qz2-head"><h2>Quelle solution pour quel besoin&nbsp;?</h2><p class="cq-how"><span>À l'oral</span>Répondez avant le clic</p></div>
+  <div class="qz2-list"><div class="qz2-r" style="--c:#14121c"><span class="qz2-n">5</span><p>Un outil lit les avis et décide seul quoi faire de chacun : répondre, ouvrir un ticket ou alerter l'équipe.<em data-step="1">Il choisit ses étapes et ses outils.</em></p><span class="qz2-q">?</span><span class="qz2-a" data-step="1">Agent</span></div><div class="qz2-r" style="--c:#0f8f7a"><span class="qz2-n">6</span><p>Trois agents ont besoin de Spotify et de Notion : on écrit les connecteurs une seule fois.<em data-step="2">La prise standard : un connecteur sert à toutes les IA.</em></p><span class="qz2-q">?</span><span class="qz2-a" data-step="2">MCP</span></div><div class="qz2-r" style="--c:#8a857a"><span class="qz2-n">7</span><p>Prédire quels abonnés vont résilier dans les 30 prochains jours.<em data-step="3">Le piège : ce n'est pas de l'IA générative, mais des statistiques sur l'historique.</em></p><span class="qz2-q">?</span><span class="qz2-a" data-step="3">Machine learning classique</span></div></div>
+  <p class="qz2-key" data-step="3">Tout n'est pas un LLM. <b>Prédire un chiffre, c'est un autre métier.</b></p>
 </section>
 
-<section class="slide skin-bone" data-tag="Synthèse · Pratique" data-mode="salle" data-note="15 min" data-act="brique">
+<section class="slide skin-bone atl tr8 br6" data-tag="Synthèse · Pratique" data-mode="salle" data-note="15 min" data-act="brique">
   <div class="eyebrow"><span class="dot"></span>Synthèse · Seul</div>
   <h2>À vous&nbsp;: choisissez la brique</h2>
-  <div class="split">
-    <div style="display:flex;flex-direction:column">
-      <ol class="steps">
-        <li><div>Reprenez les US qui méritent l'IA<span>Celles de votre docs/tri.md.</span></div></li>
-        <li><div>Choisissez une brique, seul<span>Automatisation, workflow IA, assistant, agent, avec ou sans documents. Votez sur /session.</span></div></li>
-        <li><div>Confrontez avec Claude<span>Il compare, explique les désaccords et écrit docs/briques.md.</span></div></li>
-      </ol>
-      <div class="livrable"><b>Règle d'or</b>La brique la plus simple qui livre la valeur</div>
+  <div class="atl-grid">
+    <div class="atl-main">
+      <div class="tr8-row">
+        <div class="tr8-c">
+          <span class="tr8-n">1</span><h3>Seul, sans Claude</h3><p>Reprenez les US qui méritent l'IA, dans docs/tri.md.</p>
+          <ul class="tr8-g"><li>Des règles fixes suffisent&nbsp;?</li><li>Un chemin fixe&nbsp;?</li><li>Une demande, une réponse&nbsp;?</li><li>Il doit décider seul&nbsp;?</li></ul>
+        </div>
+        <div class="tr8-c">
+          <span class="tr8-n">2</span><h3>Votez votre brique</h3><p><i class="tr8-live"></i>Déjà ouvert sur la page de la séance.</p>
+          <div class="tr8-o"><span style="--c:#8a857a">Sans IA</span><span style="--c:#4d7c0f">Automatisation</span><span style="--c:#3b5bff">Workflow IA</span><span style="--c:#6d3ff0">Assistant</span><span style="--c:#14121c">Agent</span></div>
+        </div>
+        <div class="tr8-c tr8-dark">
+          <span class="tr8-n">3</span><h3>Confrontez-la à Claude</h3><p>Il compare et explique chaque désaccord.</p>
+          <div class="tr8-t">&gt; Lis docs/tri.md. Pour chaque US qui mérite l'IA…<span class="atl-cur"></span></div>
+          <p class="tr8-save">→ docs/briques.md</p>
+        </div>
+      </div>
+      <p class="br6-gold"><b>Règle d'or</b>La brique la plus simple qui livre la valeur.</p>
     </div>
-    <div class="timer" data-min="15"></div>
+    <div class="atl-side">
+      <div class="timer sm" data-min="15"></div>
+      <div class="atl-q"><small>Livrable</small>Votre brique votée, et docs/briques.md dans le projet</div>
+    </div>
   </div>
   <template class="cc" data-t="Synthèse · Choisir la brique">Lis docs/tri.md. Pour chaque US qui mérite l'IA, propose la brique la plus simple qui livre la valeur : automatisation, workflow IA, assistant ou agent, avec ou sans documents.
 
@@ -2842,30 +2902,40 @@ Voici mon choix : [collez votre choix ici]
 Compare avec le tien et explique chaque désaccord en une phrase. Enregistre le résultat dans docs/briques.md.</template>
 </section>
 
-<section class="slide" data-tag="Synthèse · Vote" data-mode="vote" data-note="Votez sur la page de la séance" data-act="brique">
+<section class="slide cmp cbr" data-tag="Synthèse · Vote" data-mode="vote" data-note="Votez sur la page de la séance" data-act="brique">
   <div class="eyebrow"><span class="dot"></span>Synthèse · On compare</div>
-  <div class="poll">
-    <div style="display:flex;flex-direction:column;gap:28px">
-      <p class="bigq">Quelle brique pour chaque US&nbsp;?</p>
-      <p class="lead" style="color:var(--muted)">Mêmes US, mêmes questions. <strong>Les écarts, c'est là qu'on apprend.</strong></p>
+  <h2>On compare vos briques</h2>
+  <div class="cmp-grid lr-grid">
+    <div class="cmp-col">
+      <p class="cmp-k"><b>1</b>Pas encore voté&nbsp;? C'est encore ouvert</p>
+      <div class="cmp-phone">
+        <small>Sur la page de la séance · pour chacune des 8 US</small>
+        <p>US1 · Décrire mon humeur</p>
+        <div class="cmp-opts cbr-opts"><span style="--c:#8a857a">Sans IA</span><span style="--c:#4d7c0f">Automatisation</span><span style="--c:#3b5bff">Workflow IA</span><span style="--c:#6d3ff0">Assistant</span><span style="--c:#14121c">Agent</span></div>
+        <em>… puis US2, US3, jusqu'à US8</em>
+      </div>
     </div>
-    <div class="tile hl" style="align-self:center"><span class="label">Pour voter</span><h3 style="font-size:26px;white-space:nowrap">benjamin.arthuys.com/session</h3><p>Une réponse par user story.</p></div>
+    <div class="cmp-col" data-step="1">
+      <p class="cmp-k"><b>2</b>On lit les résultats, en direct</p>
+      <div class="lr" data-res="brique" data-cols="#8a857a,#4d7c0f,#3b5bff,#6d3ff0,#14121c">
+        <div class="lr-top"><span class="lr-n">En attente des votes…</span><span class="lr-rule"><i class="ok">Une couleur&nbsp;: on passe</i><i class="go">Des morceaux&nbsp;: on discute</i></span></div>
+        <div class="lr-row" data-q="0"><span class="lr-us"><b>US1</b>Décrire mon humeur</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="1"><span class="lr-us"><b>US2</b>Mes favoris</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="2"><span class="lr-us"><b>US3</b>Partager une playlist</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="3"><span class="lr-us"><b>US4</b>Le récap du lundi</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="4"><span class="lr-us"><b>US5</b>Taguer le catalogue</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="5"><span class="lr-us"><b>US6</b>Quand je zappe</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="6"><span class="lr-us"><b>US7</b>Pourquoi ce titre ?</span><div class="lr-bar"></div><em class="lr-tag"></em></div><div class="lr-row" data-q="7"><span class="lr-us"><b>US8</b>Ma semaine en musique</span><div class="lr-bar"></div><em class="lr-tag"></em></div>
+        <div class="cmp-leg"><span><i style="background:#8a857a"></i>Sans IA</span><span><i style="background:#4d7c0f"></i>Automatisation</span><span><i style="background:#3b5bff"></i>Workflow IA</span><span><i style="background:#6d3ff0"></i>Assistant</span><span><i style="background:#14121c"></i>Agent</span></div>
+      </div>
+    </div>
   </div>
+  <div class="cmp-deb" data-step="2"><b>3</b><p>Là où ça diverge&nbsp;: <strong>quelle est la brique la plus simple qui livre la valeur&nbsp;?</strong></p></div>
 </section>
 
-<section class="slide b2" data-tag="Synthèse · Corrigé" data-mode="tirage" data-note="Une personne teste une US dans l'arbre">
+<section class="slide b2 tre2" data-tag="Synthèse · Corrigé" data-mode="tirage" data-note="Une personne teste une US dans l'arbre">
   <div class="eyebrow"><span class="dot"></span>Corrigé · 5 min</div>
   <h2>L'arbre de décision</h2>
-  <div class="tree">
-    <div class="trow" data-step="1"><span>Des règles fixes suffisent&nbsp;?</span><span class="arrow">→</span><span class="chip c-teal">Automatisation</span></div>
-    <div class="trow" data-step="2"><span>Un événement lance des étapes fixes, dont une avec IA, sans conversation&nbsp;?</span><span class="arrow">→</span><span class="chip c-sky">Workflow IA</span></div>
-    <div class="trow" data-step="3"><span>L'utilisateur formule une demande, l'IA y répond&nbsp;?</span><span class="arrow">→</span><span class="chip c-amber">Assistant</span></div>
-    <div class="trow" data-step="4"><span>Il doit choisir seul ses étapes et ses outils&nbsp;?</span><span class="arrow">→</span><span class="chip c-rose">Agent</span></div>
-  </div>
-  <div class="addon" data-step="5"><span class="big">+</span><p>Puis, quelle que soit la brique : a-t-elle besoin de vos documents&nbsp;? <b>Ajoutez-les à son contexte.</b> Trop gros pour tout coller&nbsp;? <b>RAG.</b></p></div>
-  <div style="display:flex;gap:28px;align-items:center;margin-top:auto" data-step="6">
-    <p class="gold" style="margin:0">Descendez dans l'ordre : <em>la première brique qui suffit est la bonne.</em></p>
-    <button class="slide-btn" type="button" data-open="draw">Tirer quelqu'un</button>
+  <div class="tre2-list"><div class="tre2-r" data-step="1" style="--c:#4d7c0f"><span class="tre2-n">1</span><p>Des règles fixes suffisent ?</p><span class="tre2-y">oui →</span><span class="tre2-b">Automatisation<small>US4 · Le récap du lundi</small></span></div><div class="tre2-r" data-step="2" style="--c:#3b5bff"><span class="tre2-n">2</span><p>Un événement lance des étapes fixes, dont une avec IA, sans conversation ?</p><span class="tre2-y">oui →</span><span class="tre2-b">Workflow IA<small>US5 · Taguer le catalogue</small></span></div><div class="tre2-r" data-step="3" style="--c:#6d3ff0"><span class="tre2-n">3</span><p>L'utilisateur formule une demande, l'IA y répond ?</p><span class="tre2-y">oui →</span><span class="tre2-b">Assistant<small>US1 · Décrire mon humeur</small></span></div><div class="tre2-r" data-step="4" style="--c:#14121c"><span class="tre2-n">4</span><p>Il doit choisir seul ses étapes et ses outils ?</p><span class="tre2-y">oui →</span><span class="tre2-b">Agent<small>Un agent qui vise un objectif</small></span></div></div>
+  <div class="tre2-add" data-step="5"><span>+</span><p>Quelle que soit la brique&nbsp;: besoin de vos documents&nbsp;? <b>Ajoutez-les à son contexte.</b> Trop gros pour tout coller&nbsp;? <b>RAG.</b></p></div>
+  <div class="rt-draw" data-step="6">
+    <button class="slide-btn" type="button" data-open="draw">Tirer quelqu'un au sort</button>
+    <p>Il descend l'arbre avec une de ses US, à voix haute. <strong>La première brique qui suffit est la bonne.</strong></p>
+    <div class="timer sm" data-min="2"></div>
   </div>
 </section>
 
@@ -2881,13 +2951,13 @@ Compare avec le tien et explique chaque désaccord en une phrase. Enregistre le 
   </div>
 </section>
 
-<section class="slide cl" data-tag="Clôture" data-mode="vote" data-note="Votez sur la page de la séance" data-act="retient">
+<section class="slide cl rtn" data-tag="Clôture" data-mode="vote" data-note="Votez sur la page de la séance" data-act="retient">
   <div class="eyebrow"><span class="dot"></span>Ce qu'on retient</div>
   <h2>Lequel vous a le plus servi&nbsp;?</h2>
-  <div class="verbs">
-    <div class="verb" data-step="1"><h3>1 · Comprendre</h3><p>Un LLM prédit la suite. Il ne sait rien de vous : <b>c'est le contexte qui fait la différence.</b></p></div>
-    <div class="verb" data-step="2"><h3>2 · Qualifier</h3><p>Trois questions avant de dire oui à l'IA. <b>Et peut-on tolérer une erreur ?</b></p></div>
-    <div class="verb" data-step="3"><h3>3 · Choisir</h3><p>La brique la plus simple qui livre la valeur. <b>Un workflow n'est pas un agent.</b></p></div>
+  <div class="rtn-grid"><div class="rtn-c" data-step="1" style="--c:#3b5bff"><span class="rtn-n">1</span><h3>Comprendre</h3><p>Un LLM prédit la suite. Il ne sait rien de vous&nbsp;: <b>c'est le contexte qui fait la différence.</b></p></div><div class="rtn-c" data-step="2" style="--c:#6d3ff0"><span class="rtn-n">2</span><h3>Qualifier</h3><p>Trois questions avant de dire oui à l'IA. <b>Et peut-on tolérer une erreur&nbsp;?</b></p></div><div class="rtn-c" data-step="3" style="--c:#4d7c0f"><span class="rtn-n">3</span><h3>Choisir</h3><p>La brique la plus simple qui livre la valeur. <b>Un workflow n'est pas un agent.</b></p></div></div>
+  <div class="lr rtn-live" data-step="4" data-res="retient" data-cols="#3b5bff,#6d3ff0,#4d7c0f">
+    <div class="lr-top"><span class="lr-n">En attente des votes…</span><span class="cmp-leg"><span><i style="background:#3b5bff"></i>Comprendre</span><span><i style="background:#6d3ff0"></i>Qualifier</span><span><i style="background:#4d7c0f"></i>Choisir</span></span></div>
+    <div class="lr-row" data-q="0"><span class="lr-us">Vos votes</span><div class="lr-bar"></div><em class="lr-tag"></em></div>
   </div>
 </section>
 
@@ -4213,7 +4283,7 @@ function defs(acc){return `<defs>
       box.querySelectorAll('.lr-row').forEach(row => {
         const c = (r.counts || [])[+row.dataset.q] || [], tot = c.reduce((a, b) => a + b, 0);
         const bar = row.querySelector('.lr-bar');
-        if (bar.children.length !== c.length) bar.innerHTML = c.map((_, i) => '<i style="background:' + COLS[i % 4] + ';flex-grow:0"></i>').join('');
+        if (bar.children.length !== c.length) { const P = box.dataset.cols ? box.dataset.cols.split(',') : COLS; bar.innerHTML = c.map((_, i) => '<i style="background:' + P[i % P.length] + ';flex-grow:0"></i>').join(''); }
         c.forEach((v, i) => { bar.children[i].style.flexGrow = v; });
         const tag = row.querySelector('.lr-tag');
         if (tot < 2) { tag.textContent = ''; tag.className = 'lr-tag'; return; }
