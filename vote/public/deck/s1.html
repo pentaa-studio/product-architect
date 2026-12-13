@@ -1714,6 +1714,23 @@ template.cc { display: none; }
 .hn-p em::before { content: '→ '; color: var(--c); font-weight: 700; }
 .hn-key { margin: 18px 0 0; padding: 16px 24px; border-radius: 20px; background: #14121c; color: #e9e6f5; font-size: 24px; }
 .hn-key b { color: #c8f542; }
+
+/* slide 53 · votre harnais */
+.hw-head { display: grid; grid-template-columns: 220px 540px 1fr; gap: 24px; padding: 0 26px; margin-top: 4px; font-family: var(--f-mono); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.hw-list { display: flex; flex-direction: column; gap: 10px; margin-top: 10px; }
+.hw-r { display: grid; grid-template-columns: 220px 540px 1fr; gap: 24px; align-items: center; padding: 14px 26px; border-radius: 18px; background: #fff; border-left: 7px solid var(--c); box-shadow: 0 12px 34px -28px rgba(40,40,90,.45); }
+.hw-r b { font-family: var(--f-display); font-weight: 800; font-size: 28px; color: var(--c); }
+.hw-c { display: flex; flex-wrap: wrap; gap: 8px; }
+.hw-c code { font-family: var(--f-mono); font-size: 18px; font-weight: 700; color: #171717; background: rgba(0,0,0,.05); border-radius: 9px; padding: 6px 11px; }
+.hw-r span { font-size: 21px; line-height: 1.3; color: var(--muted); }
+.hw-bot { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
+.hw-bot p { margin: 0; padding: 16px 22px; border-radius: 18px; font-size: 21px; line-height: 1.35; }
+.hw-skill { background: #fff3dc; color: #14121c; }
+.hw-skill code { font-family: var(--f-mono); font-weight: 700; font-size: 18px; background: #fff; border-radius: 8px; padding: 4px 9px; margin-right: 6px; }
+.hw-skill b { color: #b36b00; }
+.hw-key { background: #14121c; color: #e9e6f5; }
+.hw-key i { font-style: normal; font-family: var(--f-mono); font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; background: #c8f542; color: #14121c; border-radius: 999px; padding: 4px 11px; margin-right: 8px; vertical-align: 2px; }
+.hw-key b { color: #c8f542; }
 </style>
 </head>
 <body>
@@ -2631,15 +2648,14 @@ Puis joue ce rôle et réponds à : « J'ai eu une semaine épuisante, j'ai envi
   <p class="hn-key" data-step="6">Le modèle, on le choisit. <b>Le harnais, c'est vous qui le concevez.</b></p>
 </section>
 
-<section class="slide harn-mine" data-tag="Brique 8 · À vous">
+<section class="slide harn-mine hw" data-tag="Brique 8 · À vous">
   <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Le harnais<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
   <h2>Votre harnais, <em>vous l'avez déjà commencé</em></h2>
-  <div class="hm-grid">
-    <div class="hm"><code>CLAUDE.md</code><b class="c-teal">Le contexte qui reste</b><span>Ce que Claude relit à chaque fois&nbsp;: sa mémoire du projet.</span></div>
-    <div class="hm"><code>docs/</code><b class="c-teal">Les documents</b><span>US, catalogue, tri&nbsp;: ce qu'il consulte au lieu d'inventer.</span></div>
-    <div class="hm"><code>docs/assistant.md</code><b class="c-amber">Une compétence</b><span>Des réglages réutilisables&nbsp;: c'est le début d'un skill.</span></div>
-    <div class="hm"><code>« Autoriser&nbsp;? »</code><b class="c-sky">Les permissions</b><span>Chaque fois que Claude Code vous demande avant d'écrire un fichier.</span></div>
-    <div class="hm"><code>lire → écrire → vérifier</code><b class="c-rose">La boucle</b><span>Il agit, regarde le résultat, corrige.</span></div>
+  <div class="hw-head"><span>La pièce</span><span>Dans votre projet Music Moods</span><span>Ce que ça fait</span></div>
+  <div class="hw-list"><div class="hw-r" data-step="1" style="--c:#e0475b"><b>La boucle</b><div class="hw-c"><code>lire → écrire → vérifier</code></div><span>Vous l'avez vu faire : il écrit le fichier, le relit, corrige.</span></div><div class="hw-r" data-step="2" style="--c:#e08a00"><b>Les outils</b><div class="hw-c"><code>Lire</code><code>Écrire</code><code>Chercher</code><code>Lancer une commande</code></div><span>Ceux de Claude Code. Spotify viendra par une prise : le MCP.</span></div><div class="hw-r" data-step="3" style="--c:#0f8f7a"><b>Le contexte</b><div class="hw-c"><code>CLAUDE.md</code><code>docs/</code></div><span>Ce qu'il relit à chaque fois : la mémoire du projet, les US, le catalogue, le tri.</span></div><div class="hw-r" data-step="4" style="--c:#3b5bff"><b>Les permissions</b><div class="hw-c"><code>« Autoriser ? »</code></div><span>Chaque fois qu'il vous demande avant d'écrire un fichier.</span></div><div class="hw-r" data-step="5" style="--c:#14121c"><b>L'arrêt</b><div class="hw-c"><code>Il vous rend la main</code></div><span>La tâche finie, il s'arrête. C'est vous qui vérifiez.</span></div></div>
+  <div class="hw-bot">
+    <p class="hw-skill" data-step="6"><code>docs/assistant.md</code> Des réglages qu'on réutilise&nbsp;: <b>c'est déjà le début d'un skill.</b></p>
+    <p class="hw-key" data-step="7"><i>À vous</i> Collez le prompt&nbsp;: <b>Claude vous explique lui-même son harnais.</b></p>
   </div>
   <template class="cc" data-t="Brique 8 · Mon harnais">Montre-moi l'arborescence du projet Music Moods. Pour chaque fichier, explique en une phrase à quoi il te sert quand on travaille ensemble.</template>
 </section>
