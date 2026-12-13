@@ -1757,6 +1757,21 @@ template.cc { display: none; }
 .px-key { background: #14121c; color: #e9e6f5; }
 .px-key b { color: #c8f542; }
 .px-src { margin: 10px 0 0; font-size: 16px; color: var(--muted); }
+
+/* slide 56 · un agent Music Moods */
+.ao-left { display: flex; flex-direction: column; gap: 18px; }
+.ao-tools { padding: 20px 24px; border-radius: 20px; background: #fff; box-shadow: 0 10px 30px -24px rgba(40,40,90,.5); }
+.ao-tools small { display: block; font-family: var(--f-mono); font-size: 13px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); margin-bottom: 12px; }
+.ao-tools div { display: flex; flex-wrap: wrap; gap: 10px; }
+.ao-tools span { padding: 8px 14px; border-radius: 12px; background: #fff3dc; color: #8a5200; font-size: 20px; font-weight: 700; }
+.ao-vs { display: flex; flex-direction: column; gap: 12px; }
+.ao-vs p { margin: 0; display: flex; gap: 16px; align-items: flex-start; padding: 16px 22px; border-radius: 18px; font-size: 21px; line-height: 1.35; background: #fff; border-left: 6px solid var(--c); }
+.ao-vs i { font-style: normal; flex: none; width: 34px; height: 34px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-size: 18px; font-weight: 800; }
+.ao-vs b { display: block; font-family: var(--f-display); font-size: 22px; color: var(--c); }
+.ao-ko { --c: #e0475b; } .ao-ko span { color: var(--muted); }
+.ao-ok { --c: #4d7c0f; }
+.ao-end { margin-top: 14px !important; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.15); }
+.ao-end em { font-style: normal; color: #c8f542; font-weight: 700; }
 </style>
 </head>
 <body>
@@ -2716,10 +2731,30 @@ Puis joue ce rôle et réponds à : « J'ai eu une semaine épuisante, j'ai envi
   <p class="px-src" data-step="4">Lancé par Anthropic fin 2024, confié depuis décembre 2025 à une fondation neutre.</p>
 </section>
 
-<section class="slide" data-tag="Brique 8 · À vous" data-note="4 min · dans le chat">
+<section class="slide cq ao" data-tag="Brique 8 · À vous" data-note="4 min · dans le chat">
   <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Dans le chat<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
-  <p class="bigq" style="max-width:1300px;margin-top:40px">Un agent Music Moods&nbsp;: <span class="iri">quel objectif, quels outils</span>&nbsp;?</p>
-  <p class="lead" data-step="1" style="margin-top:auto">Ex. : « +10 % d'écoute des playlists », avec le catalogue et les notifications. <strong>Un objectif, pas des étapes.</strong></p>
+  <div class="cq-head">
+    <h2>Un agent Music Moods&nbsp;: <span class="iri">quel objectif, quels outils</span>&nbsp;?</h2>
+    <p class="cq-how"><span>Dans le chat</span>Un agent par personne</p>
+  </div>
+  <div class="cq-grid">
+    <div class="ao-left">
+      <div class="ao-tools"><small>Des outils possibles</small><div><span>Historique d'écoute</span><span>Catalogue</span><span>Spotify</span><span>Notifications</span><span>Partage</span><span>Favoris</span></div></div>
+      <div class="ao-vs">
+        <p class="ao-ko"><i>✕</i><span><b>Des étapes</b>« Il lit l'historique, puis il crée une playlist, puis il l'envoie. »</span></p>
+        <p class="ao-ok"><i>✓</i><span><b>Un objectif</b>« Que chacun écoute plus ses playlists du soir. »</span></p>
+      </div>
+    </div>
+    <div class="cq-side">
+      <div class="cq-msg"><small>Répondez comme ça</small><p><b>Objectif&nbsp;:</b> ce qu'il doit obtenir.<br><b>Outils&nbsp;:</b> deux, pas plus.</p></div>
+      <div class="cq-ans" data-step="1">
+        <small>Un exemple</small>
+        <p><b>Objectif</b> +10&nbsp;% d'écoute des playlists.</p>
+        <p><b>Outils</b> le catalogue et les notifications.</p>
+        <p class="ao-end">C'est lui qui choisit les étapes. <em>Un objectif, pas des étapes.</em></p>
+      </div>
+    </div>
+  </div>
 </section>
 
 <section class="slide b2" data-tag="Synthèse · Récap">
