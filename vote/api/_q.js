@@ -130,9 +130,9 @@ export const SESSIONS = {
         id: 'autonomie', kind: 'poll', title: "Brique 4 · L'autonomie",
         questions: [{ q: "L'IA peut-elle remplacer seule la playlist sauvegardée d'un abonné ?", o: ['Oui, sans demander', 'Oui, mais il peut annuler', 'Non, il confirme avant'] }],
       },
-      {
-        id: 'pitch', kind: 'word', title: 'Le prénom du pitch qui vous a le plus convaincu (pas le vôtre)', max: 1,
-      },
+      { id: 'prix-demo', kind: 'word', title: 'Prix 1 · La démo qui donne envie : un prénom (pas le vôtre)', max: 1 },
+      { id: 'prix-pattern', kind: 'word', title: "Prix 2 · Le pattern qu'on volerait : un prénom (pas le vôtre)", max: 1 },
+      { id: 'prix-chiffre', kind: 'word', title: 'Prix 3 · Le chiffre le plus solide : un prénom (pas le vôtre)', max: 1 },
       {
         id: 'qcm', kind: 'quiz', title: 'QCM · la dernière manche',
         questions: [

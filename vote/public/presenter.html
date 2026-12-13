@@ -150,9 +150,9 @@ function showRes(){try{const f=deckEl.contentWindow.__mmResults;if(f&&liveRes)f(
 async function pollRes(){
   clearTimeout(resT);
   const a=voteAct;
-  if(a&&a.kind==='poll'&&KEY){
+  if(a&&(a.kind==='poll'||a.kind==='word')&&KEY){
     try{const r=await api(`/api/results?r=${room}&act=${a.id}&k=${encodeURIComponent(KEY)}&_=${Date.now()}`);
-      if(voteAct===a){liveRes={act:a.id,n:r.n||0,counts:r.counts||[]};showRes();push()}}catch{}
+      if(voteAct===a){liveRes={act:a.id,n:r.n||0,counts:r.counts||[],words:(r.words||[]).slice(0,12)};showRes();push()}}catch{}
   }
   resT=setTimeout(pollRes,3000);
 }
