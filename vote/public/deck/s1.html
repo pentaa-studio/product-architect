@@ -1731,6 +1731,32 @@ template.cc { display: none; }
 .hw-key { background: #14121c; color: #e9e6f5; }
 .hw-key i { font-style: normal; font-family: var(--f-mono); font-size: 15px; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; background: #c8f542; color: #14121c; border-radius: 999px; padding: 4px 11px; margin-right: 8px; vertical-align: 2px; }
 .hw-key b { color: #c8f542; }
+
+/* slide 55 · MCP, la prise */
+.px-hub { position: relative; height: 330px; margin-top: 22px; }
+.px-hub svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.px-hub line { stroke: #3b5bff; stroke-width: 2.5; stroke-dasharray: 7 7; opacity: .55; }
+.px-g[data-step] { transform: none; }
+.px-lab { position: absolute; top: -30px; font-family: var(--f-mono); font-size: 15px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.px-lab-l { left: 0; } .px-lab-r { right: 0; }
+.px-col { position: absolute; top: 0; bottom: 0; width: 270px; }
+.px-left { left: 0; } .px-right { right: 0; }
+.px-n { position: absolute; left: 0; right: 0; transform: translateY(-50%); padding: 14px 20px; border-radius: 16px; font-family: var(--f-display); font-weight: 800; font-size: 26px; text-align: center; }
+.px-ai { background: #14121c; color: #fff; }
+.px-tool { background: #fff; color: #14121c; border: 2px solid rgba(0,0,0,.08); font-size: 24px; padding: 11px 18px; }
+.px-mcp { position: absolute; left: 50%; top: 50%; transform: translate(-50%,-50%); width: 180px; height: 180px; border-radius: 50%; background: #4d7c0f; color: #fff; display: flex; flex-direction: column; align-items: center; justify-content: center; font-family: var(--f-display); font-weight: 800; font-size: 46px; box-shadow: 0 0 0 14px rgba(77,124,15,.12); }
+.px-mcp small { font-family: var(--f-mono); font-size: 15px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; opacity: .85; }
+.px-bot { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 26px; }
+.px-bot p { margin: 0; padding: 16px 22px; border-radius: 18px; font-size: 22px; line-height: 1.35; }
+.px-count { background: #fff; display: grid; grid-template-columns: auto auto 1fr; align-items: baseline; gap: 4px 16px; }
+.px-count em { font-style: normal; font-size: 18px; color: var(--muted); }
+.px-count span { font-family: var(--f-mono); font-size: 14px; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.px-count b { font-size: 22px; color: #e0475b; }
+.px-count b.px-ok { color: #4d7c0f; }
+.px-count .px-sep { font-size: 22px; color: #14121c; }
+.px-key { background: #14121c; color: #e9e6f5; }
+.px-key b { color: #c8f542; }
+.px-src { margin: 10px 0 0; font-size: 16px; color: var(--muted); }
 </style>
 </head>
 <body>
@@ -2672,30 +2698,22 @@ Puis joue ce rôle et réponds à : « J'ai eu une semaine épuisante, j'ai envi
   </div>
 </section>
 
-<section class="slide b2" data-tag="Brique 8 · Théorie">
+<section class="slide b2 px" data-tag="Brique 8 · Théorie">
   <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · L'agent · Le MCP<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
   <h2>Une prise standard entre l'IA et vos outils</h2>
   <p class="hz"><span>Côté écurie</span>L'attelage standard : n'importe quelle charrette s'accroche à n'importe quel cheval.</p>
-  <div class="hub">
-    <svg viewBox="0 0 1408 470" preserveAspectRatio="none" aria-hidden="true">
-      <line x1="704" y1="250" x2="230" y2="80" data-l="1"></line>
-      <line x1="704" y1="250" x2="230" y2="420" data-l="1"></line>
-      <line x1="704" y1="250" x2="1180" y2="80" data-l="1"></line>
-      <line x1="704" y1="250" x2="1180" y2="420" data-l="1"></line>
-      <line x1="704" y1="250" x2="704" y2="40" data-l="2"></line>
-      <line x1="704" y1="250" x2="430" y2="250" data-l="2"></line>
-      <line x1="704" y1="250" x2="980" y2="250" data-l="2"></line>
-    </svg>
-    <span class="hnode port" style="left:50%;top:53%">MCP</span>
-    <span class="hnode" style="left:16%;top:17%" data-step="1">Spotify</span>
-    <span class="hnode" style="left:16%;top:89%" data-step="1">Notion</span>
-    <span class="hnode" style="left:84%;top:17%" data-step="1">Slack</span>
-    <span class="hnode" style="left:84%;top:89%" data-step="1">Jira</span>
-    <span class="hnode ai" style="left:50%;top:8%" data-step="2">Claude</span>
-    <span class="hnode ai" style="left:30%;top:53%" data-step="2">Agent A</span>
-    <span class="hnode ai" style="left:70%;top:53%" data-step="2">Agent B</span>
+  <div class="px-hub">
+    <span class="px-lab px-lab-l">Les IA</span><span class="px-lab px-lab-r">Les outils de Music Moods</span>
+    <svg viewBox="0 0 1408 330" preserveAspectRatio="none" aria-hidden="true"><g class="px-g" data-step="1"><line x1="270" y1="60" x2="614" y2="165"/><line x1="270" y1="165" x2="614" y2="165"/><line x1="270" y1="270" x2="614" y2="165"/></g><g class="px-g" data-step="2"><line x1="794" y1="165" x2="1138" y2="30"/><line x1="794" y1="165" x2="1138" y2="125"/><line x1="794" y1="165" x2="1138" y2="215"/><line x1="794" y1="165" x2="1138" y2="305"/></g></svg>
+    <div class="px-col px-left" data-step="1"><span class="px-n px-ai" style="top:60px">Claude</span><span class="px-n px-ai" style="top:165px">ChatGPT</span><span class="px-n px-ai" style="top:270px">Votre agent</span></div>
+    <span class="px-mcp">MCP<small>la prise</small></span>
+    <div class="px-col px-right" data-step="2"><span class="px-n px-tool" style="top:30px">Spotify</span><span class="px-n px-tool" style="top:125px">Catalogue</span><span class="px-n px-tool" style="top:215px">Notifications</span><span class="px-n px-tool" style="top:305px">Notion</span></div>
   </div>
-  <p class="caption" data-step="3">Un connecteur écrit une fois sert à <strong>n'importe quelle IA compatible</strong>, qui doit quand même être autorisée à s'en servir. Lancé par Anthropic fin 2024, confié depuis décembre 2025 à une fondation neutre.</p>
+  <div class="px-bot">
+    <p class="px-count" data-step="3"><span>Sans prise</span><b>12 connecteurs</b><em>3 IA × 4 outils</em><span>Avec MCP</span><b class="px-ok">4 connecteurs</b><em>un par outil</em></p>
+    <p class="px-key" data-step="4">Un connecteur écrit une fois sert à <b>n'importe quelle IA compatible.</b> Mais il faut quand même l'autoriser.</p>
+  </div>
+  <p class="px-src" data-step="4">Lancé par Anthropic fin 2024, confié depuis décembre 2025 à une fondation neutre.</p>
 </section>
 
 <section class="slide" data-tag="Brique 8 · À vous" data-note="4 min · dans le chat">
