@@ -112,7 +112,7 @@ h1{font-size:54px;line-height:1.05;margin:26px 0 0;font-weight:800;letter-spacin
     <div class="acts" id="acts"></div>
     <div class="ft">
       <div class="row"><button class="btn" id="home">Écran d'accueil</button><button class="btn" id="pres">Mode présentation</button></div>
-      <div class="muted"><kbd>P</kbd> présentation · <kbd>O</kbd> ouvrir · <kbd>F</kbd> fermer · <kbd>↑</kbd><kbd>↓</kbd> activité · <kbd>C</kbd> correction</div>
+      <div class="muted"><kbd>P</kbd> présentation · <kbd>F</kbd> fermer · <kbd>↑</kbd><kbd>↓</kbd> activité · <kbd>C</kbd> correction</div>
     </div>
   </aside>
   <section class="stage">
@@ -171,7 +171,6 @@ function sidebar(){
     return `<div class="act ${i===sel?'sel':''} ${on?'on':''} ${on&&state.phase==='closed'?'closed':''}" data-i="${i}">
       <div class="top"><span class="k mono">${{poll:'Sondage',word:'Nuage',quiz:'QCM'}[a.kind]}</span><span class="t">${esc(a.title)}</span><span class="live mono">${on&&state.phase==='closed'?'Fermé':'En direct'}</span></div>
       <div class="ctrl">
-        <button class="btn pri" data-do="open" ${on&&state.phase==='open'?'disabled':''}>${on&&state.phase==='closed'?'Rouvrir':'Ouvrir'}</button>
         <button class="btn" data-do="close" ${on&&state.phase==='open'?'':'disabled'}>Fermer</button>
         <button class="btn warn" data-do="reset">Effacer</button>
       </div></div>`}).join('');
@@ -194,7 +193,7 @@ async function act(d,i){
     if(d==='open') state=await api('/api/state',{act:a.id,phase:'open'});
     if(d==='close') state=await api('/api/state',{act:a.id,phase:'closed'});
     if(d==='reset'){await api('/api/results',{act:a.id}); if(state.act===a.id) state=await api('/api/state',{act:a.id,phase:state.phase,fresh:true}); else await api('/api/state',{act:state.act,phase:state.phase,fresh:false}); toast('Réponses effacées')}
-    if(d==='open'||d==='close'){tab=d==='close'&&a.kind==='quiz'?'lb':tab;toast(d==='open'?'Ouvert sur les téléphones':'Fermé')}
+    if(d==='open'||d==='close'){tab=d==='close'&&a.kind==='quiz'?'lb':tab;toast(d==='open'?'Ouvert pour tout le monde':'Fermé')}
   }catch(e){toast(e.message==='key'?'Clé refusée':'Erreur réseau, réessayez')}
   busy=false; sel=i; sidebar(); render(); refresh();
 }
@@ -209,7 +208,7 @@ function render(){
   $('#joinmini').innerHTML=showHome?'':`<div class="qr">${QR}</div><div><div class="mono muted" style="font-size:12px">Rejoignez sur</div><div class="u">${esc(joinUrl)}</div></div>`;
   if(showHome){
     $('#title').textContent=''; $('#count').innerHTML=''; built='home';
-    $('#view').innerHTML=`<div class="home"><div class="qr">${QR}</div><div><h2>Sortez votre <span class="iri">téléphone</span></h2>
+    $('#view').innerHTML=`<div class="home"><div class="qr">${QR}</div><div><h2>Ouvrez la <span class="iri">page de la séance</span></h2>
       <div class="mono muted" style="font-size:14px">Scannez ou allez sur</div><div class="u">${esc(joinUrl)}</div>
       <p>Un prénom, et c'est parti. Les questions arriveront toutes seules.</p></div></div>`;
     return;
@@ -293,7 +292,6 @@ document.addEventListener('keydown',e=>{
   if(e.target.closest('input'))return;
   const k=e.key.toLowerCase();
   if(k==='p'){document.body.classList.toggle('pres')}
-  else if(k==='o') act('open',sel);
   else if(k==='f') act('close',sel);
   else if(k==='c'&&acts[sel]?.kind==='quiz'){tab=tab==='corr'?'lb':'corr';render()}
   else if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();sel=Math.max(0,Math.min(acts.length-1,sel+(e.key==='ArrowDown'?1:-1)));res=null;tab='lb';sidebar();render();refresh()}

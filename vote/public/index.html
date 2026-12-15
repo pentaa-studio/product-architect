@@ -58,6 +58,15 @@ body.withdeck .deckpane{display:block;position:relative;z-index:1;background:#00
 body.withdeck main{justify-content:flex-start;padding-top:20px}
 .app.ping{animation:ping 1.2s ease-out 2}
 @keyframes ping{0%{box-shadow:inset 0 0 0 0 rgba(200,245,66,.0)}30%{box-shadow:inset 0 0 0 3px rgba(200,245,66,.9)}100%{box-shadow:inset 0 0 0 0 rgba(200,245,66,0)}}
+/* Les prompts Claude Code de la slide en cours, prêts à copier */
+.ccp{display:grid;gap:12px;margin-top:8px}
+.app:has(#ccp:not([hidden])) main{flex:0 0 auto}
+.ccp .k{font-size:12px;color:var(--mist)}
+.ccp article{border:1px solid var(--line);border-radius:16px;background:var(--night2);overflow:hidden}
+.ccp header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line);font-size:14px;font-weight:700}
+.ccp pre{margin:0;padding:14px;white-space:pre-wrap;word-break:break-word;font:13px/1.5 "Anonymous Pro",ui-monospace,monospace;max-height:260px;overflow:auto}
+.ccp button{flex:none;padding:8px 14px;border-radius:99px;background:var(--bone);color:var(--night);font-weight:800;font-size:13px}
+.ccp button.ok{background:var(--imago,#c8f542)}
 </style>
 </head>
 <body>
@@ -69,6 +78,7 @@ body.withdeck main{justify-content:flex-start;padding-top:20px}
     <span class="who" id="who"></span>
   </header>
   <main id="view" aria-live="polite"></main>
+  <section class="ccp" id="ccp" hidden></section>
   <div class="status mono" id="status"></div>
 </div>
 <script>
@@ -217,14 +227,33 @@ function setupDeck(){
 }
 function toDeck(){if(deckFrame&&state?.slide)try{deckFrame.contentWindow.postMessage({mm:'live',slide:state.slide},location.origin)}catch{}}
 
+
+/* ---------- Prompts de la slide en cours ---------- */
+let ccAt=-1;
+function prompts(){
+  const box=$('#ccp'); if(!box||!deckFrame||!state?.slide) return;
+  const i=state.slide.i; if(i===ccAt) return;
+  let sec=null; try{sec=deckFrame.contentDocument.querySelectorAll('section.slide')[i]}catch{}
+  if(!sec) return;  // deck pas encore chargé : on réessaiera
+  ccAt=i;
+  const t=[...sec.querySelectorAll('template.cc')];
+  box.hidden=!t.length; if(!t.length){box.innerHTML='';return}
+  box.innerHTML=`<span class="k mono">À copier dans Claude Code</span>`+t.map((x,k)=>`<article><header><span>${esc(x.dataset.t||'Prompt')}</span><button type="button" data-k="${k}">Copier</button></header><pre>${esc(x.content.textContent)}</pre></article>`).join('');
+  box.querySelectorAll('button').forEach(b=>b.onclick=async()=>{
+    const txt=b.closest('article').querySelector('pre').textContent;
+    try{await navigator.clipboard.writeText(txt)}catch{const r=document.createRange();r.selectNodeContents(b.closest('article').querySelector('pre'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);document.execCommand('copy')}
+    b.textContent='Copié ✓';b.classList.add('ok');setTimeout(()=>{b.textContent='Copier';b.classList.remove('ok')},1800);
+  });
+}
 async function tick(){
   try{
     const r=await fetch(`/api/state?r=${AUTO?'session':room}&_=${Date.now()}`,{cache:'no-store'});
     if(r.ok){
       state=await r.json(); if(statusEl.textContent==='Hors ligne')statusEl.textContent='';
-      if(AUTO&&state.room&&state.room!==room){room=state.room;if(deckFrame)deckFrame.src=`/deck/${room}.html?live=follow&r=${room}`}
+      if(AUTO&&state.room&&state.room!==room){room=state.room;if(deckFrame)deckFrame.src=`/deck/${room}.html?live=follow&r=${room}`;ccAt=-1}
       if(state.deck&&!deckOn) setupDeck();
       toDeck();
+      prompts();
       const a=state.phase==='open'?state.act?.id:null;
       if(deckOn&&a&&a!==lastAct){const app=$('#app');app.classList.remove('ping');void app.offsetWidth;app.classList.add('ping');if(innerWidth<900)app.scrollIntoView({behavior:'smooth'})}
       lastAct=a;

@@ -5,17 +5,49 @@
 export const SESSIONS = {
   s1: {
     deck: true,
-    title: 'Séance 1 · Comprendre, qualifier, choisir',
+    title: 'Séance 1 · Comprendre et qualifier',
     acts: [
       {
         id: 'depart', kind: 'poll', title: "D'où partez-vous ?",
+        // always : posé dans l'espace à la première visite, sans que le formateur l'ouvre.
+        always: true,
         questions: [
           { q: "Avez-vous déjà travaillé sur un produit ou une initiative IA ?", o: ['Oui', 'Non'] },
           { q: "Utilisez-vous l'IA dans votre travail ?", o: ['Chaque jour', 'De temps en temps', 'Presque jamais'] },
           { q: "Avez-vous déjà prototypé une app en langage naturel (vibe coding) ?", o: ['Oui', 'Non', "C'est quoi ?"] },
         ],
       },
-      { id: 'ia', kind: 'word', title: "En un mot, c'est quoi l'IA pour vous ?", max: 3 },
+      {
+        id: 'tri', kind: 'poll', title: "Le tri des 8 US : l'IA, et quelle place ?",
+        questions: [
+          { q: "US1 · Décrire mon humeur", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US2 · Mes favoris", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US3 · Partager une playlist", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US4 · Le récap du lundi", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US5 · Taguer le catalogue", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US6 · Quand je zappe", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US7 · Pourquoi ce titre ?", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+          { q: "US8 · Ma semaine en musique", o: ["Sans IA", "IA invisible", "Fonction visible", "Cœur du produit"] },
+        ],
+      },
+      {
+        id: 'brique', kind: 'poll', title: 'Quelle brique pour chaque US ?',
+        questions: [
+          { q: "US1 · Décrire mon humeur", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US2 · Mes favoris", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US3 · Partager une playlist", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US4 · Le récap du lundi", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US5 · Taguer le catalogue", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US6 · Quand je zappe", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US7 · Pourquoi ce titre ?", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+          { q: "US8 · Ma semaine en musique", o: ["Sans IA", "Automatisation", "Workflow IA", "Assistant", "Agent"] },
+        ],
+      },
+      {
+        id: 'catalogue', kind: 'poll', title: 'Question flash · Le catalogue',
+        questions: [{ q: "Est-ce qu'un LLM connaît le catalogue de Music Moods ?", o: ['Oui', 'Non'] }],
+      },
+      { id: 'ia', kind: 'word', title: "En un mot, c'est quoi l'IA pour vous ?", max: 3, always: true },
       {
         id: 'place1', kind: 'poll', title: "Brique 4 · La place de l'IA",
         questions: [{ q: "Dans Music Moods, la playlist d'humeur est…", o: ['Invisible', 'Une fonction visible', 'Le cœur du produit'] }],
@@ -98,24 +130,9 @@ export const SESSIONS = {
         id: 'autonomie', kind: 'poll', title: "Brique 4 · L'autonomie",
         questions: [{ q: "L'IA peut-elle remplacer seule la playlist sauvegardée d'un abonné ?", o: ['Oui, sans demander', 'Oui, mais il peut annuler', 'Non, il confirme avant'] }],
       },
-      {
-        id: 'pitch', kind: 'word', title: 'Le prénom du pitch qui vous a le plus convaincu (pas le vôtre)', max: 1,
-      },
-      {
-        id: 'qcm', kind: 'quiz', title: 'QCM · la dernière manche',
-        questions: [
-          { q: 'Les 3U : utile, utilisable et…', o: ['Unique', 'Utilisée', 'Universelle', 'Urgente'], ok: 1 },
-          { q: '« Pourquoi ce titre ? » sous chaque morceau, c\'est le pattern…', o: ['Orientation', 'Explicabilité', 'Garde-fous', 'Choix multiple'], ok: 1 },
-          { q: "Pour tester la valeur d'une IA sans casser le parcours existant, on privilégie…", o: ['Une expérience IA à part', "L'IA partout dès la V1", 'Un chat sur toutes les pages', 'Un design system spécial IA'], ok: 0 },
-          { q: "L'IA propose une nouvelle playlist du matin, mais l'abonné confirme avant qu'elle remplace la sienne. C'est…", o: ['Human out of the loop', 'Human on the loop', 'Human in the loop', 'Un agent autonome'], ok: 2 },
-          { q: "Le code d'un prototype vibe-codé…", o: ['Part en production tel quel', 'Doit être repris avant la production', 'Remplace les développeurs', 'Est plus sûr que du code écrit à la main'], ok: 1 },
-          { q: "Avant d'améliorer un prompt, il faut d'abord…", o: ['Changer de modèle', 'Définir ses critères de succès', 'Écrire un prompt plus long', 'Demander à l\'IA de se corriger'], ok: 1 },
-          { q: 'Dans un test A/B de prompt, on garde identique…', o: ["L'entrée, par exemple la même humeur", 'Le ton', 'La longueur de la réponse', 'Rien du tout'], ok: 0 },
-          { q: "Pour qu'une app exploite la réponse de l'IA, on lui demande…", o: ['Un texte libre et chaleureux', 'Une sortie structurée, en JSON', 'Une image', 'Une réponse en anglais'], ok: 1 },
-          { q: 'Dans Claude Code, votre fiche, votre catalogue et prompt.md…', o: ['Doivent être recopiés dans chaque message', 'Restent dans votre dossier, et Claude Code les lit', 'Sont publiés en ligne', 'Sont effacés à chaque session'], ok: 1 },
-          { q: "Avec l'IA, le plus dur aujourd'hui, c'est…", o: ['De construire', 'De choisir quoi construire', "D'écrire du code", 'De trouver un outil'], ok: 1 },
-        ],
-      },
+      { id: 'prix-demo', kind: 'word', title: 'Prix 1 · La démo qui donne envie : un prénom (pas le vôtre)', max: 1 },
+      { id: 'prix-pattern', kind: 'word', title: "Prix 2 · Le pattern qu'on volerait : un prénom (pas le vôtre)", max: 1 },
+      { id: 'prix-chiffre', kind: 'word', title: 'Prix 3 · Le chiffre le plus solide : un prénom (pas le vôtre)', max: 1 },
       {
         id: 'retient', kind: 'poll', title: 'Ce que vous emportez',
         questions: [{ q: 'Lequel vous servira le plus ?', o: ['Comprendre', 'Cadrer', 'Lancer', 'Designer', 'Prototyper'] }],

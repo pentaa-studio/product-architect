@@ -78,6 +78,39 @@ ul.res a:hover h3{color:var(--morpho)}
 ul.res h3{margin:4px 0 0;font-size:1.0625rem;font-weight:400;line-height:1.4}
 ul.res p{margin:4px 0 0;color:var(--mist);font-size:.9375rem;line-height:1.55}
 
+/* Le sondage d'arrivée : posé tout seul à la première visite */
+.ask{margin-top:40px;border:1px solid var(--ink);border-radius:12px;padding:28px 26px 30px}
+@media (min-width:640px){.ask{padding:36px 40px 40px}}
+.ask h2{margin:6px 0 0;font-size:1.5rem;font-weight:400;letter-spacing:-.01em}
+.ask .intro{margin:8px 0 0;color:var(--mist);line-height:1.6}
+.ask .q{margin-top:28px}
+.ask .q p{margin:0;font-size:1.0625rem;line-height:1.45}
+.ask .opts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.ask .opt{border:1px solid var(--line);border-radius:99px;padding:10px 18px;background:none;cursor:pointer;font-size:.9375rem;transition:border-color .2s,background .2s,color .2s}
+.ask .opt:hover{border-color:var(--ink)}
+.ask .opt[aria-pressed="true"]{background:var(--morpho);border-color:var(--morpho);color:#fff}
+.ask .word{margin-top:12px;max-width:320px;width:100%;background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 2px;font-size:1.0625rem;border-radius:0}
+.ask .word:focus{outline:none;border-bottom-color:var(--morpho)}
+.ask .name{margin-top:28px;display:flex;flex-direction:column;gap:8px;max-width:320px}
+.ask .name input{background:transparent;border:0;border-bottom:1px solid var(--ink);padding:8px 2px;font-size:1.0625rem;border-radius:0}
+.ask .name input:focus{outline:none;border-bottom-color:var(--morpho)}
+.ask .send{margin-top:28px}
+.ask .send[disabled]{opacity:.35;cursor:default;pointer-events:none}
+.ask.done{border-color:var(--line)}
+
+/* Les prompts Claude Code de chaque séance, à recopier à son rythme */
+.kit{margin-top:72px;border-top:1px solid var(--line);padding-top:40px}
+.kit h2{font-size:1.25rem;font-weight:400;margin:0}
+.kit .sub{margin:8px 0 0;color:var(--mist);line-height:1.6}
+.kit h3{margin:32px 0 0;font-size:.8125rem;font-weight:400;color:var(--mist)}
+.kit details{border:1px solid var(--line);border-radius:12px;margin-top:12px}
+.kit summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 20px;font-size:1rem}
+.kit summary::-webkit-details-marker{display:none}
+.kit summary:after{content:"+";color:var(--mist);font-size:1.25rem}
+.kit details[open] summary:after{content:"–"}
+.kit pre{margin:0;padding:0 20px 16px;white-space:pre-wrap;word-break:break-word;font:.875rem/1.6 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--ink)}
+.kit .copy{margin:0 20px 18px}
+
 /* Entrée */
 .gate{padding:40px 0 0;max-width:520px}
 .gate p.sub{margin:14px 0 0;color:var(--mist);line-height:1.6}
@@ -125,7 +158,13 @@ footer.site a:hover,footer.site button:hover{color:var(--ink)}
   </section>
 
   <div id="app" hidden>
+    <section class="ask" id="ask" hidden></section>
     <div class="cards" id="cards"></div>
+    <section class="kit" id="kit" hidden>
+      <h2>Vos prompts Claude Code</h2>
+      <p class="sub">Tous les prompts des séances, dans l'ordre. Si vous avez raté un passage, reprenez ici.</p>
+      <div id="kitlist"></div>
+    </section>
     <section class="more" id="more" hidden>
       <h2>Pour toute la formation</h2>
       <ul class="res" id="res"></ul>
@@ -148,11 +187,66 @@ const TOTAL=3;
 const safe=u=>/^https?:\/\//i.test(u)||u.startsWith('/')?u:'#';
 $('#year').textContent=new Date().getFullYear();
 const link=x=>`<a href="${esc(safe(x.url))}" target="_blank" rel="noopener">${esc(x.title)} ↗<span>${esc(x.kind)}${x.desc?' · '+esc(x.desc):''}</span></a>`;
+/* Sondage d'arrivée. Même identifiant que la page /session, pour retrouver le prénom. */
+const LS={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let me=LS.get('mmv-me',null); if(!me||!me.pid){me={pid:Math.random().toString(36).slice(2,10)+Date.now().toString(36).slice(-4),name:''}}
+function ask(polls){
+  const todo=(polls||[]).filter(x=>!LS.get(`mm-done-${x.r}-${x.id}`,false)); const box=$('#ask');
+  if(!todo.length){box.hidden=true;return}
+  const ans=todo.map(p=>p.kind==='word'?'':p.questions.map(()=>null));
+  const nQ=todo.reduce((n,p)=>n+(p.kind==='word'?1:p.questions.length),0);
+  const nb=['','Une question','Deux questions','Trois questions','Quatre questions','Cinq questions'][nQ]||`${nQ} questions`;
+  box.hidden=false; box.classList.remove('done');
+  box.innerHTML=`<p class="label">Avant de commencer · 1 minute</p><h2>D'où partez-vous&nbsp;?</h2>
+    <p class="intro">${nb} pour que je sache d'où vous partez. Rien n'est noté.</p>
+    ${todo.map((p,pi)=>p.kind==='word'
+      ? `<div class="q"><p>${esc(p.title)}</p><input class="word" data-p="${pi}" maxlength="30" placeholder="Un mot" autocomplete="off"></div>`
+      : p.questions.map((q,qi)=>`<div class="q"><p>${esc(q.q)}</p><div class="opts">${q.o.map((o,oi)=>`<button type="button" class="opt" data-p="${pi}" data-q="${qi}" data-o="${oi}" aria-pressed="false">${esc(o)}</button>`).join('')}</div></div>`).join('')).join('')}
+    <label class="name"><span class="label">Votre prénom</span><input id="askname" maxlength="24" autocomplete="given-name" placeholder="Camille" value="${esc(me.name)}"></label>
+    <button class="pill send" id="asksend" type="button" disabled>Envoyer mes réponses</button>
+    <p class="err" id="askerr" hidden></p>`;
+  const ready=()=>{$('#asksend').disabled=!(ans.every(a=>Array.isArray(a)?a.every(x=>x!==null):a.trim())&&$('#askname').value.trim())};
+  box.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const p=+b.dataset.p,q=+b.dataset.q;ans[p][q]=+b.dataset.o;
+    box.querySelectorAll(`.opt[data-p="${p}"][data-q="${q}"]`).forEach(x=>x.setAttribute('aria-pressed',x===b));ready()});
+  box.querySelectorAll('.word').forEach(i=>i.oninput=()=>{ans[+i.dataset.p]=i.value;ready()});
+  $('#askname').oninput=ready;
+  $('#asksend').onclick=async()=>{
+    me.name=$('#askname').value.trim().slice(0,24); LS.set('mmv-me',me); $('#asksend').disabled=true;
+    try{
+      for(const [pi,p] of todo.entries()){
+        const answers=p.kind==='word'?[ans[pi].trim()]:ans[pi];
+        const r=await fetch('/api/vote',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({r:p.r,act:p.id,pid:me.pid,name:me.name,answers})});
+        if(!r.ok) throw 0;
+        LS.set(`mm-done-${p.r}-${p.id}`,true);
+      }
+      box.classList.add('done');
+      box.innerHTML=`<p class="label">D'où partez-vous&nbsp;?</p><h2>Merci ${esc(me.name)}, c'est noté.</h2><p class="intro">On regarde les réponses ensemble en séance.</p>`;
+    }catch{$('#askerr').textContent="L'envoi n'a pas marché. Réessayez dans un instant.";$('#askerr').hidden=false;$('#asksend').disabled=false}
+  };
+}
+async function kit(sessions){
+  const parts=[];
+  for(const se of sessions){
+    try{
+      const h=await (await fetch(se.deck,{cache:'no-store'})).text();
+      const doc=new DOMParser().parseFromString(h,'text/html');
+      const t=[...doc.querySelectorAll('template.cc')];
+      if(t.length) parts.push(`<h3>${esc(se.title.split(' · ')[0])}</h3>`+t.map(x=>`<details><summary>${esc(x.dataset.t||'Prompt')}</summary><pre>${esc(x.content.textContent)}</pre><button class="pill copy" type="button">Copier</button></details>`).join(''));
+    }catch{}
+  }
+  $('#kit').hidden=!parts.length; $('#kitlist').innerHTML=parts.join('');
+  document.querySelectorAll('#kitlist .copy').forEach(b=>b.onclick=async()=>{
+    try{await navigator.clipboard.writeText(b.previousElementSibling.textContent);b.textContent='Copié ✓'}catch{b.textContent='Sélectionnez le texte'}
+    setTimeout(()=>b.textContent='Copier',1800);
+  });
+}
 async function load(){
   const r=await fetch('/api/espace',{cache:'no-store'});
   if(r.status===401){$('#gate').hidden=false;$('#app').hidden=true;$('#out').hidden=true;$('#code').focus();return}
   const d=await r.json();$('#gate').hidden=true;$('#app').hidden=false;$('#out').hidden=false;
   $('#h1').textContent='Bonjour. Par où on reprend ?';
+  ask(d.polls);
+  kit(d.sessions);
   const ids=d.sessions.map(s=>s.id);
   let html=d.sessions.map(s=>{const [n,...t]=s.title.split(' · ');const b=d.resources.filter(x=>x.session===s.id);return `<article class="card">
     <a class="main" href="${esc(s.deck)}" target="_blank">

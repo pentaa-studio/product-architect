@@ -57,6 +57,7 @@
       const k = JSON.stringify(m.scores);
       if (k !== lastScores) { lastScores = k; D.setScores(m.scores); }
     }
+    if (m.res && typeof window.__mmResults === 'function') window.__mmResults(m.res);
     if (!live && !force) return;
     const s = D.state();
     applying = true;
