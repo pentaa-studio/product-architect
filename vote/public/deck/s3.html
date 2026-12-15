@@ -1243,6 +1243,9 @@ html.light .grain-layer { opacity: .04; }
 .m3-leg li span { white-space: nowrap; }
 .m3-leg li code { font-size: 13px; }
 
+.m3-free h2 { font-size: 120px; }
+.m3-topics { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px; }
+.m3-topics span { padding: 16px 24px; border-radius: 18px; background: #fff; font-size: 26px; font-weight: 600; box-shadow: 0 14px 40px -30px rgba(40,40,90,.4); }
 </style>
 </head>
 <body>
@@ -1271,7 +1274,7 @@ html.light .grain-layer { opacity: .04; }
 <section class="slide m3-path" data-tag="Ouverture">
   <div class="eyebrow"><span class="dot"></span>On repart d'où&nbsp;?</div>
   <h2>Le chemin parcouru</h2>
-  <div class="m3-steps"><div class="m3-st" data-step="1" style="--c:#3b5bff"><small>Séance 1</small><h3>Comprendre et qualifier</h3><p>Le tri des US, la brique de chacune.</p><code>CLAUDE.md · docs/tri.md · docs/briques.md</code></div><div class="m3-st" data-step="2" style="--c:#6d3ff0"><small>Séance 2</small><h3>Cadrer la valeur</h3><p>La chaîne d'impact, le coût, le MVD.</p><code>Votre fiche de cadrage</code></div><div class="m3-st" data-step="3" style="--c:#e08a00"><small>Entre les deux</small><h3>Construire</h3><p>Claude Code, votre catalogue, vos 50 humeurs.</p><code>Votre prototype</code></div><div class="m3-st" data-step="4" style="--c:#4d7c0f"><small>Aujourd'hui</small><h3>Prototyper et pitcher</h3><p>Votre app à l'épreuve, puis la scène.</p><code>Une démo qui se défend</code></div></div>
+  <div class="m3-steps"><div class="m3-st" data-step="1" style="--c:#3b5bff"><small>Séance 1</small><h3>Comprendre et qualifier</h3><p>Le tri des US, la brique de chacune.</p><code>CLAUDE.md · docs/tri.md · docs/briques.md</code></div><div class="m3-st" data-step="2" style="--c:#6d3ff0"><small>Séance 2</small><h3>Cadrer la valeur</h3><p>La chaîne d'impact, le coût, le MVD.</p><code>Votre fiche de cadrage</code></div><div class="m3-st" data-step="3" style="--c:#e08a00"><small>Entre les deux</small><h3>Construire</h3><p>Claude Code, votre catalogue, vos 50 humeurs.</p><code>Votre prototype</code></div><div class="m3-st" data-step="4" style="--c:#4d7c0f"><small>Aujourd'hui</small><h3>Prototyper et pitcher</h3><p>Votre app à l'épreuve, puis le pitch.</p><code>Prêts pour le demo day</code></div></div>
   <p class="m3-key" data-step="5">Vous n'arrivez pas les mains vides&nbsp;: <b>vous arrivez avec un produit.</b></p>
 </section>
 
@@ -1291,11 +1294,11 @@ html.light .grain-layer { opacity: .04; }
 
 <section class="slide m3-agenda" data-tag="Ouverture">
   <div class="eyebrow"><span class="dot"></span>Aujourd'hui</div>
-  <h2>Huit briques, <em>puis le demo day</em></h2>
+  <h2>Sept briques <em>pour le demo day</em></h2>
   <div class="m3-legs">
     <div data-step="1"><div class="m3-leg" style="--c:#3b5bff"><small>Partie 1 · Votre app, vue par l'abonné</small><ol><li><b>1</b><span>La promesse</span><code>docs/promesse.md</code></li><li><b>2</b><span>L'emplacement</span><code>vote</code></li><li><b>3</b><span>Les patterns</span><code>2 patterns dans l'app</code></li><li><b>4</b><span>L'autonomie</span><code>vote</code></li></ol></div></div>
-    <div data-step="2"><div class="m3-leg" style="--c:#6d3ff0"><small>Partie 2 · Votre app, à l'épreuve</small><ol><li><b>5</b><span>Le jury</span><code>un score sur 20</code></li><li><b>6</b><span>Le coût</span><code>€/mois, recalculé</code></li><li><b>7</b><span>La production</span><code>la liste pour les devs</code></li><li><b>8</b><span>Le pitch</span><code>docs/one-pager.md</code></li></ol></div></div>
-    <div class="m3-dd" data-step="3"><small>Demo day</small><h3>Une minute chacun, sur scène</h3><p>Trois prix votés par la salle.</p><div class="m3-prizes"><span>La démo qui donne envie</span><span>Le pattern qu'on volerait</span><span>Le chiffre le plus solide</span></div></div>
+    <div data-step="2"><div class="m3-leg" style="--c:#6d3ff0"><small>Partie 2 · Votre app, à l'épreuve</small><ol><li><b>5</b><span>Le jury</span><code>un score sur 20</code></li><li><b>6</b><span>Le coût</span><code>€/mois, recalculé</code></li><li><b>7</b><span>Le pitch</span><code>docs/one-pager.md</code></li></ol></div></div>
+    <div class="m3-dd" data-step="3"><small>Ensuite · le demo day</small><h3>Une minute chacun, sur scène</h3><p>Trois prix votés par la salle.</p><div class="m3-prizes"><span>La démo qui donne envie</span><span>Le pattern qu'on volerait</span><span>Le chiffre le plus solide</span></div></div>
   </div>
 </section>
 
@@ -1308,7 +1311,7 @@ html.light .grain-layer { opacity: .04; }
 </section>
 
 <section class="slide pic" data-tag="Brique 1 · Image">
-  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · La promesse<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 7 · La promesse<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <div class="pic-grid">
     <figure class="pic-img"><img src="img/promesse.jpg" alt="La promesse" loading="lazy"></figure>
     <div class="pic-txt">
@@ -1320,14 +1323,14 @@ html.light .grain-layer { opacity: .04; }
 </section>
 
 <section class="slide m3-3u" data-tag="Brique 1 · Théorie">
-  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · La promesse<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 7 · La promesse<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Utile, utilisable, <em>utilisée</em></h2>
   <div class="m3-cards" style="--k:3"><div class="m3-c" data-step="1" style="--c:#0f8f7a"><span class="m3-n">1</span><h3>Utile</h3><p>L'abonné fatigué trouve-t-il <b>plus vite quoi écouter</b> qu'avec ses playlists habituelles&nbsp;?</p><p class="m3-ex">Dans votre app&nbsp;: combien de secondes entre l'ouverture et la musique&nbsp;?</p></div><div class="m3-c" data-step="2" style="--c:#3b5bff"><span class="m3-n">2</span><h3>Utilisable</h3><p>Si la playlist rate son humeur, <b>peut-il corriger en un geste</b>&nbsp;? Comprend-il pourquoi tel titre&nbsp;?</p><p class="m3-ex">Dans votre app&nbsp;: que fait-il quand un titre ne va pas&nbsp;?</p></div><div class="m3-c" data-step="3" style="--c:#e08a00"><span class="m3-n">3</span><h3>Utilisée</h3><p>Revient-il <b>taper son humeur la semaine suivante</b>&nbsp;?</p><p class="m3-ex">Dans votre app&nbsp;: qu'est-ce qui le ferait revenir&nbsp;?</p></div></div>
   <p class="m3-key" data-step="4">Le troisième U, c'est <b>le niveau 2 de votre chaîne d'impact</b> de la séance 2.</p>
 </section>
 
-<section class="slide skin-bone atl tr8 m3-atl m3-b1" data-tag="Brique 1 · À vous" data-mode="salle" data-note="10 min">
-  <div class="eyebrow"><span class="dot"></span>Brique 1 / 8 · La promesse · Seul · dans Claude Code<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+<section class="slide skin-bone atl tr8 m3-atl m3-b1" data-tag="Brique 1 · À vous" data-mode="salle" data-note="8 min">
+  <div class="eyebrow"><span class="dot"></span>Brique 1 / 7 · La promesse · Seul · dans Claude Code<span class="bk"><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>À vous&nbsp;: la promesse, sur votre écran</h2>
   <div class="atl-grid">
     <div class="atl-main">
@@ -1335,7 +1338,7 @@ html.light .grain-layer { opacity: .04; }
       <p class="tkw-note">Le prompt est à copier sur la page de la séance ou dans votre espace.</p>
     </div>
     <div class="atl-side">
-      <div class="timer sm" data-min="10"></div>
+      <div class="timer sm" data-min="8"></div>
       <div class="atl-q"><small>Livrable</small>Votre promesse et le détail corrigé, dans le chat</div>
     </div>
   </div>
@@ -1352,7 +1355,7 @@ Enregistre la promesse et ton analyse dans docs/promesse.md.</template>
 </section>
 
 <section class="slide pic" data-tag="Brique 2 · Image">
-  <div class="eyebrow"><span class="dot"></span>Brique 2 / 8 · L'emplacement<span class="bk"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 2 / 7 · L'emplacement<span class="bk"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <div class="pic-grid">
     <figure class="pic-img"><img src="img/onglet.jpg" alt="D'abord à part" loading="lazy"></figure>
     <div class="pic-txt">
@@ -1364,14 +1367,14 @@ Enregistre la promesse et ton analyse dans docs/promesse.md.</template>
 </section>
 
 <section class="slide m3-place" data-tag="Brique 2 · Théorie">
-  <div class="eyebrow"><span class="dot"></span>Brique 2 / 8 · L'emplacement<span class="bk"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 2 / 7 · L'emplacement<span class="bk"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>D'abord à part, <em>puis intégrée</em></h2>
   <div class="m3-cards" style="--k:3"><div class="m3-c" data-step="1" style="--c:#4d7c0f"><span class="m3-n">1</span><h3>Un onglet « Humeur »</h3><p>À côté de l'existant. On teste la valeur <b>sans toucher aux playlists actuelles.</b></p><p class="m3-ex">Pour tester</p></div><div class="m3-c" data-step="2" style="--c:#3b5bff"><span class="m3-n">2</span><h3>Sur l'écran d'accueil</h3><p>« Comment tu te sens&nbsp;? » dès l'ouverture, <b>là où l'abonné choisit quoi écouter.</b></p><p class="m3-ex">Valeur prouvée</p></div><div class="m3-c" data-step="3" style="--c:#6d3ff0"><span class="m3-n">3</span><h3>Un DJ à qui l'on parle</h3><p>« Mets-moi un truc plus calme »&nbsp;: <b>l'IA pilote le lecteur.</b></p><p class="m3-ex">Plus loin</p></div></div>
   <p class="m3-key" data-step="4">Les abonnés ne changent pas leurs habitudes parce que c'est de l'IA. <b>Ayez dès le MVP une vision de l'intégration cible.</b></p>
 </section>
 
 <section class="slide cmp m3-poll" data-tag="Brique 2 · Vote" data-mode="vote" data-note="Votez sur la page de la séance" data-act="place">
-  <div class="eyebrow"><span class="dot"></span>Brique 2 / 8 · L'emplacement · On décide<span class="bk"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 2 / 7 · L'emplacement · On décide<span class="bk"><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Pour un MVP, où lance-t-on la playlist d'humeur&nbsp;?</h2>
   <div class="cmp-grid">
     <div class="cmp-col">
@@ -1391,7 +1394,7 @@ Enregistre la promesse et ton analyse dans docs/promesse.md.</template>
 </section>
 
 <section class="slide pic" data-tag="Brique 3 · Image">
-  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Les patterns<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 7 · Les patterns<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <div class="pic-grid">
     <figure class="pic-img"><img src="img/metal.jpg" alt="Quand ça déraille" loading="lazy"></figure>
     <div class="pic-txt">
@@ -1403,7 +1406,7 @@ Enregistre la promesse et ton analyse dans docs/promesse.md.</template>
 </section>
 
 <section class="slide" data-tag="Brique 3 · Théorie">
-  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Les patterns<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 7 · Les patterns<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Sept patterns sur l'écran Music Moods</h2>
   <div class="patterns">
     <ol class="plist">
@@ -1432,13 +1435,13 @@ Enregistre la promesse et ton analyse dans docs/promesse.md.</template>
 </section>
 
 <section class="slide qz2 m3-qz" data-tag="Brique 3 · Quiz" data-note="+1 au premier juste">
-  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Les patterns<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 7 · Les patterns<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <div class="qz2-head"><h2>Ce qui peut mal tourner&nbsp;: quel pattern&nbsp;?</h2><p class="cq-how"><span>Dans le chat</span>Le premier juste gagne</p></div>
   <div class="qz2-list"><div class="qz2-r" style="--c:#0f8f7a"><span class="qz2-n">1</span><p>L'abonné ne sait pas quoi taper dans le champ vide<em data-step="1">Trois humeurs à cliquer sous le champ.</em></p><span class="qz2-q">?</span><span class="qz2-a" data-step="1">Orientation</span></div><div class="qz2-r" style="--c:#3b5bff"><span class="qz2-n">2</span><p>Un titre de métal dans une playlist « calme »&nbsp;: il ne comprend pas<em data-step="2">« Pourquoi&nbsp;? Tempo lent, voix posée. »</em></p><span class="qz2-q">?</span><span class="qz2-a" data-step="2">Explicabilité</span></div><div class="qz2-r" style="--c:#e08a00"><span class="qz2-n">3</span><p>Un titre ne lui plaît pas, et on veut le savoir<em data-step="3">Un pouce en bas, qui remplace le titre.</em></p><span class="qz2-q">?</span><span class="qz2-a" data-step="3">Boucle de feedback</span></div><div class="qz2-r" style="--c:#8a857a"><span class="qz2-n">4</span><p>Il demande des podcasts, que le catalogue n'a pas<em data-step="4">Dire ce que l'IA ne sait pas faire.</em></p><span class="qz2-q">?</span><span class="qz2-a" data-step="4">Limitations</span></div><div class="qz2-r" style="--c:#e0475b"><span class="qz2-n">5</span><p>L'IA veut remplacer sa playlist sauvegardée<em data-step="5">Il confirme avant.</em></p><span class="qz2-q">?</span><span class="qz2-a" data-step="5">Humain dans la boucle</span></div></div>
 </section>
 
-<section class="slide pic b2" data-tag="Brique 7 · Image">
-  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Les patterns<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+<section class="slide pic b2" data-tag="Brique 3 · Image">
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 7 · Les patterns<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <div class="pic-grid">
     <figure class="pic-img"><img src="img/buffet.jpg" alt="Le buffet" loading="lazy"></figure>
     <div class="pic-txt">
@@ -1449,8 +1452,8 @@ Enregistre la promesse et ton analyse dans docs/promesse.md.</template>
   </div>
 </section>
 
-<section class="slide b2" data-tag="Brique 7 · Théorie">
-  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Les patterns<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+<section class="slide b2" data-tag="Brique 3 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 7 · Les patterns<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Chaque demande, <em>une décision produit</em></h2>
   <div class="chat">
     <div class="msg me" data-step="1">Ajoute trois suggestions d'humeur sous le champ.</div>
@@ -1463,8 +1466,8 @@ Enregistre la promesse et ton analyse dans docs/promesse.md.</template>
   <p class="aside" data-step="4">Vous reconnaissez <b>l'orientation, la boucle de feedback et l'explicabilité.</b> Une demande, un pattern, une vérification.</p>
 </section>
 
-<section class="slide b2" data-tag="Brique 7 · Théorie">
-  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Les patterns<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+<section class="slide b2" data-tag="Brique 3 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 7 · Les patterns<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Ce que ça change pour le PM</h2>
   <div class="duo">
     <div class="brick" data-step="1">
@@ -1489,8 +1492,8 @@ Enregistre la promesse et ton analyse dans docs/promesse.md.</template>
   <p class="def" data-step="3" style="margin-top:auto">Avant, le plus dur était de construire. <em>Maintenant, c'est de choisir quoi construire.</em></p>
 </section>
 
-<section class="slide skin-bone atl tr8 m3-atl m3-b3" data-tag="Brique 3 · À vous" data-mode="salle" data-note="15 min">
-  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Les patterns · Seul · dans Claude Code<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+<section class="slide skin-bone atl tr8 m3-atl m3-b3" data-tag="Brique 3 · À vous" data-mode="salle" data-note="12 min">
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 7 · Les patterns · Seul · dans Claude Code<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>À vous&nbsp;: deux patterns dans votre app</h2>
   <div class="atl-grid">
     <div class="atl-main">
@@ -1498,7 +1501,7 @@ Enregistre la promesse et ton analyse dans docs/promesse.md.</template>
       <p class="tkw-note">Le prompt est à copier sur la page de la séance ou dans votre espace.</p>
     </div>
     <div class="atl-side">
-      <div class="timer sm" data-min="15"></div>
+      <div class="timer sm" data-min="12"></div>
       <div class="atl-q"><small>Livrable</small>Vos deux patterns, montrés en partage d'écran</div>
     </div>
   </div>
@@ -1513,7 +1516,7 @@ Note les deux risques et les deux patterns dans docs/patterns.md.</template>
 </section>
 
 <section class="slide m3-show" data-tag="Brique 3 · Retour" data-mode="tirage" data-note="Deux personnes montrent leur écran">
-  <div class="eyebrow"><span class="dot"></span>Brique 3 / 8 · Les patterns · On montre<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 3 / 7 · Les patterns · On montre<span class="bk"><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Montrez votre écran</h2>
   <div class="m3-cards" style="--k:3"><div class="m3-c" data-step="1" style="--c:#0f8f7a"><span class="m3-n">1</span><h3>Une minute</h3><p>L'app à l'écran, sans débat. <b>On s'inspire, on ne juge pas.</b></p></div><div class="m3-c" data-step="2" style="--c:#3b5bff"><span class="m3-n">2</span><h3>Le risque, puis le pattern</h3><p>Quel risque, et <b>comment l'écran y répond</b>&nbsp;?</p></div><div class="m3-c" data-step="3" style="--c:#e0475b"><span class="m3-n">3</span><h3>L'idée à voler</h3><p>Notez-la&nbsp;: <b>elle comptera pour un des trois prix.</b></p></div></div>
   <div class="rt-draw" data-step="4">
@@ -1524,7 +1527,7 @@ Note les deux risques et les deux patterns dans docs/patterns.md.</template>
 </section>
 
 <section class="slide pic" data-tag="Brique 4 · Image">
-  <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · L'autonomie<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 4 / 7 · L'autonomie<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <div class="pic-grid">
     <figure class="pic-img"><img src="img/curseur.jpg" alt="Le curseur" loading="lazy"></figure>
     <div class="pic-txt">
@@ -1536,14 +1539,14 @@ Note les deux risques et les deux patterns dans docs/patterns.md.</template>
 </section>
 
 <section class="slide m3-auto" data-tag="Brique 4 · Théorie">
-  <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · L'autonomie<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 4 / 7 · L'autonomie<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>Quelle autonomie donner à l'IA&nbsp;?</h2>
   <div class="m3-cards" style="--k:3"><div class="m3-c" data-step="1" style="--c:#e0475b"><span class="m3-n">1</span><h3>Human in the loop</h3><p>Remplacer une playlist <b>sauvegardée par l'abonné</b>&nbsp;: il confirme avant.</p><p class="m3-ex">Pas d'autonomie</p></div><div class="m3-c" data-step="2" style="--c:#e08a00"><span class="m3-n">2</span><h3>Human on the loop</h3><p>La playlist s'ajuste pendant l'écoute&nbsp;; l'abonné peut <b>zapper ou la figer</b> à tout moment.</p><p class="m3-ex">Sous surveillance</p></div><div class="m3-c" data-step="3" style="--c:#4d7c0f"><span class="m3-n">3</span><h3>Human out of the loop</h3><p>L'ordre des titres dans la playlist générée&nbsp;: <b>l'IA décide seule.</b></p><p class="m3-ex">Autonomie totale</p></div></div>
   <p class="m3-key" data-step="4">Plus l'erreur coûte cher à l'abonné, <b>plus il reste près de la décision.</b></p>
 </section>
 
 <section class="slide cmp m3-poll" data-tag="Brique 4 · Vote" data-mode="vote" data-note="Votez sur la page de la séance" data-act="autonomie">
-  <div class="eyebrow"><span class="dot"></span>Brique 4 / 8 · L'autonomie · On décide<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 4 / 7 · L'autonomie · On décide<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
   <h2>L'IA peut-elle remplacer seule la playlist sauvegardée d'un abonné&nbsp;?</h2>
   <div class="cmp-grid">
     <div class="cmp-col">
@@ -1562,23 +1565,16 @@ Note les deux risques et les deux patterns dans docs/patterns.md.</template>
   <div class="cmp-deb" data-step="2"><b>3</b><p><strong>Human in the loop</strong>&nbsp;: sa playlist lui appartient. Il confirme avant.</p></div>
 </section>
 
-<section class="slide skin-bone pause" data-tag="Pause">
-  <div class="eq" data-bars="18"></div>
-  <h2>Pause</h2>
-  <div class="timer sm" data-min="15"></div>
-  <p class="lead" style="color:var(--muted)">Au retour, <strong>20 de vos humeurs passent devant le jury.</strong> Gardez-les à portée de main.</p>
-</section>
-
 <section class="slide skin-bone section b2" data-tag="Partie 2">
   <span class="sec-num" aria-hidden="true">2</span>
-  <div class="eyebrow"><span class="dot"></span>Partie 2 · 80 min · Briques 5 à 8</div>
+  <div class="eyebrow"><span class="dot"></span>Partie 2 · Briques 5 à 7</div>
   <h2>Votre app, à l'épreuve</h2>
   <p class="lead">Votre prototype marche. <strong>Maintenant, il doit se défendre.</strong></p>
-  <ol class="sx-road"><li><b>5</b>Le jury</li><li><b>6</b>Le coût</li><li><b>7</b>La production</li><li><b>8</b>Le pitch</li></ol>
+  <ol class="sx-road"><li><b>5</b>Le jury</li><li><b>6</b>Le coût</li><li><b>7</b>Le pitch</li></ol>
 </section>
 
 <section class="slide pic b2" data-tag="Brique 5 · Image">
-  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le jury<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 7 · Le jury<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   <div class="pic-grid">
     <figure class="pic-img"><img src="img/jury.jpg" alt="Le jury" loading="lazy"></figure>
     <div class="pic-txt">
@@ -1590,14 +1586,14 @@ Note les deux risques et les deux patterns dans docs/patterns.md.</template>
 </section>
 
 <section class="slide b2 m3-crit5" data-tag="Brique 5 · Théorie">
-  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le jury<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 7 · Le jury<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   <h2>D'abord, définir une bonne playlist</h2>
   <div class="m3-cards m3-c5" style="--k:5"><div class="m3-c" data-step="1" style="--c:#0f8f7a"><span class="m3-n">1</span><h3>Exactitude</h3><p>Les titres existent-ils <b>dans le catalogue</b>&nbsp;?</p></div><div class="m3-c" data-step="2" style="--c:#3b5bff"><span class="m3-n">2</span><h3>Pertinence</h3><p>Colle-t-elle <b>à l'humeur décrite</b>&nbsp;?</p></div><div class="m3-c" data-step="3" style="--c:#6d3ff0"><span class="m3-n">3</span><h3>Ton</h3><p>Le style convient-il <b>à nos abonnés</b>&nbsp;?</p></div><div class="m3-c" data-step="4" style="--c:#e0475b"><span class="m3-n">4</span><h3>Sécurité</h3><p>Évite-t-on <b>les contenus à problème</b>&nbsp;?</p></div><div class="m3-c" data-step="5" style="--c:#e08a00"><span class="m3-n">5</span><h3>Efficacité</h3><p>Combien de tokens, <b>en combien de temps</b>&nbsp;?</p></div></div>
   <p class="m3-key" data-step="6">Sans critères, <b>impossible de savoir si un prompt est meilleur qu'un autre.</b></p>
 </section>
 
 <section class="slide b2" data-tag="Brique 5 · Théorie">
-  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le jury<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 7 · Le jury<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   <h2>Vos 20 humeurs, <em>au crible</em></h2>
   <table class="grade">
     <thead><tr><th>Humeur testée</th><th>Titres réels</th><th>Humeur respectée</th><th>Ton</th></tr></thead>
@@ -1607,7 +1603,7 @@ Note les deux risques et les deux patterns dans docs/patterns.md.</template>
 </section>
 
 <section class="slide b2" data-tag="Brique 5 · Théorie" data-note="A ou B dans le chat">
-  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le jury<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 7 · Le jury<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   <h2>Prompt A ou prompt B&nbsp;?</h2>
   <div class="duo">
     <div class="brick">
@@ -1627,7 +1623,7 @@ Note les deux risques et les deux patterns dans docs/patterns.md.</template>
 </section>
 
 <section class="slide skin-bone atl tr8 m3-atl m3-b5" data-tag="Brique 5 · À vous" data-mode="salle" data-note="20 min">
-  <div class="eyebrow"><span class="dot"></span>Brique 5 / 8 · Le jury · Seul · dans Claude Code<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 5 / 7 · Le jury · Seul · dans Claude Code<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
   <h2>À vous&nbsp;: 20 humeurs devant le jury</h2>
   <div class="atl-grid">
     <div class="atl-main">
@@ -1657,8 +1653,15 @@ Applique-le dans l&#x27;app et note dans docs/evals.md ce qui a changé, en une 
 Ensuite, je fais /clear et je repasse les étapes 1 et 2.</template>
 </section>
 
+<section class="slide skin-bone pause" data-tag="Pause">
+  <div class="eq" data-bars="18"></div>
+  <h2>Pause</h2>
+  <div class="timer sm" data-min="15"></div>
+  <p class="lead" style="color:var(--muted)">Au retour, <strong>le coût, puis votre pitch.</strong> Gardez votre app ouverte.</p>
+</section>
+
 <section class="slide pic b2" data-tag="Brique 6 · Image">
-  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Le coût<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 6 / 7 · Le coût<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
   <div class="pic-grid">
     <figure class="pic-img"><img src="img/ticket.jpg" alt="Le ticket de caisse" loading="lazy"></figure>
     <div class="pic-txt">
@@ -1670,7 +1673,7 @@ Ensuite, je fais /clear et je repasse les étapes 1 et 2.</template>
 </section>
 
 <section class="slide b2" data-tag="Brique 6 · Théorie">
-  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Le coût<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
+  <div class="eyebrow"><span class="dot"></span>Brique 6 / 7 · Le coût<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
   <h2>1&nbsp;000 titres dans le prompt, <em>ça pèse</em></h2>
   <div class="duo">
     <div class="brick" data-step="1">
@@ -1687,8 +1690,8 @@ Ensuite, je fais /clear et je repasse les étapes 1 et 2.</template>
   <p class="lead" data-step="3" style="margin-top:auto">Moins de tokens, <strong>à condition que la qualité tienne&nbsp;: vos 20 humeurs le diront.</strong></p>
 </section>
 
-<section class="slide skin-bone atl tr8 m3-atl m3-b6" data-tag="Brique 6 · À vous" data-mode="salle" data-note="15 min">
-  <div class="eyebrow"><span class="dot"></span>Brique 6 / 8 · Le coût · Seul · dans Claude Code<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i><i class=""></i></span></div>
+<section class="slide skin-bone atl tr8 m3-atl m3-b6" data-tag="Brique 6 · À vous" data-mode="salle" data-note="12 min">
+  <div class="eyebrow"><span class="dot"></span>Brique 6 / 7 · Le coût · Seul · dans Claude Code<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
   <h2>À vous&nbsp;: le vrai coût de votre playlist</h2>
   <div class="atl-grid">
     <div class="atl-main">
@@ -1696,7 +1699,7 @@ Ensuite, je fais /clear et je repasse les étapes 1 et 2.</template>
       <p class="tkw-note">Le prompt est à copier sur la page de la séance ou dans votre espace.</p>
     </div>
     <div class="atl-side">
-      <div class="timer sm" data-min="15"></div>
+      <div class="timer sm" data-min="12"></div>
       <div class="atl-q"><small>Livrable</small>Votre coût par mois, avant et après, dans le chat</div>
     </div>
   </div>
@@ -1708,87 +1711,19 @@ Enregistre avant et après dans docs/cout.md.
 Ensuite, je fais /clear et je repasse les deux prompts du jury pour vérifier que le score tient.</template>
 </section>
 
-<section class="slide pic b2" data-tag="Brique 8 · Image">
-  <div class="eyebrow"><span class="dot"></span>Brique 7 / 8 · La production<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
-  <div class="pic-grid">
-    <figure class="pic-img"><img src="img/carton.jpg" alt="Du carton au béton" loading="lazy"></figure>
-    <div class="pic-txt">
-      <h2>Du carton au béton</h2>
-      <p class="lead">Le prototype prouve l'idée. La production demande des fondations.</p>
-      <p class="pic-link" data-step="1">→ Vers la production</p>
-    </div>
-  </div>
-</section>
-
-<section class="slide b2" data-tag="Brique 8 · Théorie">
-  <div class="eyebrow"><span class="dot"></span>Brique 7 / 8 · La production<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
-  <h2>Du prototype à la production</h2>
-  <div class="p2p">
-    <div class="th">Le prototype</div><div></div><div class="th">La production</div>
-    <div data-step="1">Une interface générée</div><span data-step="1">→</span><div data-step="1">Une architecture front solide</div>
-    <div data-step="2">Des réponses de l'IA simulées</div><span data-step="2">→</span><div data-step="2">Un vrai appel au modèle, sécurisé</div>
-    <div data-step="3">Pas de gestion des erreurs</div><span data-step="3">→</span><div data-step="3">Les cas limites traités</div>
-    <div data-step="4">Des données inventées</div><span data-step="4">→</span><div data-step="4">Une vraie base de données</div>
-    <div data-step="5">Quelques utilisateurs</div><span data-step="5">→</span><div data-step="5">Prêt pour le volume</div>
-  </div>
-  <p class="lead" data-step="6" style="margin-top:auto">Avant les devs : <strong>testez avec de vrais utilisateurs, comparez à la version sans IA, itérez.</strong></p>
-</section>
-
-<section class="slide skin-bone atl tr8 m3-atl m3-b7" data-tag="Brique 7 · À vous" data-mode="salle" data-note="7 min">
-  <div class="eyebrow"><span class="dot"></span>Brique 7 / 8 · La production · Seul · dans Claude Code<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i><i class=""></i></span></div>
-  <h2>À vous&nbsp;: la liste pour les devs</h2>
-  <div class="atl-grid">
-    <div class="atl-main">
-      <div class="tr8-row"><div class="tr8-c"><span class="tr8-n">1</span><h3>Claude relit l'app</h3><p>Ce qui est simulé, ce qui casserait avec de vrais abonnés.</p><div class="m3-chips"><span>Simulé</span><span>Erreurs</span><span>Données</span><span>Sécurité</span><span>Volume</span></div></div><div class="tr8-c"><span class="tr8-n">2</span><h3>Classez</h3><p>Ce qui bloque un test, puis le reste.</p><div class="m3-chips"><span>Bloquant</span><span>Important</span><span>Plus tard</span></div></div><div class="tr8-c tr8-dark"><span class="tr8-n">3</span><h3>Une ligne dans le chat</h3><p>Le point le plus surprenant de votre liste.</p><div class="tr8-t"><span>&gt; Liste ce qui manque pour de vrais abonnés…</span><span class="atl-cur"></span></div><p class="tr8-save">→ docs/prod.md</p></div></div>
-      <p class="tkw-note">Le prompt est à copier sur la page de la séance ou dans votre espace.</p>
-    </div>
-    <div class="atl-side">
-      <div class="timer sm" data-min="7"></div>
-      <div class="atl-q"><small>Livrable</small>Le point le plus surprenant, dans le chat</div>
-    </div>
-  </div>
-  <template class="cc" data-t="Brique 7 · La liste pour les devs">Relis le code de l&#x27;app. Liste ce qui manque pour la mettre devant de vrais abonnés :
-- ce qui est simulé (réponses, données) ;
-- les erreurs et cas limites non gérés ;
-- la sécurité de l&#x27;appel au modèle ;
-- ce qui ne tiendra pas le volume.
-Classe chaque point : bloquant pour un test, important, plus tard. Une ligne par point, sans jargon.
-Enregistre la liste dans docs/prod.md : c&#x27;est ce que je donnerai aux devs.</template>
-</section>
-
-<section class="slide cl" data-tag="Clôture" data-mode="vote" data-note="7 min · seul" data-act="qcm">
-  <div class="eyebrow"><span class="dot"></span>La dernière manche</div>
-  <div class="poll">
-    <div style="display:flex;flex-direction:column;gap:28px">
-      <p class="bigq">10 questions, la dernière manche</p>
-      <p class="lead" style="color:var(--muted)">Répondez seul, sur la page de la séance.</p>
-      <div class="timer sm" data-min="7" style="justify-items:start"></div>
-    </div>
-    <div class="qr live"><span class="label">La page de la séance</span><svg class="qrsvg" viewBox="-1 -1 31 31" xmlns="http://www.w3.org/2000/svg" shape-rendering="crispEdges" aria-label="QR code vers benjamin.arthuys.com/session"><path d="M0 0h1v1h-1zM1 0h1v1h-1zM2 0h1v1h-1zM3 0h1v1h-1zM4 0h1v1h-1zM5 0h1v1h-1zM6 0h1v1h-1zM8 0h1v1h-1zM10 0h1v1h-1zM12 0h1v1h-1zM13 0h1v1h-1zM15 0h1v1h-1zM17 0h1v1h-1zM19 0h1v1h-1zM20 0h1v1h-1zM22 0h1v1h-1zM23 0h1v1h-1zM24 0h1v1h-1zM25 0h1v1h-1zM26 0h1v1h-1zM27 0h1v1h-1zM28 0h1v1h-1zM0 1h1v1h-1zM6 1h1v1h-1zM8 1h1v1h-1zM9 1h1v1h-1zM10 1h1v1h-1zM13 1h1v1h-1zM17 1h1v1h-1zM22 1h1v1h-1zM28 1h1v1h-1zM0 2h1v1h-1zM2 2h1v1h-1zM3 2h1v1h-1zM4 2h1v1h-1zM6 2h1v1h-1zM11 2h1v1h-1zM15 2h1v1h-1zM18 2h1v1h-1zM19 2h1v1h-1zM20 2h1v1h-1zM22 2h1v1h-1zM24 2h1v1h-1zM25 2h1v1h-1zM26 2h1v1h-1zM28 2h1v1h-1zM0 3h1v1h-1zM2 3h1v1h-1zM3 3h1v1h-1zM4 3h1v1h-1zM6 3h1v1h-1zM8 3h1v1h-1zM9 3h1v1h-1zM11 3h1v1h-1zM14 3h1v1h-1zM17 3h1v1h-1zM20 3h1v1h-1zM22 3h1v1h-1zM24 3h1v1h-1zM25 3h1v1h-1zM26 3h1v1h-1zM28 3h1v1h-1zM0 4h1v1h-1zM2 4h1v1h-1zM3 4h1v1h-1zM4 4h1v1h-1zM6 4h1v1h-1zM9 4h1v1h-1zM11 4h1v1h-1zM14 4h1v1h-1zM15 4h1v1h-1zM16 4h1v1h-1zM17 4h1v1h-1zM18 4h1v1h-1zM19 4h1v1h-1zM22 4h1v1h-1zM24 4h1v1h-1zM25 4h1v1h-1zM26 4h1v1h-1zM28 4h1v1h-1zM0 5h1v1h-1zM6 5h1v1h-1zM11 5h1v1h-1zM12 5h1v1h-1zM13 5h1v1h-1zM17 5h1v1h-1zM19 5h1v1h-1zM22 5h1v1h-1zM28 5h1v1h-1zM0 6h1v1h-1zM1 6h1v1h-1zM2 6h1v1h-1zM3 6h1v1h-1zM4 6h1v1h-1zM5 6h1v1h-1zM6 6h1v1h-1zM8 6h1v1h-1zM10 6h1v1h-1zM12 6h1v1h-1zM14 6h1v1h-1zM16 6h1v1h-1zM18 6h1v1h-1zM20 6h1v1h-1zM22 6h1v1h-1zM23 6h1v1h-1zM24 6h1v1h-1zM25 6h1v1h-1zM26 6h1v1h-1zM27 6h1v1h-1zM28 6h1v1h-1zM8 7h1v1h-1zM9 7h1v1h-1zM15 7h1v1h-1zM16 7h1v1h-1zM17 7h1v1h-1zM18 7h1v1h-1zM20 7h1v1h-1zM0 8h1v1h-1zM2 8h1v1h-1zM3 8h1v1h-1zM5 8h1v1h-1zM6 8h1v1h-1zM7 8h1v1h-1zM9 8h1v1h-1zM10 8h1v1h-1zM11 8h1v1h-1zM13 8h1v1h-1zM15 8h1v1h-1zM16 8h1v1h-1zM17 8h1v1h-1zM22 8h1v1h-1zM25 8h1v1h-1zM27 8h1v1h-1zM28 8h1v1h-1zM4 9h1v1h-1zM5 9h1v1h-1zM7 9h1v1h-1zM9 9h1v1h-1zM10 9h1v1h-1zM11 9h1v1h-1zM13 9h1v1h-1zM14 9h1v1h-1zM16 9h1v1h-1zM17 9h1v1h-1zM18 9h1v1h-1zM19 9h1v1h-1zM20 9h1v1h-1zM21 9h1v1h-1zM22 9h1v1h-1zM23 9h1v1h-1zM24 9h1v1h-1zM28 9h1v1h-1zM0 10h1v1h-1zM1 10h1v1h-1zM5 10h1v1h-1zM6 10h1v1h-1zM9 10h1v1h-1zM11 10h1v1h-1zM12 10h1v1h-1zM13 10h1v1h-1zM16 10h1v1h-1zM18 10h1v1h-1zM20 10h1v1h-1zM23 10h1v1h-1zM24 10h1v1h-1zM26 10h1v1h-1zM27 10h1v1h-1zM3 11h1v1h-1zM8 11h1v1h-1zM9 11h1v1h-1zM10 11h1v1h-1zM11 11h1v1h-1zM12 11h1v1h-1zM16 11h1v1h-1zM19 11h1v1h-1zM20 11h1v1h-1zM21 11h1v1h-1zM22 11h1v1h-1zM24 11h1v1h-1zM28 11h1v1h-1zM0 12h1v1h-1zM1 12h1v1h-1zM3 12h1v1h-1zM4 12h1v1h-1zM6 12h1v1h-1zM12 12h1v1h-1zM14 12h1v1h-1zM17 12h1v1h-1zM20 12h1v1h-1zM25 12h1v1h-1zM26 12h1v1h-1zM3 13h1v1h-1zM4 13h1v1h-1zM9 13h1v1h-1zM10 13h1v1h-1zM11 13h1v1h-1zM12 13h1v1h-1zM14 13h1v1h-1zM15 13h1v1h-1zM16 13h1v1h-1zM17 13h1v1h-1zM19 13h1v1h-1zM22 13h1v1h-1zM26 13h1v1h-1zM27 13h1v1h-1zM28 13h1v1h-1zM0 14h1v1h-1zM3 14h1v1h-1zM4 14h1v1h-1zM6 14h1v1h-1zM8 14h1v1h-1zM9 14h1v1h-1zM10 14h1v1h-1zM11 14h1v1h-1zM12 14h1v1h-1zM13 14h1v1h-1zM17 14h1v1h-1zM19 14h1v1h-1zM21 14h1v1h-1zM24 14h1v1h-1zM26 14h1v1h-1zM27 14h1v1h-1zM28 14h1v1h-1zM1 15h1v1h-1zM3 15h1v1h-1zM4 15h1v1h-1zM5 15h1v1h-1zM7 15h1v1h-1zM8 15h1v1h-1zM14 15h1v1h-1zM19 15h1v1h-1zM23 15h1v1h-1zM27 15h1v1h-1zM0 16h1v1h-1zM2 16h1v1h-1zM4 16h1v1h-1zM6 16h1v1h-1zM7 16h1v1h-1zM8 16h1v1h-1zM10 16h1v1h-1zM12 16h1v1h-1zM14 16h1v1h-1zM16 16h1v1h-1zM18 16h1v1h-1zM21 16h1v1h-1zM23 16h1v1h-1zM24 16h1v1h-1zM25 16h1v1h-1zM27 16h1v1h-1zM1 17h1v1h-1zM2 17h1v1h-1zM3 17h1v1h-1zM4 17h1v1h-1zM5 17h1v1h-1zM8 17h1v1h-1zM9 17h1v1h-1zM12 17h1v1h-1zM14 17h1v1h-1zM15 17h1v1h-1zM17 17h1v1h-1zM20 17h1v1h-1zM23 17h1v1h-1zM25 17h1v1h-1zM26 17h1v1h-1zM27 17h1v1h-1zM0 18h1v1h-1zM2 18h1v1h-1zM3 18h1v1h-1zM4 18h1v1h-1zM5 18h1v1h-1zM6 18h1v1h-1zM7 18h1v1h-1zM10 18h1v1h-1zM13 18h1v1h-1zM14 18h1v1h-1zM15 18h1v1h-1zM16 18h1v1h-1zM17 18h1v1h-1zM20 18h1v1h-1zM21 18h1v1h-1zM22 18h1v1h-1zM23 18h1v1h-1zM24 18h1v1h-1zM26 18h1v1h-1zM4 19h1v1h-1zM7 19h1v1h-1zM8 19h1v1h-1zM9 19h1v1h-1zM11 19h1v1h-1zM13 19h1v1h-1zM14 19h1v1h-1zM15 19h1v1h-1zM17 19h1v1h-1zM18 19h1v1h-1zM20 19h1v1h-1zM21 19h1v1h-1zM26 19h1v1h-1zM1 20h1v1h-1zM3 20h1v1h-1zM4 20h1v1h-1zM6 20h1v1h-1zM7 20h1v1h-1zM8 20h1v1h-1zM9 20h1v1h-1zM10 20h1v1h-1zM11 20h1v1h-1zM13 20h1v1h-1zM14 20h1v1h-1zM17 20h1v1h-1zM18 20h1v1h-1zM19 20h1v1h-1zM20 20h1v1h-1zM21 20h1v1h-1zM22 20h1v1h-1zM23 20h1v1h-1zM24 20h1v1h-1zM25 20h1v1h-1zM26 20h1v1h-1zM8 21h1v1h-1zM9 21h1v1h-1zM10 21h1v1h-1zM16 21h1v1h-1zM17 21h1v1h-1zM18 21h1v1h-1zM20 21h1v1h-1zM24 21h1v1h-1zM25 21h1v1h-1zM26 21h1v1h-1zM27 21h1v1h-1zM28 21h1v1h-1zM0 22h1v1h-1zM1 22h1v1h-1zM2 22h1v1h-1zM3 22h1v1h-1zM4 22h1v1h-1zM5 22h1v1h-1zM6 22h1v1h-1zM8 22h1v1h-1zM9 22h1v1h-1zM11 22h1v1h-1zM14 22h1v1h-1zM16 22h1v1h-1zM17 22h1v1h-1zM18 22h1v1h-1zM19 22h1v1h-1zM20 22h1v1h-1zM22 22h1v1h-1zM24 22h1v1h-1zM25 22h1v1h-1zM27 22h1v1h-1zM0 23h1v1h-1zM6 23h1v1h-1zM8 23h1v1h-1zM9 23h1v1h-1zM12 23h1v1h-1zM13 23h1v1h-1zM14 23h1v1h-1zM18 23h1v1h-1zM20 23h1v1h-1zM24 23h1v1h-1zM25 23h1v1h-1zM28 23h1v1h-1zM0 24h1v1h-1zM2 24h1v1h-1zM3 24h1v1h-1zM4 24h1v1h-1zM6 24h1v1h-1zM9 24h1v1h-1zM12 24h1v1h-1zM15 24h1v1h-1zM17 24h1v1h-1zM18 24h1v1h-1zM20 24h1v1h-1zM21 24h1v1h-1zM22 24h1v1h-1zM23 24h1v1h-1zM24 24h1v1h-1zM26 24h1v1h-1zM0 25h1v1h-1zM2 25h1v1h-1zM3 25h1v1h-1zM4 25h1v1h-1zM6 25h1v1h-1zM8 25h1v1h-1zM9 25h1v1h-1zM12 25h1v1h-1zM15 25h1v1h-1zM16 25h1v1h-1zM21 25h1v1h-1zM23 25h1v1h-1zM24 25h1v1h-1zM25 25h1v1h-1zM28 25h1v1h-1zM0 26h1v1h-1zM2 26h1v1h-1zM3 26h1v1h-1zM4 26h1v1h-1zM6 26h1v1h-1zM8 26h1v1h-1zM11 26h1v1h-1zM12 26h1v1h-1zM13 26h1v1h-1zM14 26h1v1h-1zM17 26h1v1h-1zM18 26h1v1h-1zM20 26h1v1h-1zM23 26h1v1h-1zM26 26h1v1h-1zM28 26h1v1h-1zM0 27h1v1h-1zM6 27h1v1h-1zM10 27h1v1h-1zM13 27h1v1h-1zM14 27h1v1h-1zM20 27h1v1h-1zM22 27h1v1h-1zM25 27h1v1h-1zM27 27h1v1h-1zM0 28h1v1h-1zM1 28h1v1h-1zM2 28h1v1h-1zM3 28h1v1h-1zM4 28h1v1h-1zM5 28h1v1h-1zM6 28h1v1h-1zM8 28h1v1h-1zM9 28h1v1h-1zM10 28h1v1h-1zM16 28h1v1h-1zM18 28h1v1h-1zM20 28h1v1h-1zM22 28h1v1h-1zM23 28h1v1h-1zM27 28h1v1h-1z"/></svg><span class="vurl">benjamin.arthuys.com/session</span></div>
-  </div>
-</section>
-
-<section class="slide skin-bone section m3-ddsec" data-tag="Partie 3">
-  <span class="sec-num" aria-hidden="true">3</span>
-  <div class="eyebrow"><span class="dot"></span>Demo day · 50 min · Brique 8</div>
-  <h2>Demo day</h2>
-  <p class="lead">Une minute chacun. <strong>La salle vote trois prix.</strong></p>
-  <ol class="sx-road"><li><b>8</b>Le pitch et le one-pager</li><li><b>1′</b>Une minute chacun sur scène</li><li><b>3</b>Trois prix votés par la salle</li></ol>
-</section>
-
-<section class="slide cl m3-pitch" data-tag="Brique 8 · Théorie">
-  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · Le pitch<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
+<section class="slide cl m3-pitch" data-tag="Brique 7 · Théorie">
+  <div class="eyebrow"><span class="dot"></span>Brique 7 / 7 · Le pitch<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
   <h2>Cinq temps, <em>soixante secondes</em></h2>
-  <div class="m3-p5"><div class="m3-p" data-step="1" style="--c:#0f8f7a;flex:10"><b>10 s</b><h3>Le problème</h3><p>Quel abonné, à quel moment. Votre promesse.</p><code>docs/promesse.md</code></div><div class="m3-p" data-step="2" style="--c:#3b5bff;flex:10"><b>10 s</b><h3>La valeur</h3><p>Votre chaîne d'impact, un chiffre.</p><code>fiche de cadrage</code></div><div class="m3-p" data-step="3" style="--c:#6d3ff0;flex:25"><b>25 s</b><h3>La démo</h3><p>Une humeur, la playlist, un pattern.</p><code>votre app</code></div><div class="m3-p" data-step="4" style="--c:#e08a00;flex:5"><b>5 s</b><h3>Le coût</h3><p>Votre coût par mois, vérifié.</p><code>docs/cout.md</code></div><div class="m3-p" data-step="5" style="--c:#e0475b;flex:10"><b>10 s</b><h3>Le verdict</h3><p>Votre score sur 50. On lance&nbsp;?</p><code>docs/evals.md</code></div></div>
+  <div class="m3-p5"><div class="m3-p" data-step="1" style="--c:#0f8f7a;flex:10"><b>10 s</b><h3>Le problème</h3><p>Quel abonné, à quel moment. Votre promesse.</p><code>docs/promesse.md</code></div><div class="m3-p" data-step="2" style="--c:#3b5bff;flex:10"><b>10 s</b><h3>La valeur</h3><p>Votre chaîne d'impact, un chiffre.</p><code>fiche de cadrage</code></div><div class="m3-p" data-step="3" style="--c:#6d3ff0;flex:25"><b>25 s</b><h3>La démo</h3><p>Une humeur, la playlist, un pattern.</p><code>votre app</code></div><div class="m3-p" data-step="4" style="--c:#e08a00;flex:5"><b>5 s</b><h3>Le coût</h3><p>Votre coût par mois, vérifié.</p><code>docs/cout.md</code></div><div class="m3-p" data-step="5" style="--c:#e0475b;flex:10"><b>10 s</b><h3>Le verdict</h3><p>Votre score sur 20. On lance&nbsp;?</p><code>docs/evals.md</code></div></div>
   <p class="m3-key" data-step="6">Chaque temps sort d'un fichier de votre projet&nbsp;: <b>vous avez déjà tout écrit.</b></p>
 </section>
 
-<section class="slide skin-bone atl tr8 m3-atl m3-b8" data-tag="Brique 8 · À vous" data-mode="salle" data-note="12 min">
-  <div class="eyebrow"><span class="dot"></span>Brique 8 / 8 · Le pitch · Seul · dans Claude Code<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
+<section class="slide skin-bone atl tr8 m3-atl m3-b8" data-tag="Brique 7 · À vous" data-mode="salle" data-note="12 min">
+  <div class="eyebrow"><span class="dot"></span>Brique 7 / 7 · Le pitch · Seul · dans Claude Code<span class="bk"><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="done"></i><i class="on"></i></span></div>
   <h2>À vous&nbsp;: votre one-pager, puis votre pitch</h2>
   <div class="atl-grid">
     <div class="atl-main">
-      <div class="tr8-row"><div class="tr8-c"><span class="tr8-n">1</span><h3>Le one-pager</h3><p>Claude Code rassemble tout le dossier en une page.</p><div class="m3-chips m3-mono"><span>promesse</span><span>patterns</span><span>evals</span><span>coût</span><span>prod</span></div></div><div class="tr8-c"><span class="tr8-n">2</span><h3>L'humeur de la démo</h3><p>Celle qui montre le mieux un pattern.</p><div class="m3-chips"><span>Une humeur</span><span>Un pattern visible</span></div></div><div class="tr8-c tr8-dark"><span class="tr8-n">3</span><h3>Répétez, chrono en main</h3><p>Soixante secondes, pas une de plus.</p><div class="tr8-t"><span>&gt; Écris mon pitch en cinq temps…</span><span class="atl-cur"></span></div><p class="tr8-save">→ docs/one-pager.md</p></div></div>
+      <div class="tr8-row"><div class="tr8-c"><span class="tr8-n">1</span><h3>Le one-pager</h3><p>Claude Code rassemble tout le dossier en une page.</p><div class="m3-chips m3-mono"><span>promesse</span><span>patterns</span><span>evals</span><span>coût</span></div></div><div class="tr8-c"><span class="tr8-n">2</span><h3>L'humeur de la démo</h3><p>Celle qui montre le mieux un pattern.</p><div class="m3-chips"><span>Une humeur</span><span>Un pattern visible</span></div></div><div class="tr8-c tr8-dark"><span class="tr8-n">3</span><h3>Répétez, chrono en main</h3><p>Soixante secondes, pas une de plus.</p><div class="tr8-t"><span>&gt; Écris mon pitch en cinq temps…</span><span class="atl-cur"></span></div><p class="tr8-save">→ docs/one-pager.md</p></div></div>
       <p class="tkw-note">Le prompt est à copier sur la page de la séance ou dans votre espace.</p>
     </div>
     <div class="atl-side">
@@ -1796,7 +1731,7 @@ Enregistre la liste dans docs/prod.md : c&#x27;est ce que je donnerai aux devs.<
       <div class="atl-q"><small>Livrable</small>Un pitch d'une minute, l'app ouverte dans l'aperçu</div>
     </div>
   </div>
-  <template class="cc" data-t="Brique 8 · Le one-pager et le pitch">Lis tout le dossier : ma fiche de cadrage, docs/promesse.md, docs/patterns.md, docs/evals.md, docs/cout.md et docs/prod.md.
+  <template class="cc" data-t="Brique 7 · Le one-pager et le pitch">Lis tout le dossier : ma fiche de cadrage, docs/promesse.md, docs/patterns.md, docs/evals.md et docs/cout.md.
 
 Écris docs/one-pager.md, une page :
 - le problème (quel abonné, à quel moment) et la promesse ;
@@ -1809,85 +1744,16 @@ Enregistre la liste dans docs/prod.md : c&#x27;est ce que je donnerai aux devs.<
 Puis écris mon pitch d&#x27;une minute en cinq temps (10 s, 10 s, 25 s, 5 s, 10 s), à dire à voix haute, avec le moment exact où je montre l&#x27;app.</template>
 </section>
 
-<section class="slide cl m3-stage" data-tag="Demo day · Pitchs" data-mode="tirage" data-note="Tirez l'ordre de passage">
-  <div class="eyebrow"><span class="dot"></span>Demo day · La scène</div>
+<section class="slide cl m3-stage" data-tag="Brique 7 · Répétition" data-mode="tirage" data-note="Deux ou trois volontaires">
+  <div class="eyebrow"><span class="dot"></span>Brique 7 / 7 · La répétition générale</div>
   <div class="m3-st-g">
     <div class="m3-st-l">
       <p class="bigq">Une minute.<br><span class="iri">Pas une seconde de plus.</span></p>
-      <ul class="m3-rules"><li><b>1</b>Écran partagé, app ouverte</li><li><b>2</b>On applaudit chaque pitch</li><li><b>3</b>Notez vos favoris pour les trois prix</li></ul>
+      <ul class="m3-rules"><li><b>1</b>Écran partagé, app ouverte</li><li><b>2</b>On applaudit, puis un conseil chacun dans le chat</li><li><b>3</b>Au demo day, trois prix&nbsp;:</li></ul>
       <div class="m3-prizes"><span>La démo qui donne envie</span><span>Le pattern qu'on volerait</span><span>Le chiffre le plus solide</span></div>
       <button class="slide-btn" type="button" data-open="draw">Tirer le prochain</button>
     </div>
     <div class="timer" data-min="1"></div>
-  </div>
-</section>
-
-<section class="slide cl m3-prize" data-tag="Demo day · Prix" data-mode="vote" data-note="Un prénom, pas le vôtre" data-act="prix-demo" style="--c:#6d3ff0">
-  <div class="eyebrow"><span class="dot"></span>Demo day · Prix 1 / 3</div>
-  <div class="m3-pz">
-    <div class="m3-pz-l">
-      <span class="m3-medal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h20l-6 18h-8z" fill="currentColor" opacity=".35"/><circle cx="32" cy="40" r="18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 29l3.4 7 7.6 1-5.5 5.3 1.3 7.6L32 46.3l-6.8 3.6 1.3-7.6L21 37l7.6-1z" fill="currentColor"/></svg></span>
-      <h2>La démo qui donne envie</h2>
-      <p class="m3-crit">L'app qu'on aimerait <b>ouvrir dès ce soir.</b></p>
-      <p class="m3-how"><b>Sur la page de la séance</b>Un prénom. Pas le vôtre.</p>
-      <p class="m3-hint">Pensez à la démo, pas au pitch.</p>
-    </div>
-    <div class="m3-pz-r m3-win" data-res="prix-demo">
-      <p class="m3-wait"><i></i><span class="lr-n">En attente des votes…</span></p>
-      <div class="timer sm" data-min="1"></div>
-      <div class="m3-reveal" data-step="1">
-        <small>Et le prix revient à…</small>
-        <p class="m3-name">…</p>
-        <p class="m3-votes"></p>
-        <div class="m3-conf" aria-hidden="true"><i style="left:43%;--d:0.85s;--x:-19px;--r:229deg;background:#c8f542"></i><i style="left:70%;--d:0.08s;--x:29px;--r:239deg;background:#e08a00"></i><i style="left:29%;--d:0.03s;--x:-9px;--r:608deg;background:#c8f542"></i><i style="left:32%;--d:0.08s;--x:-12px;--r:240deg;background:#fff"></i><i style="left:74%;--d:0.11s;--x:-63px;--r:243deg;background:#e08a00"></i><i style="left:76%;--d:0.36s;--x:-64px;--r:227deg;background:#e08a00"></i><i style="left:19%;--d:0.26s;--x:-84px;--r:300deg;background:#e08a00"></i><i style="left:41%;--d:0.50s;--x:54px;--r:365deg;background:#c8f542"></i><i style="left:76%;--d:0.51s;--x:-72px;--r:561deg;background:#c8f542"></i><i style="left:72%;--d:0.64s;--x:24px;--r:241deg;background:#e08a00"></i><i style="left:28%;--d:0.45s;--x:16px;--r:617deg;background:#fff"></i><i style="left:42%;--d:0.42s;--x:116px;--r:644deg;background:#6d3ff0"></i><i style="left:40%;--d:0.22s;--x:-74px;--r:429deg;background:#c8f542"></i><i style="left:75%;--d:0.27s;--x:6px;--r:531deg;background:#0f8f7a"></i><i style="left:59%;--d:0.26s;--x:-102px;--r:300deg;background:#e08a00"></i><i style="left:55%;--d:0.15s;--x:-33px;--r:335deg;background:#e0475b"></i><i style="left:55%;--d:0.04s;--x:51px;--r:259deg;background:#fff"></i><i style="left:73%;--d:0.52s;--x:104px;--r:501deg;background:#6d3ff0"></i><i style="left:90%;--d:0.32s;--x:7px;--r:647deg;background:#c8f542"></i><i style="left:13%;--d:0.85s;--x:1px;--r:246deg;background:#c8f542"></i><i style="left:95%;--d:0.63s;--x:45px;--r:636deg;background:#6d3ff0"></i><i style="left:93%;--d:0.35s;--x:51px;--r:535deg;background:#c8f542"></i><i style="left:61%;--d:0.32s;--x:36px;--r:299deg;background:#e0475b"></i><i style="left:9%;--d:0.20s;--x:-47px;--r:312deg;background:#0f8f7a"></i><i style="left:33%;--d:0.36s;--x:114px;--r:688deg;background:#c8f542"></i><i style="left:23%;--d:0.40s;--x:20px;--r:464deg;background:#3b5bff"></i><i style="left:57%;--d:0.78s;--x:-49px;--r:605deg;background:#6d3ff0"></i><i style="left:89%;--d:0.80s;--x:-61px;--r:334deg;background:#c8f542"></i><i style="left:24%;--d:0.14s;--x:48px;--r:418deg;background:#c8f542"></i><i style="left:64%;--d:0.75s;--x:-74px;--r:449deg;background:#6d3ff0"></i><i style="left:2%;--d:0.13s;--x:16px;--r:558deg;background:#e08a00"></i><i style="left:74%;--d:0.29s;--x:-88px;--r:707deg;background:#e08a00"></i><i style="left:85%;--d:0.61s;--x:-107px;--r:647deg;background:#fff"></i><i style="left:89%;--d:0.72s;--x:-20px;--r:587deg;background:#e0475b"></i><i style="left:52%;--d:0.09s;--x:42px;--r:590deg;background:#c8f542"></i><i style="left:26%;--d:0.06s;--x:-67px;--r:631deg;background:#3b5bff"></i><i style="left:16%;--d:0.31s;--x:-107px;--r:284deg;background:#c8f542"></i><i style="left:74%;--d:0.14s;--x:-95px;--r:552deg;background:#e08a00"></i><i style="left:5%;--d:0.06s;--x:-67px;--r:565deg;background:#3b5bff"></i><i style="left:83%;--d:0.23s;--x:-32px;--r:552deg;background:#e0475b"></i><i style="left:17%;--d:0.10s;--x:4px;--r:657deg;background:#e0475b"></i><i style="left:63%;--d:0.28s;--x:-84px;--r:284deg;background:#0f8f7a"></i><i style="left:45%;--d:0.67s;--x:2px;--r:345deg;background:#e08a00"></i><i style="left:4%;--d:0.18s;--x:15px;--r:550deg;background:#3b5bff"></i><i style="left:90%;--d:0.49s;--x:-114px;--r:720deg;background:#6d3ff0"></i><i style="left:84%;--d:0.78s;--x:58px;--r:447deg;background:#e08a00"></i><i style="left:48%;--d:0.82s;--x:-29px;--r:408deg;background:#e08a00"></i><i style="left:71%;--d:0.70s;--x:-36px;--r:408deg;background:#e08a00"></i><i style="left:26%;--d:0.73s;--x:89px;--r:590deg;background:#0f8f7a"></i><i style="left:31%;--d:0.18s;--x:6px;--r:544deg;background:#0f8f7a"></i><i style="left:5%;--d:0.89s;--x:82px;--r:466deg;background:#e0475b"></i><i style="left:35%;--d:0.17s;--x:34px;--r:532deg;background:#e0475b"></i><i style="left:94%;--d:0.89s;--x:-27px;--r:262deg;background:#3b5bff"></i><i style="left:15%;--d:0.20s;--x:-70px;--r:525deg;background:#3b5bff"></i><i style="left:63%;--d:0.56s;--x:110px;--r:181deg;background:#e0475b"></i><i style="left:85%;--d:0.31s;--x:44px;--r:266deg;background:#fff"></i><i style="left:86%;--d:0.11s;--x:-21px;--r:384deg;background:#e0475b"></i><i style="left:24%;--d:0.39s;--x:42px;--r:520deg;background:#c8f542"></i><i style="left:94%;--d:0.36s;--x:-18px;--r:266deg;background:#0f8f7a"></i><i style="left:22%;--d:0.15s;--x:-88px;--r:208deg;background:#3b5bff"></i><i style="left:77%;--d:0.81s;--x:86px;--r:329deg;background:#e08a00"></i><i style="left:78%;--d:0.88s;--x:48px;--r:538deg;background:#3b5bff"></i><i style="left:72%;--d:0.49s;--x:-115px;--r:194deg;background:#fff"></i><i style="left:94%;--d:0.58s;--x:14px;--r:322deg;background:#e0475b"></i><i style="left:26%;--d:0.74s;--x:-66px;--r:208deg;background:#6d3ff0"></i><i style="left:29%;--d:0.26s;--x:-59px;--r:513deg;background:#6d3ff0"></i><i style="left:71%;--d:0.38s;--x:-87px;--r:242deg;background:#0f8f7a"></i><i style="left:47%;--d:0.81s;--x:49px;--r:709deg;background:#e0475b"></i><i style="left:66%;--d:0.12s;--x:-82px;--r:716deg;background:#e08a00"></i><i style="left:4%;--d:0.79s;--x:78px;--r:367deg;background:#e08a00"></i></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide cl m3-prize" data-tag="Demo day · Prix" data-mode="vote" data-note="Un prénom, pas le vôtre" data-act="prix-pattern" style="--c:#e0475b">
-  <div class="eyebrow"><span class="dot"></span>Demo day · Prix 2 / 3</div>
-  <div class="m3-pz">
-    <div class="m3-pz-l">
-      <span class="m3-medal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h20l-6 18h-8z" fill="currentColor" opacity=".35"/><circle cx="32" cy="40" r="18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 29l3.4 7 7.6 1-5.5 5.3 1.3 7.6L32 46.3l-6.8 3.6 1.3-7.6L21 37l7.6-1z" fill="currentColor"/></svg></span>
-      <h2>Le pattern qu'on volerait</h2>
-      <p class="m3-crit">L'idée d'écran qu'on aimerait <b>mettre dans notre propre produit.</b></p>
-      <p class="m3-how"><b>Sur la page de la séance</b>Un prénom. Pas le vôtre.</p>
-      <p class="m3-hint">Repensez aux idées à voler de la brique 3.</p>
-    </div>
-    <div class="m3-pz-r m3-win" data-res="prix-pattern">
-      <p class="m3-wait"><i></i><span class="lr-n">En attente des votes…</span></p>
-      <div class="timer sm" data-min="1"></div>
-      <div class="m3-reveal" data-step="1">
-        <small>Et le prix revient à…</small>
-        <p class="m3-name">…</p>
-        <p class="m3-votes"></p>
-        <div class="m3-conf" aria-hidden="true"><i style="left:43%;--d:0.85s;--x:-19px;--r:229deg;background:#c8f542"></i><i style="left:70%;--d:0.08s;--x:29px;--r:239deg;background:#e08a00"></i><i style="left:29%;--d:0.03s;--x:-9px;--r:608deg;background:#c8f542"></i><i style="left:32%;--d:0.08s;--x:-12px;--r:240deg;background:#fff"></i><i style="left:74%;--d:0.11s;--x:-63px;--r:243deg;background:#e08a00"></i><i style="left:76%;--d:0.36s;--x:-64px;--r:227deg;background:#e08a00"></i><i style="left:19%;--d:0.26s;--x:-84px;--r:300deg;background:#e08a00"></i><i style="left:41%;--d:0.50s;--x:54px;--r:365deg;background:#c8f542"></i><i style="left:76%;--d:0.51s;--x:-72px;--r:561deg;background:#c8f542"></i><i style="left:72%;--d:0.64s;--x:24px;--r:241deg;background:#e08a00"></i><i style="left:28%;--d:0.45s;--x:16px;--r:617deg;background:#fff"></i><i style="left:42%;--d:0.42s;--x:116px;--r:644deg;background:#6d3ff0"></i><i style="left:40%;--d:0.22s;--x:-74px;--r:429deg;background:#c8f542"></i><i style="left:75%;--d:0.27s;--x:6px;--r:531deg;background:#0f8f7a"></i><i style="left:59%;--d:0.26s;--x:-102px;--r:300deg;background:#e08a00"></i><i style="left:55%;--d:0.15s;--x:-33px;--r:335deg;background:#e0475b"></i><i style="left:55%;--d:0.04s;--x:51px;--r:259deg;background:#fff"></i><i style="left:73%;--d:0.52s;--x:104px;--r:501deg;background:#6d3ff0"></i><i style="left:90%;--d:0.32s;--x:7px;--r:647deg;background:#c8f542"></i><i style="left:13%;--d:0.85s;--x:1px;--r:246deg;background:#c8f542"></i><i style="left:95%;--d:0.63s;--x:45px;--r:636deg;background:#6d3ff0"></i><i style="left:93%;--d:0.35s;--x:51px;--r:535deg;background:#c8f542"></i><i style="left:61%;--d:0.32s;--x:36px;--r:299deg;background:#e0475b"></i><i style="left:9%;--d:0.20s;--x:-47px;--r:312deg;background:#0f8f7a"></i><i style="left:33%;--d:0.36s;--x:114px;--r:688deg;background:#c8f542"></i><i style="left:23%;--d:0.40s;--x:20px;--r:464deg;background:#3b5bff"></i><i style="left:57%;--d:0.78s;--x:-49px;--r:605deg;background:#6d3ff0"></i><i style="left:89%;--d:0.80s;--x:-61px;--r:334deg;background:#c8f542"></i><i style="left:24%;--d:0.14s;--x:48px;--r:418deg;background:#c8f542"></i><i style="left:64%;--d:0.75s;--x:-74px;--r:449deg;background:#6d3ff0"></i><i style="left:2%;--d:0.13s;--x:16px;--r:558deg;background:#e08a00"></i><i style="left:74%;--d:0.29s;--x:-88px;--r:707deg;background:#e08a00"></i><i style="left:85%;--d:0.61s;--x:-107px;--r:647deg;background:#fff"></i><i style="left:89%;--d:0.72s;--x:-20px;--r:587deg;background:#e0475b"></i><i style="left:52%;--d:0.09s;--x:42px;--r:590deg;background:#c8f542"></i><i style="left:26%;--d:0.06s;--x:-67px;--r:631deg;background:#3b5bff"></i><i style="left:16%;--d:0.31s;--x:-107px;--r:284deg;background:#c8f542"></i><i style="left:74%;--d:0.14s;--x:-95px;--r:552deg;background:#e08a00"></i><i style="left:5%;--d:0.06s;--x:-67px;--r:565deg;background:#3b5bff"></i><i style="left:83%;--d:0.23s;--x:-32px;--r:552deg;background:#e0475b"></i><i style="left:17%;--d:0.10s;--x:4px;--r:657deg;background:#e0475b"></i><i style="left:63%;--d:0.28s;--x:-84px;--r:284deg;background:#0f8f7a"></i><i style="left:45%;--d:0.67s;--x:2px;--r:345deg;background:#e08a00"></i><i style="left:4%;--d:0.18s;--x:15px;--r:550deg;background:#3b5bff"></i><i style="left:90%;--d:0.49s;--x:-114px;--r:720deg;background:#6d3ff0"></i><i style="left:84%;--d:0.78s;--x:58px;--r:447deg;background:#e08a00"></i><i style="left:48%;--d:0.82s;--x:-29px;--r:408deg;background:#e08a00"></i><i style="left:71%;--d:0.70s;--x:-36px;--r:408deg;background:#e08a00"></i><i style="left:26%;--d:0.73s;--x:89px;--r:590deg;background:#0f8f7a"></i><i style="left:31%;--d:0.18s;--x:6px;--r:544deg;background:#0f8f7a"></i><i style="left:5%;--d:0.89s;--x:82px;--r:466deg;background:#e0475b"></i><i style="left:35%;--d:0.17s;--x:34px;--r:532deg;background:#e0475b"></i><i style="left:94%;--d:0.89s;--x:-27px;--r:262deg;background:#3b5bff"></i><i style="left:15%;--d:0.20s;--x:-70px;--r:525deg;background:#3b5bff"></i><i style="left:63%;--d:0.56s;--x:110px;--r:181deg;background:#e0475b"></i><i style="left:85%;--d:0.31s;--x:44px;--r:266deg;background:#fff"></i><i style="left:86%;--d:0.11s;--x:-21px;--r:384deg;background:#e0475b"></i><i style="left:24%;--d:0.39s;--x:42px;--r:520deg;background:#c8f542"></i><i style="left:94%;--d:0.36s;--x:-18px;--r:266deg;background:#0f8f7a"></i><i style="left:22%;--d:0.15s;--x:-88px;--r:208deg;background:#3b5bff"></i><i style="left:77%;--d:0.81s;--x:86px;--r:329deg;background:#e08a00"></i><i style="left:78%;--d:0.88s;--x:48px;--r:538deg;background:#3b5bff"></i><i style="left:72%;--d:0.49s;--x:-115px;--r:194deg;background:#fff"></i><i style="left:94%;--d:0.58s;--x:14px;--r:322deg;background:#e0475b"></i><i style="left:26%;--d:0.74s;--x:-66px;--r:208deg;background:#6d3ff0"></i><i style="left:29%;--d:0.26s;--x:-59px;--r:513deg;background:#6d3ff0"></i><i style="left:71%;--d:0.38s;--x:-87px;--r:242deg;background:#0f8f7a"></i><i style="left:47%;--d:0.81s;--x:49px;--r:709deg;background:#e0475b"></i><i style="left:66%;--d:0.12s;--x:-82px;--r:716deg;background:#e08a00"></i><i style="left:4%;--d:0.79s;--x:78px;--r:367deg;background:#e08a00"></i></div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide cl m3-prize" data-tag="Demo day · Prix" data-mode="vote" data-note="Un prénom, pas le vôtre" data-act="prix-chiffre" style="--c:#e08a00">
-  <div class="eyebrow"><span class="dot"></span>Demo day · Prix 3 / 3</div>
-  <div class="m3-pz">
-    <div class="m3-pz-l">
-      <span class="m3-medal"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M22 4h20l-6 18h-8z" fill="currentColor" opacity=".35"/><circle cx="32" cy="40" r="18" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 29l3.4 7 7.6 1-5.5 5.3 1.3 7.6L32 46.3l-6.8 3.6 1.3-7.6L21 37l7.6-1z" fill="currentColor"/></svg></span>
-      <h2>Le chiffre le plus solide</h2>
-      <p class="m3-crit">Le score, le coût ou la valeur <b>le mieux défendu.</b></p>
-      <p class="m3-how"><b>Sur la page de la séance</b>Un prénom. Pas le vôtre.</p>
-      <p class="m3-hint">Un chiffre qu'on pourrait montrer à un comité.</p>
-    </div>
-    <div class="m3-pz-r m3-win" data-res="prix-chiffre">
-      <p class="m3-wait"><i></i><span class="lr-n">En attente des votes…</span></p>
-      <div class="timer sm" data-min="1"></div>
-      <div class="m3-reveal" data-step="1">
-        <small>Et le prix revient à…</small>
-        <p class="m3-name">…</p>
-        <p class="m3-votes"></p>
-        <div class="m3-conf" aria-hidden="true"><i style="left:43%;--d:0.85s;--x:-19px;--r:229deg;background:#c8f542"></i><i style="left:70%;--d:0.08s;--x:29px;--r:239deg;background:#e08a00"></i><i style="left:29%;--d:0.03s;--x:-9px;--r:608deg;background:#c8f542"></i><i style="left:32%;--d:0.08s;--x:-12px;--r:240deg;background:#fff"></i><i style="left:74%;--d:0.11s;--x:-63px;--r:243deg;background:#e08a00"></i><i style="left:76%;--d:0.36s;--x:-64px;--r:227deg;background:#e08a00"></i><i style="left:19%;--d:0.26s;--x:-84px;--r:300deg;background:#e08a00"></i><i style="left:41%;--d:0.50s;--x:54px;--r:365deg;background:#c8f542"></i><i style="left:76%;--d:0.51s;--x:-72px;--r:561deg;background:#c8f542"></i><i style="left:72%;--d:0.64s;--x:24px;--r:241deg;background:#e08a00"></i><i style="left:28%;--d:0.45s;--x:16px;--r:617deg;background:#fff"></i><i style="left:42%;--d:0.42s;--x:116px;--r:644deg;background:#6d3ff0"></i><i style="left:40%;--d:0.22s;--x:-74px;--r:429deg;background:#c8f542"></i><i style="left:75%;--d:0.27s;--x:6px;--r:531deg;background:#0f8f7a"></i><i style="left:59%;--d:0.26s;--x:-102px;--r:300deg;background:#e08a00"></i><i style="left:55%;--d:0.15s;--x:-33px;--r:335deg;background:#e0475b"></i><i style="left:55%;--d:0.04s;--x:51px;--r:259deg;background:#fff"></i><i style="left:73%;--d:0.52s;--x:104px;--r:501deg;background:#6d3ff0"></i><i style="left:90%;--d:0.32s;--x:7px;--r:647deg;background:#c8f542"></i><i style="left:13%;--d:0.85s;--x:1px;--r:246deg;background:#c8f542"></i><i style="left:95%;--d:0.63s;--x:45px;--r:636deg;background:#6d3ff0"></i><i style="left:93%;--d:0.35s;--x:51px;--r:535deg;background:#c8f542"></i><i style="left:61%;--d:0.32s;--x:36px;--r:299deg;background:#e0475b"></i><i style="left:9%;--d:0.20s;--x:-47px;--r:312deg;background:#0f8f7a"></i><i style="left:33%;--d:0.36s;--x:114px;--r:688deg;background:#c8f542"></i><i style="left:23%;--d:0.40s;--x:20px;--r:464deg;background:#3b5bff"></i><i style="left:57%;--d:0.78s;--x:-49px;--r:605deg;background:#6d3ff0"></i><i style="left:89%;--d:0.80s;--x:-61px;--r:334deg;background:#c8f542"></i><i style="left:24%;--d:0.14s;--x:48px;--r:418deg;background:#c8f542"></i><i style="left:64%;--d:0.75s;--x:-74px;--r:449deg;background:#6d3ff0"></i><i style="left:2%;--d:0.13s;--x:16px;--r:558deg;background:#e08a00"></i><i style="left:74%;--d:0.29s;--x:-88px;--r:707deg;background:#e08a00"></i><i style="left:85%;--d:0.61s;--x:-107px;--r:647deg;background:#fff"></i><i style="left:89%;--d:0.72s;--x:-20px;--r:587deg;background:#e0475b"></i><i style="left:52%;--d:0.09s;--x:42px;--r:590deg;background:#c8f542"></i><i style="left:26%;--d:0.06s;--x:-67px;--r:631deg;background:#3b5bff"></i><i style="left:16%;--d:0.31s;--x:-107px;--r:284deg;background:#c8f542"></i><i style="left:74%;--d:0.14s;--x:-95px;--r:552deg;background:#e08a00"></i><i style="left:5%;--d:0.06s;--x:-67px;--r:565deg;background:#3b5bff"></i><i style="left:83%;--d:0.23s;--x:-32px;--r:552deg;background:#e0475b"></i><i style="left:17%;--d:0.10s;--x:4px;--r:657deg;background:#e0475b"></i><i style="left:63%;--d:0.28s;--x:-84px;--r:284deg;background:#0f8f7a"></i><i style="left:45%;--d:0.67s;--x:2px;--r:345deg;background:#e08a00"></i><i style="left:4%;--d:0.18s;--x:15px;--r:550deg;background:#3b5bff"></i><i style="left:90%;--d:0.49s;--x:-114px;--r:720deg;background:#6d3ff0"></i><i style="left:84%;--d:0.78s;--x:58px;--r:447deg;background:#e08a00"></i><i style="left:48%;--d:0.82s;--x:-29px;--r:408deg;background:#e08a00"></i><i style="left:71%;--d:0.70s;--x:-36px;--r:408deg;background:#e08a00"></i><i style="left:26%;--d:0.73s;--x:89px;--r:590deg;background:#0f8f7a"></i><i style="left:31%;--d:0.18s;--x:6px;--r:544deg;background:#0f8f7a"></i><i style="left:5%;--d:0.89s;--x:82px;--r:466deg;background:#e0475b"></i><i style="left:35%;--d:0.17s;--x:34px;--r:532deg;background:#e0475b"></i><i style="left:94%;--d:0.89s;--x:-27px;--r:262deg;background:#3b5bff"></i><i style="left:15%;--d:0.20s;--x:-70px;--r:525deg;background:#3b5bff"></i><i style="left:63%;--d:0.56s;--x:110px;--r:181deg;background:#e0475b"></i><i style="left:85%;--d:0.31s;--x:44px;--r:266deg;background:#fff"></i><i style="left:86%;--d:0.11s;--x:-21px;--r:384deg;background:#e0475b"></i><i style="left:24%;--d:0.39s;--x:42px;--r:520deg;background:#c8f542"></i><i style="left:94%;--d:0.36s;--x:-18px;--r:266deg;background:#0f8f7a"></i><i style="left:22%;--d:0.15s;--x:-88px;--r:208deg;background:#3b5bff"></i><i style="left:77%;--d:0.81s;--x:86px;--r:329deg;background:#e08a00"></i><i style="left:78%;--d:0.88s;--x:48px;--r:538deg;background:#3b5bff"></i><i style="left:72%;--d:0.49s;--x:-115px;--r:194deg;background:#fff"></i><i style="left:94%;--d:0.58s;--x:14px;--r:322deg;background:#e0475b"></i><i style="left:26%;--d:0.74s;--x:-66px;--r:208deg;background:#6d3ff0"></i><i style="left:29%;--d:0.26s;--x:-59px;--r:513deg;background:#6d3ff0"></i><i style="left:71%;--d:0.38s;--x:-87px;--r:242deg;background:#0f8f7a"></i><i style="left:47%;--d:0.81s;--x:49px;--r:709deg;background:#e0475b"></i><i style="left:66%;--d:0.12s;--x:-82px;--r:716deg;background:#e08a00"></i><i style="left:4%;--d:0.79s;--x:78px;--r:367deg;background:#e08a00"></i></div>
-      </div>
-    </div>
   </div>
 </section>
 
@@ -1904,13 +1770,20 @@ Puis écris mon pitch d&#x27;une minute en cinq temps (10 s, 10 s, 25 s, 5 s, 10
 <section class="slide cl m3-monday" data-tag="Clôture">
   <div class="eyebrow"><span class="dot"></span>Et lundi&nbsp;?</div>
   <h2>Trois choses à faire cette semaine</h2>
-  <div class="m3-cards" style="--k:3"><div class="m3-c" data-step="1" style="--c:#3b5bff"><span class="m3-n">1</span><h3>Une fonctionnalité IA de votre produit</h3><p>Passez-la à la grille&nbsp;: <b>du flou, trop de règles, adapté à chacun&nbsp;?</b></p></div><div class="m3-c" data-step="2" style="--c:#6d3ff0"><span class="m3-n">2</span><h3>Sa chaîne d'impact</h3><p>Trois niveaux, trois hypothèses, <b>un chiffre.</b></p></div><div class="m3-c" data-step="3" style="--c:#4d7c0f"><span class="m3-n">3</span><h3>Un prototype devant trois utilisateurs</h3><p>Avant d'en parler à votre équipe tech. <b>Avec un jury de 50 cas.</b></p></div></div>
+  <div class="m3-cards" style="--k:3"><div class="m3-c" data-step="1" style="--c:#3b5bff"><span class="m3-n">1</span><h3>Une fonctionnalité IA de votre produit</h3><p>Passez-la à la grille&nbsp;: <b>du flou, trop de règles, adapté à chacun&nbsp;?</b></p></div><div class="m3-c" data-step="2" style="--c:#6d3ff0"><span class="m3-n">2</span><h3>Sa chaîne d'impact</h3><p>Trois niveaux, trois hypothèses, <b>un chiffre.</b></p></div><div class="m3-c" data-step="3" style="--c:#4d7c0f"><span class="m3-n">3</span><h3>Un prototype devant trois utilisateurs</h3><p>Avant d'en parler à votre équipe tech. <b>Avec un jury de 20 cas.</b></p></div></div>
   <p class="m3-key" data-step="4">Gardez votre dossier music-moods&nbsp;: <b>la fiche, les docs, l'app. C'est le modèle de votre prochain POC.</b></p>
+</section>
+
+<section class="slide skin-bone m3-free" data-tag="Temps libre">
+  <div class="eyebrow"><span class="dot"></span>20:30 · Temps libre</div>
+  <h2>Vos questions</h2>
+  <p class="lead">Trente minutes, <strong>sans chrono et sans slide.</strong> Au micro ou dans le chat.</p>
+  <div class="m3-topics"><span data-step="1">Une question sur votre prototype</span><span data-step="2">Revenir sur une séance</span><span data-step="3">Votre cas, au travail</span><span data-step="4">Les outils, les modèles</span></div>
 </section>
 
 <section class="slide title-slide cl" data-tag="Clôture" data-act="repart">
   <canvas class="imaginals" width="1600" height="900" aria-hidden="true"></canvas>
-  <div class="eyebrow"><span class="dot"></span>Fin de la formation</div>
+  <div class="eyebrow"><span class="dot"></span>Prochaine étape · le demo day</div>
   <h1><span class="rise" style="--w:0">Merci&nbsp;!</span></h1>
   <p class="title-sub">À vous de <b>copiloter.</b></p>
   <div class="consigne"><b>Sur la page de la séance</b>Un mot pour dire avec quoi vous repartez. <span class="vurl">benjamin.arthuys.com/session</span></div>
