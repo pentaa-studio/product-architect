@@ -43,3 +43,13 @@ Tout est dans `api/_q.js`. Une séance = une clé (`s1`, `s2`…), une liste d'a
 ## Déploiement
 
 Le projet Vercel `music-moods-vote` (équipe pentaa) est relié à ce dépôt, avec `vote` comme dossier racine. Chaque push sur `main` déploie l'app en production ; les autres branches ont un aperçu sur une adresse à part. Le site benjamin.arthuys.com relaie ses chemins vers l'app (voir `site/next.config.ts`).
+
+## PDF des séances
+
+Chaque deck a son PDF dans `public/deck/pdf/`, téléchargeable depuis l'espace. Après une modification d'un deck, régénérez-le : servez `public` en local (`python3 -m http.server 3010 --directory public`), puis
+
+```
+node scripts/deck-pdf.mjs http://localhost:3010 s1 s2 s3
+```
+
+Le script pilote le Chrome de la machine, sans rien installer. Chaque slide est prise avec toutes ses étapes affichées.
