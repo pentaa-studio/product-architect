@@ -7,7 +7,7 @@ export default async function handler(req, res) {
     if (!(await isStudent(req))) return send(res, 401, { error: 'code' });
     const cfg = await readConfig();
     const sessions = Object.entries(SESSIONS).filter(([id, s]) => s.deck && cfg.published[id])
-      .map(([id, s]) => ({ id, title: s.title, deck: `/deck/${id}.html` }));
+      .map(([id, s]) => ({ id, title: s.title, deck: `/deck/${id}.html`, pdf: `/deck/pdf/${id}.pdf` }));
     const resources = (cfg.resources || []).filter(r => r.published !== false)
       .map(({ id, title, desc, url, session, kind }) => ({ id, title, desc, url, session, kind }));
     // Les sondages à remplir dans l'espace, sans attendre le formateur.
