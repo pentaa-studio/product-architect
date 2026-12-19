@@ -6,6 +6,7 @@ window.NOTES = {
     [0.5, "Accueil. Laisse le titre le temps que tout le monde arrive."],
     [2, "Une minute de présentation, pas plus.", "Pentaa Studio : ton studio, www.pentaa.studio."],
     [3, "Colle le lien dans le chat aussi, pour ceux qui ne voient pas l'écran.", "Tout s'affiche d'un coup. Le sondage apparaît tout seul dans leur espace.", "Attends que chacun soit entré et ait répondu. Les réponses arrivent dans tes résultats de la séance 1."],
+    [2, "Reviens aux fondamentaux : le PM comprend l'expérience de l'utilisateur et l'améliore, petit à petit.", "Trois clics : observer, repérer la friction, l'enlever. Un exemple vécu si tu en as un.", "Dernier clic : c'est exactement l'histoire des interfaces. On va la voir en 80 ans, de la carte perforée à la souris, au tactile, puis à la conversation."],
     [4, "Laisse l'animation dérouler : 80 ans d'interfaces, de la carte perforée à la conversation.", "Le message : avant on apprenait la langue des machines, maintenant elles apprennent la nôtre."],
     [3, "Le lien avec l'animation : la machine parle maintenant notre langue. Alors, en tant que PM, qu'est-ce qu'on peut lui confier ?", "Lis la colonne de gauche : tout ce qui vous prend du temps chaque semaine. À droite, ce qui reste à vous.", "Clic : le déclic. L'IA devient votre assistant pour tout, vous vous consacrez à la valeur."],
     [2, "Le message : on va créer Music Moods ensemble, du début à la fin de la formation.", "Chaque séance : un peu de théorie, et direct la pratique sur Music Moods."],

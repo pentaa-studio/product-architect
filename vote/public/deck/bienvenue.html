@@ -1054,6 +1054,8 @@ h2 em, .def em, .askline em, .gold em, .punch em { color: var(--hl); }
 .deal-keep li::before { content: "●"; font-size: 18px; }
 .deal-end { font-family: var(--f-display); font-weight: 800; font-size: 50px; line-height: 1.1; letter-spacing: -.02em; margin: auto 0 0; }
 .deal-end b { color: #5b6cff; }
+.ux-slide h2 { font-size: 68px; }
+.ux-slide .deal-end { font-size: 42px; }
 
 /* Accueil : le programme, avec Music Moods en fil rouge */
 .prog { gap: 26px; }
@@ -1250,6 +1252,17 @@ html.light .grain-layer { opacity: .04; }
     <li><b>3</b><div><h3>Répondez aux quatre questions</h3><p>D'où partez-vous&nbsp;? Une minute, rien n'est noté.</p></div></li>
   </ol>
   <p class="esp-more">Ensuite, tout y est&nbsp;: <b>le direct de chaque séance, les slides et les contenus bonus.</b></p>
+</section>
+
+<section class="slide esp-slide deal ux-slide" data-tag="Ouverture">
+  <div class="eyebrow"><span class="dot"></span>Revenons aux fondamentaux</div>
+  <h2>Le métier du PM&nbsp;: comprendre l'expérience<br><span class="iri">de l'utilisateur, et l'améliorer</span></h2>
+  <ol class="esp-steps">
+    <li data-step="1"><b>1</b><div><h3>Observer</h3><p>Comment l'utilisateur s'y prend, vraiment.</p></div></li>
+    <li data-step="2"><b>2</b><div><h3>Repérer la friction</h3><p>Ce qui le freine, l'agace, le fait abandonner.</p></div></li>
+    <li data-step="3"><b>3</b><div><h3>L'enlever</h3><p>Une amélioration à la fois, puis on recommence.</p></div></li>
+  </ol>
+  <p class="deal-end" data-step="4">C'est toute l'histoire des interfaces homme-machine&nbsp;: <b>80 ans à enlever, une à une, les frictions</b> entre l'humain et la machine.</p>
 </section>
 
 <section class="slide ihm" data-tag="Ouverture">
@@ -2177,7 +2190,7 @@ function defs(acc){return `<defs>
     const k = i => ' style="--k:' + i + '"';
     if (st.kind === 'intro') return '<span class="k"' + k(0) + '>De 1945 à aujourd\'hui</span>' +
       '<p class="big"' + k(1) + '>L\'évolution des interfaces<br><span class="iri">homme-machine</span></p>' +
-      '<p class="d"' + k(2) + '>80 ans, ' + NS + ' étapes&nbsp;: comment nous parlons aux machines.</p>';
+      '<p class="d"' + k(2) + '>80 ans, ' + NS + ' étapes&nbsp;: à chaque fois, une friction en moins.</p>';
     if (st.kind === 'brain') return '<span class="k"' + k(0) + '>Et demain&nbsp;?</span>' +
       '<p class="big"' + k(1) + '>Les interfaces<br><span style="color:#9AA8FF">cerveau-machine</span></p>' +
       '<p class="d"' + k(2) + '>Penser suffira peut-être à commander.</p>';
