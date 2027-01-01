@@ -27,7 +27,12 @@ export function SiteHeader({ lang = "fr", altHref }: { lang?: Lang; altHref?: st
       </Link>
       <nav className="flex flex-wrap items-baseline gap-x-5 gap-y-1 text-[0.9375rem] text-mist">
         {links.map((l) => (
-          <Link key={l.label} href={l.href} className="transition-colors hover:text-ink">
+          <Link
+            key={l.label}
+            href={l.href}
+            {...(l.href.startsWith("http") && { target: "_blank", rel: "noopener noreferrer" })}
+            className="transition-colors hover:text-ink"
+          >
             {l.label}
           </Link>
         ))}
@@ -54,10 +59,10 @@ export function SiteFooter({ lang = "fr" }: { lang?: Lang }) {
           Benjamin Arthuys · {new Date().getFullYear()}
         </p>
         <div className="flex gap-5">
-          <a href={PENTAA_URL} className="transition-colors hover:text-ink">
+          <a href={PENTAA_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
             Pentaa Studio
           </a>
-          <a href={LINKEDIN_URL} className="transition-colors hover:text-ink">
+          <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="transition-colors hover:text-ink">
             LinkedIn
           </a>
           <Link

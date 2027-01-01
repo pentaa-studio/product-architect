@@ -72,7 +72,7 @@ export default function Home() {
               </h1>
               <p className="mt-6 text-lg leading-relaxed text-mist">
                 Product Architect chez{" "}
-                <a href={PENTAA_URL} className="link">
+                <a href={PENTAA_URL} target="_blank" rel="noopener noreferrer" className="link">
                   Pentaa Studio
                 </a>
                 , au Pays Basque. Designer, développeur, puis responsable produit dans plusieurs startups. Ici, je
@@ -137,7 +137,7 @@ export default function Home() {
             ))}
           </ol>
           <p className="mt-10 text-[0.9375rem]">
-            <a href={BUTTERFLY_URL} className="link">
+            <a href={BUTTERFLY_URL} target="_blank" rel="noopener noreferrer" className="link">
               Lire le Butterfly Process
             </a>
           </p>
@@ -153,12 +153,14 @@ export default function Home() {
           <p className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-3 text-[0.9375rem]">
             <a
               href={CONTACT_URL}
+              target="_blank"
+              rel="noopener noreferrer"
               className="rounded-full border border-ink px-5 py-2.5 transition-colors hover:bg-ink hover:text-bone"
             >
               {CAFE_URL ? "Choisir un créneau" : "M’écrire sur LinkedIn"}
             </a>
             {CAFE_URL && (
-              <a href={LINKEDIN_URL} className="link text-mist">
+              <a href={LINKEDIN_URL} target="_blank" rel="noopener noreferrer" className="link text-mist">
                 ou m’écrire sur LinkedIn
               </a>
             )}

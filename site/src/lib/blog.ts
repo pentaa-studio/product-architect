@@ -1,6 +1,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { marked } from "marked";
+import { SITE_URL } from "@/content/site";
 
 // Articles du blog : un fichier Markdown par article, avec un en-tête « clé: valeur »
 // (valeurs au format JSON). Le français est dans src/content/blog, l'anglais dans
@@ -78,7 +79,11 @@ export function blogPath(lang: Lang, slug?: string): string {
 }
 
 export function renderMarkdown(md: string): string {
-  return marked.parse(md, { async: false });
+  const html = marked.parse(md, { async: false });
+  // Les liens vers d'autres sites s'ouvrent dans un nouvel onglet.
+  return html.replace(/<a href="(https?:\/\/[^"]*)"/g, (tag, url) =>
+    new URL(url).origin === SITE_URL ? tag : `${tag} target="_blank" rel="noopener noreferrer"`,
+  );
 }
 
 export function formatDate(date: string, lang: Lang = "fr"): string {
